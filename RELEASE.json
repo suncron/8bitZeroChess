@@ -1,0 +1,98 @@
+{
+  "schema": "ZX81MiniAZPublicSources-v1",
+  "program": {
+    "path": "MINIAZ.p",
+    "format": "ZX81 P-file",
+    "ram_kib": 16,
+    "bytes": 9839,
+    "sha256": "14e1f4f0568833f0d8aeaef5cd44c0012cd766f520d90d1478f76c4b3f0bb7c6"
+  },
+  "native": {
+    "entry": 16514,
+    "bytes": 7094,
+    "sha256": "e721f55e498789bb27f5a5b8a1a8ea1e3595690f75681d9e721d80d54bf92112"
+  },
+  "weights": {
+    "path": "src/weights/model.bin",
+    "format": "ZPV1",
+    "bytes": 1858,
+    "sha256": "4b1c3b5a39d06fc98ca1547ef9a3f9e6f4d0fe3ed47b0e57d6b6229f9d7c6b4d"
+  },
+  "rebuild": {
+    "verified": true,
+    "program_byte_identical": true,
+    "training_software_required": false
+  },
+  "source_files": {
+    "MINIAZ.p": {
+      "bytes": 9839,
+      "sha256": "14e1f4f0568833f0d8aeaef5cd44c0012cd766f520d90d1478f76c4b3f0bb7c6"
+    },
+    "src/basic_compaction.py": {
+      "bytes": 1319,
+      "sha256": "7def378bea56d430cc99904e50385e928a290da843ec12d4b88c81923d6af69c"
+    },
+    "src/build_native.py": {
+      "bytes": 3506,
+      "sha256": "895f269339f28ea4baec41ab92a57322df18449ecb35bf674696a86560e380b9"
+    },
+    "src/build_p.py": {
+      "bytes": 2057,
+      "sha256": "db146a1d8bca9e2ebc6c17f639c477bdaf08af1dbad9d3a7d324152992d73274"
+    },
+    "src/core.asm": {
+      "bytes": 15165,
+      "sha256": "325a6143a05ad61531ab38d40104c433b9c3a71c935fcdc3510a073a8feb8df6"
+    },
+    "src/engine.asm": {
+      "bytes": 1027,
+      "sha256": "3239e1eb69020cfc040a58b2046fd0f1fe22ca584eba9a384872f1b0ff9e50ef"
+    },
+    "src/levels.asm": {
+      "bytes": 2784,
+      "sha256": "2b67dfb2eaec9a938fb69ca24ae3f557eafc49c8f45cacab3f87d0c47243e965"
+    },
+    "src/model.inc": {
+      "bytes": 6870,
+      "sha256": "36e1da1b83efd8d51cb2c629109cecf57daf4b8bf64e7b7c95ffe349da4b0cd1"
+    },
+    "src/platform.inc": {
+      "bytes": 340,
+      "sha256": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a"
+    },
+    "src/render.asm": {
+      "bytes": 914,
+      "sha256": "e7c9b86dc30918fc67e76e5b63544778a90199ec3b292ed5afc04d373e8402c6"
+    },
+    "src/reserve.asm": {
+      "bytes": 869,
+      "sha256": "de53009deb467983c1e8a9d4378ddb5f018eac85ae9dc846162d5f7b96b12aa5"
+    },
+    "src/search.asm": {
+      "bytes": 22776,
+      "sha256": "f819f0ccc99dbe1f93d4bcbc24b802f3a987d929f7d81a4073ea498ae44119b9"
+    },
+    "src/search_v2_params.inc": {
+      "bytes": 378,
+      "sha256": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0"
+    },
+    "src/tool_paths.py": {
+      "bytes": 236,
+      "sha256": "7ddbb8e57650c42f2c6d49bb96b3343c6a22a492f7c7d628c1209bdbb693c1a2"
+    },
+    "src/ui.bas": {
+      "bytes": 2079,
+      "sha256": "5f4ce8f9760df71e91ff14a0524dd91e2014b2e926683bba203c24e8defb2055"
+    },
+    "src/video.asm": {
+      "bytes": 1215,
+      "sha256": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714"
+    },
+    "src/weights/model.bin": {
+      "bytes": 1858,
+      "sha256": "4b1c3b5a39d06fc98ca1547ef9a3f9e6f4d0fe3ed47b0e57d6b6229f9d7c6b4d"
+    }
+  },
+  "training_code_included": false,
+  "foreign_roms_or_tools_included": false
+}
