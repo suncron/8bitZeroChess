@@ -2,7 +2,7 @@
 
 Neural-network chess for the Sinclair ZX81 with a 16 KiB RAM expansion.
 
-Mini-AZ combines a self-play-trained policy/value neural network with PUCT-guided Monte Carlo tree search. The policy supplies move preferences; the value output evaluates positions. A BASIC frontend provides the board and controls, with the chess engine implemented in embedded Z80 assembly.
+Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Carlo tree search. The policy supplies move preferences; the value output evaluates positions. A BASIC frontend provides the board and controls, with the chess engine implemented in embedded Z80 assembly.
 
 ## Engine
 
@@ -11,7 +11,7 @@ Mini-AZ combines a self-play-trained policy/value neural network with PUCT-guide
 - Sparse board features and NNUE-inspired incremental accumulator updates.
 - PUCT search with a 256-node tree, 16 bytes per node, a depth cap of 15 plies and a simulation cap of 1,024 per search.
 - Terminal mate propagation and repetition detection within the search.
-- Small randomized opening book for varied starts.
+- Small randomized opening book with direct replies.
 
 ## Chess features
 
@@ -26,7 +26,7 @@ Mini-AZ combines a self-play-trained policy/value neural network with PUCT-guide
 - Fixed-orientation board with file and rank coordinates.
 - Inverse-video Black pieces.
 - Board visible while the engine thinks.
-- The last four halfmoves displayed chronologically with fullmove numbers.
+- Three numbered fullmove rows with separate White and Black columns.
 
 ## Thinking levels
 
@@ -54,4 +54,3 @@ The package includes the matching BASIC and Z80 sources, fixed neural-network we
 
 - [BUILDING.md](BUILDING.md): building the program from source.
 - [REFERENCES.md](REFERENCES.md): AlphaZero, PUCT, NNUE and ZX81 platform references.
-

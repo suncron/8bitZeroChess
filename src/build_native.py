@@ -31,7 +31,7 @@ def model_payload():
         if directive.lower()!='defb':raise ValueError('model.inc must contain literal DEFB bytes only')
         data.extend(int(v.strip(),0) for v in values.split(','))
     model=bytes(data)
-    assert len(model)==1858 and model[:4]==b'ZPV1','Not the contracted shipped ZPV1 export'
+    assert len(model)==1858 and model[:16]==bytes([90,80,86,49,2,4,16,3,133,0,0,4,31,0,0,0]),'Expected explicit ZPV1-v2 raw WHITE-value export'
     return model
 
 def build():
@@ -50,18 +50,16 @@ entry:
     call video_begin
     call dispatch
     call video_end
-    jr z,entry_without_video
     pop hl
     pop de
+    jr z,entry_without_video
     pop af
     pop bc
-    pop iy
-    jr entry_result
+    jr entry_restored
 entry_without_video:
-    pop hl
-    pop de
     pop af
     pop ix
+entry_restored:
     pop iy
 entry_result:
     push af
@@ -91,7 +89,7 @@ dispatch:
     cp 5
     jp z,core_claim
     cp 6
-    jp z,level_budget
+    jp z,book_budget
     cp 7
     jp z,render_board
     cp 8

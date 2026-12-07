@@ -2,9 +2,9 @@
 
 For loading instructions, see [LOADING.md](LOADING.md).
 
-The fixed-orientation 8×8 letter board has White at the bottom, file/rank coordinates, normal White pieces and inverse-video Black pieces. Current side, human assignment and the last **four real halfmoves** are displayed in chronological order, grouped under standard fullmove numbers, for example `1. E2-E4 E7-E5`. Quiet moves use `-`; captures use `X`, for example `E4XD5`, including en passant. The standard ZX81 character set displays the capture marker in uppercase. Promotion suffixes are retained, for example `E7-E8Q` or `E7XD8Q`. If the retained window begins with Black, its first fragment uses `N... MOVE`. This display notation does not change move input: type `E2E4` without a separator. Search moves are never listed.
+The fixed-orientation 8×8 letter board has White at the bottom, file/rank coordinates, normal White pieces and inverse-video Black pieces. Current side and human assignment appear above the last three numbered fullmove rows. White and Black moves occupy fixed columns. The display retains up to six real halfmoves; after White moves, the current row has an empty Black column. Quiet moves use `-`; captures use `X`, including en passant. Promotion suffixes are retained, for example `E7-E8Q` or `E7XD8Q`. Type coordinate input without separators, for example `E2E4`.
 
-Enter uppercase commands without spaces, then press Enter:
+Enter uppercase commands without spaces, then press NEW LINE:
 
 | Input | Action |
 |---|---|
@@ -15,9 +15,9 @@ Enter uppercase commands without spaces, then press Enter:
 | `U` | Undo **one real halfmove**, restoring position, rights, en passant, clock, repetition history, claim state, move numbering and move display. Single-level only: another undo requires a new committed move. |
 | `D` | Claim an available threefold-repetition or 50-move draw. |
 | `DF3G1` | Announce a move with a draw claim. A legal announced move remains committed even if the claim is invalid. `D2D4` is an ordinary pawn move; `DD2D4` announces that move with a claim. |
-| `1`, `2`, `3`, `4`, `5`, `6` | Select a nominal 20-, 40-, 60-, 120-, 180- or 360-second position-based search budget respectively; this does not make a move. These are estimates, not clocks or hard deadlines. |
+| `1`, `2`, `3`, `4`, `5`, `6` | Select a nominal 20-, 40-, 60-, 120-, 180- or 360-second position-based search budget respectively; this does not make a move. Opening-book replies are played directly at every level. |
 | `S` | STOP. `RUN` starts a fresh game and resets the human assignment, undo and move display. |
 
-After `U`, the program **waits at INPUT**, regardless of human assignment: edit the current side's move, use Enter for AUTO, or switch assignment with `X`. A committed move resumes normal assigned-color behavior. Finished games remain at INPUT for `U`, `X` or `S`; other inputs cannot restart play. An ordinary coordinate move still permits the usual reply by the assigned computer side. Enter/AUTO is the explicit single-halfmove side-switching command. No search runs while INPUT is idle. Input is not an immediate search-cancel mechanism.
+After `U`, the program **waits at INPUT**, regardless of human assignment: edit the current side's move, use NEW LINE for AUTO, or switch assignment with `X`. A committed move resumes normal assigned-color behavior. Finished games remain at INPUT for `U`, `X` or `S`; other inputs cannot restart play. An ordinary coordinate move still permits the usual reply by the assigned computer side. NEW LINE/AUTO is the explicit single-halfmove side-switching command. No search runs while INPUT is idle. Input is not an immediate search-cancel mechanism.
 
 [Back to the project overview](README.md).

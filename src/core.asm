@@ -36,11 +36,11 @@ HLOG: EQU 0x6E80
 GAME_UNDO: EQU 0x6FAC
 GAME_HISTORY: EQU 0x6FBC ; HC,HS,HE before last real commit
 GAME_VALID: EQU 0x6FBF
-GAME_MOVES: EQU 0x6FC0 ; newest first: from/to/(promotion low3 | capture bit7)
-GAME_EVICT: EQU 0x6FCC
-GAME_COUNT: EQU 0x6FCF
-GAME_OLDCOUNT: EQU 0x6FD0
-GAME_RESULT: EQU 0x6FD1 ; pre-commit adjudication, independent of later HUMAN changes
+GAME_MOVES: EQU 0x6FC0 ; six newest-first triples through 0x6FD1; promotion low3/capture bit7
+GAME_EVICT: EQU 0x6FDA
+GAME_COUNT: EQU 0x6FD7
+GAME_OLDCOUNT: EQU 0x6FD8
+GAME_RESULT: EQU 0x6FD9 ; pre-commit adjudication, independent of later HUMAN changes
 GAME_NUMBER: EQU 0x6FD3 ; unsigned fullmove number, modulo 65536, initially 1
 GAME_OLDNUMBER: EQU 0x6FD5 ; exact pre-commit number for one-halfmove undo
 HUMAN: EQU 0x682F ; assigned human color, not current side
@@ -300,7 +300,7 @@ core_attack_loop:
  ld a,b
  call core_geom
  or a
- jp nz,core_yes
+ jr nz,core_yes
 core_attack_next:
  ld a,(AS)
  call core_next_square
@@ -750,7 +750,7 @@ core_gen_king:
 core_gen_promonext:
  ld a,(CP)
  or a
- jp z,core_gen_nextto
+ jr z,core_gen_nextto
  inc a
  ld (CP),a
  cp 6
@@ -797,7 +797,7 @@ core_gen_history:
 core_gen_castle:
  call core_castle
  or a
- jp z,core_gen_nextto
+ jr z,core_gen_nextto
  jp core_gen_candidate
 
 core_castle:
@@ -1074,6 +1074,7 @@ core_try_found:
  ld a,(REQ)
  or a
  ret z
+core_claim_test:
  ld a,(CH)
  cp 100
  jp nc,core_draw
@@ -1091,13 +1092,9 @@ core_illegal:
  ret
 core_claim:
  call root_gen
- ld a,(CH)
- cp 100
- jp nc,core_draw
- ld a,(0x6822)
- cp 3
- jp nc,core_draw
- jr core_illegal
+ call core_claim_test
+ jr c,core_illegal ; both rejected comparisons retain carry; core_draw clears it
+ ret
 
 ; Display history only changes on successful real commits, never make_move.
 core_record_move:
@@ -1109,20 +1106,20 @@ core_record_move:
  inc hl
  ld (GAME_NUMBER),hl
 core_record_number:
- ld hl,GAME_MOVES+9
+ ld hl,GAME_MOVES+15
  ld de,GAME_EVICT
  ld bc,3
  ldir
  ld a,(GAME_COUNT)
  ld (GAME_OLDCOUNT),a
- cp 4
+ cp 6
  jr z,core_record_shift
  inc a
  ld (GAME_COUNT),a
 core_record_shift:
- ld hl,GAME_MOVES+8
- ld de,GAME_MOVES+11
- ld bc,9
+ ld hl,GAME_MOVES+14
+ ld de,GAME_MOVES+17
+ ld bc,15
  lddr
  ld hl,CF
  ld de,GAME_MOVES
@@ -1191,7 +1188,7 @@ core_undo_history:
 core_undo_ready:
  ld hl,GAME_MOVES+3
  ld de,GAME_MOVES
- ld bc,9
+ ld bc,15
  ldir
  ld hl,GAME_EVICT
  ld bc,3

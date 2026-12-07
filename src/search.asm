@@ -261,14 +261,13 @@ n_cliphidden:
     INC HL
     LD A,(HL)
     INC HL
-    BIT 7,A
-    JR NZ,n_hzero
-    OR A
-    LD A,31
-    JR NZ,n_hstore
+    ADD A,A ; carry=negative, Z=zero high byte (negative128 exits first)
+    JR C,n_hzero
     LD A,C
+    JR NZ,n_hmax
     CP 32
     JR C,n_hstore
+n_hmax:
     LD A,31
     JR n_hstore
 n_hzero:
@@ -332,9 +331,9 @@ n_dotstart:
     LD D,(HL)
     INC HL
     LD (n_bias),HL
+    LD HL,s_hidden
+    LD (n_hp),HL
     EX DE,HL
-    LD DE,s_hidden
-    LD (n_hp),DE
     LD C,4
 n_dot:
     LD A,(IY+0)
@@ -539,7 +538,8 @@ n_neg:
     LD H,A
     RET
 n_header:
-    DEFB 90,80,86,49,1,4,16,3,133,0,0,4,31,0,0,0
+    ; ZPV1 version2: output132 is explicitly WHITE-relative.
+    DEFB 90,80,86,49,2,4,16,3,133,0,0,4,31,0,0,0
 n_lut:
     DEFB 255,240,225,211,199,187,175,165,155,145,136,128,120,113,106,100,94,88,83,78,73,69,64,61,57,53,50,47,44,42,39,37
     DEFB 35,32,30,29,27,25,24,22,21,20,18,17,16,15,14,14,13,12,11,11,10,9,9,8,8,7,7,6,6,6,5,5
@@ -737,10 +737,15 @@ s_neural:
     LD A,(s_api+1)
     CP 5
     JP Z,s_abort
+    ; Public NN output/API21 stays raw WHITE. Convert once at consumption.
+    LD A,(s_api+5)
+    OR A
     LD A,(s_api+21)
+    JR Z,s_white_consumed
+    NEG
+s_white_consumed:
     LD (s_value),A
-    CALL s_current
-    LD A,(s_value)
+    CALL s_current ; node-address arithmetic preserves A
     LD (IY+12),A
     LD A,(s_api+48)
     CP 15

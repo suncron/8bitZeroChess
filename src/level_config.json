@@ -1,9 +1,10 @@
 {
-  "application_variant": "search-v2-slow",
+  "application_variant": "ZX81 Mini-AZ",
   "clock_hz": 3250000,
-  "expected_model_sha256": "72b8a5083ae0a6efe790ac0c338c786283195480e1064fd0bd3e847f6662cf43",
+  "expected_model_sha256": "8ea2f74fc3be737d3eac3c2468469fce79a846a0599ae355ab19a9889e937301",
   "heavy_endgame_base": 15,
   "maximum_error_percent": 20,
+  "model_format_version": 2,
   "numerators": [
     1632,
     3786,
@@ -12,7 +13,9 @@
     17902,
     35800
   ],
+  "raw_value_perspective": "White",
   "schema": 1,
+  "search_value_perspective": "side-to-move",
   "targets_seconds": [
     20,
     40,

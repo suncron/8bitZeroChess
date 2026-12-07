@@ -62,10 +62,19 @@ render_moves_clear:
     inc hl ; retain each NEWLINE
     dec c
     jr nz,render_moves_row_clear
+    pop hl
     ld a,(GAME_COUNT)
     or a
-    jr z,render_empty
+    ret z
+    push hl
     ld b,a
+    ld a,(CS)
+    sub b
+    cp 2 ; only CS=8,count=6: oldest Black is in a fourth row
+    jr nz,render_count_ready
+    dec b
+render_count_ready:
+    ld c,b
     ld iy,GAME_MOVES-3
     ld hl,(GAME_NUMBER)
     ld a,(CS)
@@ -77,16 +86,12 @@ render_move_back:
     dec hl
 render_back_white:
     djnz render_move_back
-    ld c,a ; color of oldest retained halfmove
+    ld b,c ; effective displayed count
+    ld c,a ; color of oldest displayed halfmove
     ex de,hl ; DE is its fullmove number
     pop hl
     push hl ; current row start
-    ld a,(GAME_COUNT)
-    ld b,a
     jr render_move_header
-render_empty:
-    pop hl
-    ret
 render_move_next:
     ld a,c
     or a
@@ -94,17 +99,18 @@ render_move_next:
 render_move_header:
     call render_number
     ld (hl),27 ; period
-    inc hl
+render_move:
+    pop hl
+    push hl
+    push de
+    ld de,7 ; fixed White column, zero based
     ld a,c
     or a
-    jr z,render_move_header_space
-    ld (hl),27
-    inc hl
-    ld (hl),27
-    inc hl
-render_move_header_space:
-    inc hl
-render_move:
+    jr z,render_move_column
+    ld e,16 ; fixed Black column
+render_move_column:
+    add hl,de
+    pop de
     push bc
     push de
     ld a,(iy+0)
@@ -129,9 +135,7 @@ render_move:
     ld a,(hl)
     pop hl
     ld (hl),a
-    inc hl
 render_move_space:
-    inc hl
     ld de,-3
     add iy,de
     pop de
@@ -158,7 +162,7 @@ render_number:
     push iy
     ex de,hl
     ld iy,render_divisors
-    ld b,5
+    ld b,4
     ld c,28
 render_digit:
     push de
@@ -172,27 +176,27 @@ render_digit_subtract:
     jr nc,render_digit_subtract
     add hl,de
     pop de
-    cp c ; C=28 until the first printed digit, then zero
-    jr nz,render_digit_emit
-    ld a,b
-    dec a
-    jr nz,render_digit_next
-    ld a,28
+    cp c ; C=28 until first digit, then a non-digit marker
+    jr z,render_digit_next
 render_digit_emit:
     ld (de),a
     inc de
-    ld c,0
+    ld c,b ; non-digit marker (1..4): later zero digits must be emitted
 render_digit_next:
     inc iy
     inc iy
     djnz render_digit
+    ld a,l ; final remainder is the units digit; emit even for zero
+    add a,28
+    ld (de),a
+    inc de
     ex de,hl
     pop iy
     pop de
     pop bc
     ret
 render_divisors:
-    defw 10000,1000,100,10,1
+    defw 10000,1000,100,10
 render_coordinate:
     ld c,a
     and 7
@@ -216,6 +220,12 @@ render_side:
     add hl,de
     ex de,hl
     ld a,(CS)
+    ; Reuse budget scratch after rendering, before the next level_budget reset.
+    ; Single BASIC PEEK avoids two live VAL-address calculator operands.
+    ld hl,HUMAN
+    xor (hl)
+    ld (API+114),a
+    xor (hl)
     jr render_color
 render_human:
     ld hl,(0x400C)

@@ -3,13 +3,26 @@
   "cassette_audio": {
     "bits_per_sample": 16,
     "channels": 1,
-    "frames": 11782862,
-    "program_save_bytes": 10012,
-    "program_save_sha256": "1729a6f005eeb0f7179ba6019be57dd626dba1eeff8a26bf5b4e903fb4302247",
+    "frames": 11843806,
+    "program_save_bytes": 10023,
+    "program_save_sha256": "77c3a5102388ae44ab3cc0d7a7596ac8a7a0344cc4b016d31845d18dce206dff",
     "sample_rate": 44100,
-    "seconds": 267.1850793650794,
-    "wav_bytes": 23565768,
-    "wav_sha256": "576fa8db075c1c6d9195d8ee0ddf9d0106cfa674badd13fb7584d855f5e505df"
+    "seconds": 268.56702947845804,
+    "wav_bytes": 23687656,
+    "wav_sha256": "86b985518019dd8ae08997e265c6e918efdd544bc2fb2715e4c64597b15a6383"
+  },
+  "features": {
+    "displayed_fullmove_rows": 3,
+    "immediate_book_replies": true,
+    "level_targets_seconds": [
+      20,
+      40,
+      60,
+      120,
+      180,
+      360
+    ],
+    "retained_real_halfmoves": 6
   },
   "files": {
     ".gitattributes": {
@@ -21,84 +34,84 @@
       "sha256": "af7e812221d69bca54e6f767c27a5ffe46c65b62b8302e0a4987d0c8cbff1ba0"
     },
     "BUILDING.md": {
-      "bytes": 3511,
-      "sha256": "5f3a884a8c0312e37b8042e20dcc7c89bcea0d7bee863ee98cd799b4e8e84431"
+      "bytes": 3499,
+      "sha256": "25a55bc1a37c47cbd054dfe8422f56f4690e63f2ab919d3a78c1195ca7a4f8df"
     },
     "LOADING.md": {
-      "bytes": 853,
-      "sha256": "e618b9ed075d6dc21639f6d9f2a7ecf1dad9fb67d112ddf72458851cc67a4cf7"
+      "bytes": 504,
+      "sha256": "0676201298e7e895ac00a6533c073df92d9ab516b9ad0cd5a32e5364376e5cab"
     },
     "MINIAZ.p": {
-      "bytes": 10013,
-      "sha256": "529946ff90ced4cf1de51471800298216113e88b47801daebc966171b9672e6c"
+      "bytes": 10024,
+      "sha256": "fbf0272b130e951f1bc5ebc08b0cdd8e496fdecafbfe8cd1b38878509f51baed"
     },
     "MINIAZ.wav": {
-      "bytes": 23565768,
-      "sha256": "576fa8db075c1c6d9195d8ee0ddf9d0106cfa674badd13fb7584d855f5e505df"
+      "bytes": 23687656,
+      "sha256": "86b985518019dd8ae08997e265c6e918efdd544bc2fb2715e4c64597b15a6383"
     },
     "PLAYING.md": {
-      "bytes": 2860,
-      "sha256": "7ddf1723f9472150fd4ecb383930fce093236fde6f7eb3322d3911138d67ccd9"
+      "bytes": 2710,
+      "sha256": "65a934c20557388b40b8beed9526efa2c718e532ff8b803eb41a2bf015c8cd45"
     },
     "README.md": {
-      "bytes": 2449,
-      "sha256": "84347b8414ffcc4419fd2ad46636e8726a16db77338d8b56942c22c4067d2a82"
+      "bytes": 2435,
+      "sha256": "09e192e55ef35ccaa61b78040e88b9ce3e47f8b0b19770ed8dbb221c3fa80130"
     },
     "REFERENCES.md": {
-      "bytes": 5055,
-      "sha256": "610adb542a8b9fb9160cc17ee2efca74686f70aba0ac41e4079c4232bc819196"
+      "bytes": 3855,
+      "sha256": "d2d2a185f4793bc4c2981f50c05db865030282e474ae4c310fffc2fa3792c686"
     },
     "src/basic_compaction.py": {
       "bytes": 1958,
       "sha256": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134"
     },
     "src/book.asm": {
-      "bytes": 2514,
-      "sha256": "fdf0e8b571e131c2b322269c48709f4208e6c0f04a442f4c150d84aada5ed6d3"
+      "bytes": 3115,
+      "sha256": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92"
     },
     "src/build_native.py": {
-      "bytes": 4477,
-      "sha256": "f0e216b747ad8b6bfe5c74c57d9b72f505e261ac977c03a3a04e965abefafb2d"
+      "bytes": 4513,
+      "sha256": "c2403a054657d4a60e1064ba1c29832ed555c944f9086c9a44b000012045e432"
     },
     "src/build_p.py": {
       "bytes": 2047,
       "sha256": "f1af9679a498b2eb126e7ea37b26054cfc57b27e2e3450809aa1a944ce7c07ff"
     },
     "src/core.asm": {
-      "bytes": 18875,
-      "sha256": "c2f069d17c893352ae63f079c6ebd6a29d9a2e0d6328f9f50a79363c37c62190"
+      "bytes": 18928,
+      "sha256": "eb238ac3af1137e15ddda51f62470cbb4e31471976b3005a91b2392845fc0852"
     },
     "src/input.asm": {
-      "bytes": 4711,
-      "sha256": "866fd468c91c11fe0c17da9c94b92a3d161b8448dc8464b4681332f7b99b331f"
+      "bytes": 4734,
+      "sha256": "7de4dd77f88c56dfdb3961dcd941529aff544ee7848c51be3e7d9dace8c009ce"
     },
     "src/level_config.json": {
-      "bytes": 425,
-      "sha256": "77bec6007e5ef169183c5c4150547aa49bcd6a9b5976f666d0fbe936fff7fe28"
+      "bytes": 534,
+      "sha256": "fefbfe7e65e50177a2ccc4a97b921af45b0ef0c2f61f8a6c3c0880af265834c9"
     },
     "src/levels.asm": {
       "bytes": 2776,
       "sha256": "b0d5c26217d3dc4248ed3c12ed9f230cd77c0520a21a49d78e51d727f800cda6"
     },
     "src/model.inc": {
-      "bytes": 6854,
-      "sha256": "0b769806c7cb5da781cbd6cc760adeb98c40ca533aaeb7f2aa6ca3f0c68d7eaa"
+      "bytes": 6265,
+      "sha256": "fb39d4ef94188ac64e2598efc03d5ce3d1ba711074f4ea31d723a4b378be698d"
     },
     "src/platform.inc": {
       "bytes": 340,
       "sha256": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a"
     },
     "src/render.asm": {
-      "bytes": 4246,
-      "sha256": "029892e8da8a9119d31fcdfe7f1afdb1c4ec0ba5dbd81f270da910245165ca43"
+      "bytes": 4736,
+      "sha256": "e16935aa6de17a01493600719da441e276f015806ab9c9e96885453c67eccac3"
     },
     "src/reserve.asm": {
       "bytes": 869,
       "sha256": "de53009deb467983c1e8a9d4378ddb5f018eac85ae9dc846162d5f7b96b12aa5"
     },
     "src/search.asm": {
-      "bytes": 22468,
-      "sha256": "1065bc448cd51843f79c9b055c0169cf641acdcdb27a25d71c49ca62c7042be7"
+      "bytes": 22748,
+      "sha256": "5d17c0ebdc743767b2ea43e97ed90483e3407a85be4665474b229a409df4e0c4"
     },
     "src/search_v2_params.inc": {
       "bytes": 378,
@@ -109,8 +122,8 @@
       "sha256": "f20152ab0f72e50d3381beb9db11881b033dbe4fa884b33265c8017017afd02d"
     },
     "src/ui.bas": {
-      "bytes": 992,
-      "sha256": "152f1deffcd2c50f44adfceb7c40f08568c57053cf4272e92ff17cf13e00dabb"
+      "bytes": 988,
+      "sha256": "5e60dae048a5eefba9962817a6d0ec89d7edeefe7bdcaa002556bdc4c539c77e"
     },
     "src/video.asm": {
       "bytes": 1215,
@@ -118,109 +131,21 @@
     }
   },
   "image": {
-    "bytes": 10013,
+    "bytes": 10024,
     "path": "MINIAZ.p",
-    "sha256": "529946ff90ced4cf1de51471800298216113e88b47801daebc966171b9672e6c"
+    "sha256": "fbf0272b130e951f1bc5ebc08b0cdd8e496fdecafbfe8cd1b38878509f51baed"
   },
   "model": {
     "bytes": 1858,
     "canonical_source": "src/model.inc",
-    "sha256": "72b8a5083ae0a6efe790ac0c338c786283195480e1064fd0bd3e847f6662cf43"
+    "sha256": "8ea2f74fc3be737d3eac3c2468469fce79a846a0599ae355ab19a9889e937301"
   },
   "native": {
-    "bytes": 8311,
-    "sha256": "bca3a2f459e3f6735ae4650c5fbbe4cbbc10e191769b00a62c75747ab783ae71"
+    "bytes": 8325,
+    "sha256": "86d0787b16073010802cf76c690084154d73c9923fc4354f7ca6158c25a4b8dd"
   },
   "reproducible_public_only_build": true,
-  "schema": "zx81-mini-az-numbered-sixlevel-release-v1",
+  "schema": "zx81-mini-az-release-v2",
   "third_party_roms_or_tools_included": false,
-  "training_software_included": false,
-  "verification": {
-    "actual_opcode_audits": true,
-    "audio_decoders": 2,
-    "board_rotation": false,
-    "capture_separator": "X",
-    "displayed_real_halfmoves": 4,
-    "en_passant_capture_marker": true,
-    "enter_auto_assigns_new_side_to_human": true,
-    "enter_auto_exactly_one_halfmove": true,
-    "existing_terminal_exceptions": 6,
-    "fixture_minimum_observed_gap_bytes": 11,
-    "full_game": {
-      "both_human_assignments": true,
-      "levels": [
-        1,
-        2,
-        3
-      ],
-      "opcode_samples": 901986125,
-      "opcode_violations": 0,
-      "plies": 30,
-      "result": "0-1",
-      "termination": "CHECKMATE",
-      "undo_count": 1
-    },
-    "full_game_minimum_observed_gap_bytes": 70,
-    "fullmove_numbering": true,
-    "keyboard_timing_cases": 6,
-    "level_targets_seconds": [
-      20,
-      40,
-      60,
-      120,
-      180,
-      360
-    ],
-    "limitations": [
-      "Nominal position-based time budgets are not exact clocks or universal deadlines.",
-      "Finite tests and fixture stack margins do not establish worst-case memory safety or universal video stability."
-    ],
-    "measured_seconds": [
-      {
-        "level": 1,
-        "maximum": 22.247,
-        "minimum": 16.507
-      },
-      {
-        "level": 2,
-        "maximum": 43.647,
-        "minimum": 36.748
-      },
-      {
-        "level": 3,
-        "maximum": 67.459,
-        "minimum": 57.428
-      },
-      {
-        "level": 4,
-        "maximum": 134.989,
-        "minimum": 111.327
-      },
-      {
-        "level": 5,
-        "maximum": 208.564,
-        "minimum": 165.794
-      },
-      {
-        "level": 6,
-        "maximum": 429.673,
-        "minimum": 327.939
-      }
-    ],
-    "nn_cases": 460,
-    "nn_cpu_calls": 716,
-    "normal_timing_cases": 54,
-    "opcode_violations": 0,
-    "physical_hardware_tested": false,
-    "playing_strength_measured": false,
-    "quiet_separator": "-",
-    "regression_test_executions": 101,
-    "retained_opcode_states": 113,
-    "scope": "Finite emitted-Z80 CPU and original-ROM emulator qualification, not physical hardware or playing-strength validation",
-    "timing_rom_cases": 60,
-    "timing_tolerance_percent": 20,
-    "v2_cases": 15,
-    "v2_cpu_calls": 78
-  }
+  "training_software_included": false
 }
-

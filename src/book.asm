@@ -23,12 +23,30 @@ book_step:
 book_random_store:
  ld (BOOK_RNG),a
  ret
+; CMD6: strict identity and bounded history exclude terminal/claim roots.
+; core_try owns legal validation on a hit; level_budget owns it on a miss.
+book_budget:
+ xor a
+ ld (API+119),a
+ ld a,(API+18)
+ inc a
+ jp z,core_claim ; preserve the public BEST_FROM=255 claim sentinel
+ call book_choose
+ ld a,(API+119)
+ or a
+ jr nz,input_selected_commit
+ jp level_budget
 book_choose:
  xor a
  ld (API+119),a
  ld a,(CU)
  or a
  ret nz
+ ; HC+1 bounds every replayed root occurrence, even adversarial base/log bytes.
+ ; HC<=1 implies repetition<3; CH is independently exact0/1 below.
+ ld a,(HC)
+ cp 2
+ ret nc
  ld a,(GAME_COUNT)
  cp 2
  ret nc
@@ -44,7 +62,7 @@ book_choose:
  ret nz
  ld hl,(CW)
  ld de,0x7404
- or a
+ ; The successful CP 15 above already established carry=0.
  sbc hl,de
  ret nz
  ld hl,book_white
@@ -116,15 +134,14 @@ book_initial:
  pop hl
  ret nz
 book_pick:
- push hl
+ ; book_random changes only AF: the table pointer in HL needs no stack copy.
  call book_random
  cp 253
- jr nc,book_pick_retry
+ jr nc,book_pick
  and 3
  add a,a
  ld e,a
  ld d,0
- pop hl
  add hl,de
  ld de,API+18
  ld bc,2
@@ -134,9 +151,6 @@ book_pick:
  inc a
  ld (API+119),a
  ret
-book_pick_retry:
- pop hl
- jr book_pick
 ; Compare every board cell, including the 0x88 gaps, to the orthodox start.
 ; Exchange the two cells; does not alter flags, DE, history or rule metadata.
 book_swap:

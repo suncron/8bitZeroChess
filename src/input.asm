@@ -245,6 +245,7 @@ input_best_commit:
     cp 255
     jp z,core_claim
     call book_choose
+input_selected_commit:
     ld hl,0x6812
     ld de,CF
     ld bc,3
