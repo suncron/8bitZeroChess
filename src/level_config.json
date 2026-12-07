@@ -1,0 +1,25 @@
+{
+  "application_variant": "search-v2-slow",
+  "clock_hz": 3250000,
+  "expected_model_sha256": "72b8a5083ae0a6efe790ac0c338c786283195480e1064fd0bd3e847f6662cf43",
+  "heavy_endgame_base": 15,
+  "maximum_error_percent": 20,
+  "numerators": [
+    1632,
+    3786,
+    6010,
+    11801,
+    17902,
+    35800
+  ],
+  "schema": 1,
+  "targets_seconds": [
+    20,
+    40,
+    60,
+    120,
+    180,
+    360
+  ],
+  "unit_tstates": 8192
+}

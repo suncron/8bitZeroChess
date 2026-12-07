@@ -1,7 +1,7 @@
 """Build a single loadable P-file with real native code/model inside line1 REM."""
 from pathlib import Path
 import hashlib,json,os,subprocess
-from build_native import build,HERE
+from build_native import build,HERE,model_payload
 from basic_compaction import compact_source
 from tool_paths import TEST_TOOLS as OLD
 
@@ -21,7 +21,7 @@ def build_p(rebuild=True):
     subprocess.run([str(OLD/'zxtools/bin-win/zxtool.exe'),str(image),'auto=10'],check=True,capture_output=True)
     # The binary REM payload, not the printable placeholder, is the loadable listing.
     raw=image.read_bytes();assert raw[off:off+len(native)]==native
-    report={'image_sha256':hashlib.sha256(raw).hexdigest(),'pfile_bytes':len(raw),'native_bytes':len(native),'native_origin':16514,'native_end':16514+len(native),'model_sha256':hashlib.sha256((HERE/'weights/model.bin').read_bytes()).hexdigest(),'ui_sha256':hashlib.sha256(ui.encode('ascii')).hexdigest(),'ui_lines':len(ui.splitlines()),'placeholder_listing':True,'ui_numeric_compaction':True,'compiled_listing_sha256':hashlib.sha256(text.encode('ascii')).hexdigest(),'ramtop_reserved':0x6800}
+    report={'image_sha256':hashlib.sha256(raw).hexdigest(),'pfile_bytes':len(raw),'native_bytes':len(native),'native_origin':16514,'native_end':16514+len(native),'model_sha256':hashlib.sha256(model_payload()).hexdigest(),'ui_sha256':hashlib.sha256(ui.encode('ascii')).hexdigest(),'ui_lines':len(ui.splitlines()),'placeholder_listing':True,'ui_numeric_compaction':True,'compiled_listing_sha256':hashlib.sha256(text.encode('ascii')).hexdigest(),'ramtop_reserved':0x6800}
     (HERE/'p-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2));return report
 if __name__=='__main__':build_p()

@@ -52,17 +52,11 @@ n_vhead:
     LD DE,784
 n_vw1:
     LD A,(HL)
-    LD C,4
-n_vpair:
     LD B,A
-    AND 3
-    CP 3
-    JP Z,n_error
-    LD A,B
     RRCA
-    RRCA
-    DEC C
-    JR NZ,n_vpair
+    AND B
+    AND 85 ; detects any aligned ternary pair 11, including inactive features
+    JP NZ,n_error
     INC HL
     DEC DE
     LD A,D
@@ -330,7 +324,7 @@ n_masktest:
     LD HL,(n_op)
     INC HL
     LD (n_op),HL
-    JP n_nextout
+    jr n_nextout
 n_dotstart:
     LD HL,(n_bias)
     LD E,(HL)
@@ -436,15 +430,7 @@ n_maskmove:
     POP BC
     DEC BC
     JR n_maskmove
-n_square:
-    LD E,A
-    AND 112
-    RRCA
-    LD D,A
-    LD A,E
-    AND 7
-    OR D
-    RET
+n_square: EQU history_sq64
 n_mark:
     PUSH HL
     LD C,A
@@ -495,7 +481,7 @@ n_white:
     ADD HL,DE
     LD DE,MODEL+16
     ADD HL,DE
-    JP n_feature
+
 ; Add one active packed feature, preserving HL/BC/DE for sparse enumeration.
 n_feature:
     PUSH HL
@@ -600,7 +586,7 @@ mcts_search:
     LD A,(s_api+71)
     LD H,A
     CP 4
-    JP C,s_budgetvalid
+    jr C,s_budgetvalid
     JP NZ,n_error
     LD A,L
     OR A
@@ -681,12 +667,11 @@ s_walk:
     LD HL,(s_best)
     LD (s_cur),HL
     CALL s_node
-    LD A,(IY+0)
-    LD (s_api+2),A
-    LD A,(IY+1)
-    LD (s_api+3),A
-    LD A,(IY+2)
-    LD (s_api+4),A
+    PUSH IY
+    POP HL
+    LD DE,s_api+2
+    LD BC,3
+    LDIR
     CALL make_move
     LD A,(s_depth)
     INC A
@@ -708,7 +693,7 @@ s_depthok:
     LD (HL),E
     INC HL
     LD (HL),D
-    JP s_walk
+    jr s_walk
 s_cached:
     LD A,(IY+12)
     JR s_backstart
@@ -873,15 +858,8 @@ s_historyrestore:
 s_current:
     LD HL,(s_cur)
 s_node:
-    ADD HL,HL
-    ADD HL,HL
-    ADD HL,HL
-    ADD HL,HL
     LD DE,0x7000
-    ADD HL,DE
-    PUSH HL
-    POP IY
-    RET
+    JP core_node_scaled
 ; Unsigned HL / DE => HL, truncating. All callers supply nonzero divisor.
 s_div:
     LD BC,0
@@ -899,7 +877,7 @@ s_divdone:
 ; High-zero magnitudes retain the faster original16-bit divider.
 s_div24:
     OR A
-    JP Z,s_div
+    jr Z,s_div
     LD BC,0
 s_div24loop:
     OR A
@@ -1130,15 +1108,7 @@ s_logit:
 s_nopromologit:
     POP HL
     RET
-s_square:
-    LD E,A
-    AND 7
-    LD D,A
-    LD A,E
-    AND 0x70
-    RRCA
-    OR D
-    RET
+s_square: EQU history_sq64
 s_signed:
     LD A,(HL)
     LD L,A
@@ -1407,12 +1377,11 @@ s_roottake:
     LD (s_score),HL
     LD A,(IY+11)
     LD (s_bprior),A
-    LD A,(IY+0)
-    LD (s_api+18),A
-    LD A,(IY+1)
-    LD (s_api+19),A
-    LD A,(IY+2)
-    LD (s_api+20),A
+    PUSH IY
+    POP HL
+    LD DE,s_api+18
+    LD BC,3
+    LDIR
 s_rootnext:
     LD L,(IY+5)
     LD H,(IY+6)

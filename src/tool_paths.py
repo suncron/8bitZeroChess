@@ -1,6 +1,4 @@
-"""External test/build dependencies; no third-party ROM or opponent is shipped."""
+"""Explicit external build tools; no ROM or personal-path fallback."""
 from pathlib import Path
 import os
-HERE=Path(__file__).resolve().parent
-TEST_TOOLS=Path(os.environ.get('ZX81_TEST_TOOLS', str(HERE/'tools'))).resolve()
-
+TEST_TOOLS=Path(os.environ["ZX81_TEST_TOOLS"]).resolve()

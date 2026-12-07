@@ -1,98 +1,226 @@
 {
-  "schema": "ZX81MiniAZPublicSources-v1",
-  "program": {
-    "path": "MINIAZ.p",
-    "format": "ZX81 P-file",
-    "ram_kib": 16,
-    "bytes": 9839,
-    "sha256": "14e1f4f0568833f0d8aeaef5cd44c0012cd766f520d90d1478f76c4b3f0bb7c6"
+  "build_site_packages_disabled": true,
+  "cassette_audio": {
+    "bits_per_sample": 16,
+    "channels": 1,
+    "frames": 11782862,
+    "program_save_bytes": 10012,
+    "program_save_sha256": "1729a6f005eeb0f7179ba6019be57dd626dba1eeff8a26bf5b4e903fb4302247",
+    "sample_rate": 44100,
+    "seconds": 267.1850793650794,
+    "wav_bytes": 23565768,
+    "wav_sha256": "576fa8db075c1c6d9195d8ee0ddf9d0106cfa674badd13fb7584d855f5e505df"
   },
-  "native": {
-    "entry": 16514,
-    "bytes": 7094,
-    "sha256": "e721f55e498789bb27f5a5b8a1a8ea1e3595690f75681d9e721d80d54bf92112"
-  },
-  "weights": {
-    "path": "src/weights/model.bin",
-    "format": "ZPV1",
-    "bytes": 1858,
-    "sha256": "4b1c3b5a39d06fc98ca1547ef9a3f9e6f4d0fe3ed47b0e57d6b6229f9d7c6b4d"
-  },
-  "rebuild": {
-    "verified": true,
-    "program_byte_identical": true,
-    "training_software_required": false
-  },
-  "source_files": {
+  "files": {
+    ".gitattributes": {
+      "bytes": 142,
+      "sha256": "409edac5a890e92806236769619983299e26207e3b3c504c9272a382736bf531"
+    },
+    ".gitignore": {
+      "bytes": 223,
+      "sha256": "af7e812221d69bca54e6f767c27a5ffe46c65b62b8302e0a4987d0c8cbff1ba0"
+    },
+    "BUILDING.md": {
+      "bytes": 3511,
+      "sha256": "5f3a884a8c0312e37b8042e20dcc7c89bcea0d7bee863ee98cd799b4e8e84431"
+    },
+    "LOADING.md": {
+      "bytes": 853,
+      "sha256": "e618b9ed075d6dc21639f6d9f2a7ecf1dad9fb67d112ddf72458851cc67a4cf7"
+    },
     "MINIAZ.p": {
-      "bytes": 9839,
-      "sha256": "14e1f4f0568833f0d8aeaef5cd44c0012cd766f520d90d1478f76c4b3f0bb7c6"
+      "bytes": 10013,
+      "sha256": "529946ff90ced4cf1de51471800298216113e88b47801daebc966171b9672e6c"
+    },
+    "MINIAZ.wav": {
+      "bytes": 23565768,
+      "sha256": "576fa8db075c1c6d9195d8ee0ddf9d0106cfa674badd13fb7584d855f5e505df"
+    },
+    "PLAYING.md": {
+      "bytes": 2860,
+      "sha256": "7ddf1723f9472150fd4ecb383930fce093236fde6f7eb3322d3911138d67ccd9"
+    },
+    "README.md": {
+      "bytes": 2449,
+      "sha256": "84347b8414ffcc4419fd2ad46636e8726a16db77338d8b56942c22c4067d2a82"
+    },
+    "REFERENCES.md": {
+      "bytes": 5055,
+      "sha256": "610adb542a8b9fb9160cc17ee2efca74686f70aba0ac41e4079c4232bc819196"
     },
     "src/basic_compaction.py": {
-      "bytes": 1319,
-      "sha256": "7def378bea56d430cc99904e50385e928a290da843ec12d4b88c81923d6af69c"
+      "bytes": 1958,
+      "sha256": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134"
+    },
+    "src/book.asm": {
+      "bytes": 2514,
+      "sha256": "fdf0e8b571e131c2b322269c48709f4208e6c0f04a442f4c150d84aada5ed6d3"
     },
     "src/build_native.py": {
-      "bytes": 3506,
-      "sha256": "895f269339f28ea4baec41ab92a57322df18449ecb35bf674696a86560e380b9"
+      "bytes": 4477,
+      "sha256": "f0e216b747ad8b6bfe5c74c57d9b72f505e261ac977c03a3a04e965abefafb2d"
     },
     "src/build_p.py": {
-      "bytes": 2057,
-      "sha256": "db146a1d8bca9e2ebc6c17f639c477bdaf08af1dbad9d3a7d324152992d73274"
+      "bytes": 2047,
+      "sha256": "f1af9679a498b2eb126e7ea37b26054cfc57b27e2e3450809aa1a944ce7c07ff"
     },
     "src/core.asm": {
-      "bytes": 15165,
-      "sha256": "325a6143a05ad61531ab38d40104c433b9c3a71c935fcdc3510a073a8feb8df6"
+      "bytes": 18875,
+      "sha256": "c2f069d17c893352ae63f079c6ebd6a29d9a2e0d6328f9f50a79363c37c62190"
     },
-    "src/engine.asm": {
-      "bytes": 1027,
-      "sha256": "3239e1eb69020cfc040a58b2046fd0f1fe22ca584eba9a384872f1b0ff9e50ef"
+    "src/input.asm": {
+      "bytes": 4711,
+      "sha256": "866fd468c91c11fe0c17da9c94b92a3d161b8448dc8464b4681332f7b99b331f"
+    },
+    "src/level_config.json": {
+      "bytes": 425,
+      "sha256": "77bec6007e5ef169183c5c4150547aa49bcd6a9b5976f666d0fbe936fff7fe28"
     },
     "src/levels.asm": {
-      "bytes": 2784,
-      "sha256": "2b67dfb2eaec9a938fb69ca24ae3f557eafc49c8f45cacab3f87d0c47243e965"
+      "bytes": 2776,
+      "sha256": "b0d5c26217d3dc4248ed3c12ed9f230cd77c0520a21a49d78e51d727f800cda6"
     },
     "src/model.inc": {
-      "bytes": 6870,
-      "sha256": "36e1da1b83efd8d51cb2c629109cecf57daf4b8bf64e7b7c95ffe349da4b0cd1"
+      "bytes": 6854,
+      "sha256": "0b769806c7cb5da781cbd6cc760adeb98c40ca533aaeb7f2aa6ca3f0c68d7eaa"
     },
     "src/platform.inc": {
       "bytes": 340,
       "sha256": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a"
     },
     "src/render.asm": {
-      "bytes": 914,
-      "sha256": "e7c9b86dc30918fc67e76e5b63544778a90199ec3b292ed5afc04d373e8402c6"
+      "bytes": 4246,
+      "sha256": "029892e8da8a9119d31fcdfe7f1afdb1c4ec0ba5dbd81f270da910245165ca43"
     },
     "src/reserve.asm": {
       "bytes": 869,
       "sha256": "de53009deb467983c1e8a9d4378ddb5f018eac85ae9dc846162d5f7b96b12aa5"
     },
     "src/search.asm": {
-      "bytes": 22776,
-      "sha256": "f819f0ccc99dbe1f93d4bcbc24b802f3a987d929f7d81a4073ea498ae44119b9"
+      "bytes": 22468,
+      "sha256": "1065bc448cd51843f79c9b055c0169cf641acdcdb27a25d71c49ca62c7042be7"
     },
     "src/search_v2_params.inc": {
       "bytes": 378,
       "sha256": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0"
     },
     "src/tool_paths.py": {
-      "bytes": 236,
-      "sha256": "7ddbb8e57650c42f2c6d49bb96b3343c6a22a492f7c7d628c1209bdbb693c1a2"
+      "bytes": 163,
+      "sha256": "f20152ab0f72e50d3381beb9db11881b033dbe4fa884b33265c8017017afd02d"
     },
     "src/ui.bas": {
-      "bytes": 2079,
-      "sha256": "5f4ce8f9760df71e91ff14a0524dd91e2014b2e926683bba203c24e8defb2055"
+      "bytes": 992,
+      "sha256": "152f1deffcd2c50f44adfceb7c40f08568c57053cf4272e92ff17cf13e00dabb"
     },
     "src/video.asm": {
       "bytes": 1215,
       "sha256": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714"
-    },
-    "src/weights/model.bin": {
-      "bytes": 1858,
-      "sha256": "4b1c3b5a39d06fc98ca1547ef9a3f9e6f4d0fe3ed47b0e57d6b6229f9d7c6b4d"
     }
   },
-  "training_code_included": false,
-  "foreign_roms_or_tools_included": false
+  "image": {
+    "bytes": 10013,
+    "path": "MINIAZ.p",
+    "sha256": "529946ff90ced4cf1de51471800298216113e88b47801daebc966171b9672e6c"
+  },
+  "model": {
+    "bytes": 1858,
+    "canonical_source": "src/model.inc",
+    "sha256": "72b8a5083ae0a6efe790ac0c338c786283195480e1064fd0bd3e847f6662cf43"
+  },
+  "native": {
+    "bytes": 8311,
+    "sha256": "bca3a2f459e3f6735ae4650c5fbbe4cbbc10e191769b00a62c75747ab783ae71"
+  },
+  "reproducible_public_only_build": true,
+  "schema": "zx81-mini-az-numbered-sixlevel-release-v1",
+  "third_party_roms_or_tools_included": false,
+  "training_software_included": false,
+  "verification": {
+    "actual_opcode_audits": true,
+    "audio_decoders": 2,
+    "board_rotation": false,
+    "capture_separator": "X",
+    "displayed_real_halfmoves": 4,
+    "en_passant_capture_marker": true,
+    "enter_auto_assigns_new_side_to_human": true,
+    "enter_auto_exactly_one_halfmove": true,
+    "existing_terminal_exceptions": 6,
+    "fixture_minimum_observed_gap_bytes": 11,
+    "full_game": {
+      "both_human_assignments": true,
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "opcode_samples": 901986125,
+      "opcode_violations": 0,
+      "plies": 30,
+      "result": "0-1",
+      "termination": "CHECKMATE",
+      "undo_count": 1
+    },
+    "full_game_minimum_observed_gap_bytes": 70,
+    "fullmove_numbering": true,
+    "keyboard_timing_cases": 6,
+    "level_targets_seconds": [
+      20,
+      40,
+      60,
+      120,
+      180,
+      360
+    ],
+    "limitations": [
+      "Nominal position-based time budgets are not exact clocks or universal deadlines.",
+      "Finite tests and fixture stack margins do not establish worst-case memory safety or universal video stability."
+    ],
+    "measured_seconds": [
+      {
+        "level": 1,
+        "maximum": 22.247,
+        "minimum": 16.507
+      },
+      {
+        "level": 2,
+        "maximum": 43.647,
+        "minimum": 36.748
+      },
+      {
+        "level": 3,
+        "maximum": 67.459,
+        "minimum": 57.428
+      },
+      {
+        "level": 4,
+        "maximum": 134.989,
+        "minimum": 111.327
+      },
+      {
+        "level": 5,
+        "maximum": 208.564,
+        "minimum": 165.794
+      },
+      {
+        "level": 6,
+        "maximum": 429.673,
+        "minimum": 327.939
+      }
+    ],
+    "nn_cases": 460,
+    "nn_cpu_calls": 716,
+    "normal_timing_cases": 54,
+    "opcode_violations": 0,
+    "physical_hardware_tested": false,
+    "playing_strength_measured": false,
+    "quiet_separator": "-",
+    "regression_test_executions": 101,
+    "retained_opcode_states": 113,
+    "scope": "Finite emitted-Z80 CPU and original-ROM emulator qualification, not physical hardware or playing-strength validation",
+    "timing_rom_cases": 60,
+    "timing_tolerance_percent": 20,
+    "v2_cases": 15,
+    "v2_cpu_calls": 78
+  }
 }
+

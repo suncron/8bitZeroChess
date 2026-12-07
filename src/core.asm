@@ -32,6 +32,18 @@ HE: EQU 0x6841
 HBASE: EQU 0x6E00
 HWORK: EQU 0x6E40
 HLOG: EQU 0x6E80
+; Persistent game/UI state; outside the 150-pair reversible log.
+GAME_UNDO: EQU 0x6FAC
+GAME_HISTORY: EQU 0x6FBC ; HC,HS,HE before last real commit
+GAME_VALID: EQU 0x6FBF
+GAME_MOVES: EQU 0x6FC0 ; newest first: from/to/(promotion low3 | capture bit7)
+GAME_EVICT: EQU 0x6FCC
+GAME_COUNT: EQU 0x6FCF
+GAME_OLDCOUNT: EQU 0x6FD0
+GAME_RESULT: EQU 0x6FD1 ; pre-commit adjudication, independent of later HUMAN changes
+GAME_NUMBER: EQU 0x6FD3 ; unsigned fullmove number, modulo 65536, initially 1
+GAME_OLDNUMBER: EQU 0x6FD5 ; exact pre-commit number for one-halfmove undo
+HUMAN: EQU 0x682F ; assigned human color, not current side
 
 core_init:
  ld hl,0x6800
@@ -39,35 +51,8 @@ core_init:
  ld bc,127
  ld (hl),0
  ldir
- ld hl,BOARD
- ld de,BOARD+1
- ld bc,127
- ld (hl),0
- ldir
- ld hl,core_back
- ld de,BOARD
- ld bc,8
- ldir
- ld hl,core_back
- ld de,BOARD+112
- ld b,8
-core_init_black:
- ld a,(hl)
- or 8
- ld (de),a
- inc hl
- inc de
- djnz core_init_black
- ld hl,BOARD+16
- ld de,BOARD+96
- ld b,8
-core_init_pawns:
- ld (hl),1
- ld a,9
- ld (de),a
- inc hl
- inc de
- djnz core_init_pawns
+ ld b,1
+ call core_start_board
  ld a,15
  ld (CR),a
  ld a,255
@@ -77,9 +62,70 @@ core_init_pawns:
  ld (CW),a
  ld a,116
  ld (CB),a
+ ; INIT owns all persistent tail bytes, independently of HC/root generation.
+ ld hl,GAME_UNDO
+ ld de,GAME_UNDO+1
+ ld bc,51
+ ld (hl),0
+ ldir
+ ld a,1
+ ld (GAME_NUMBER),a
  jp history_reset
 core_back:
  defb 4,2,3,5,6,3,2,4
+
+core_start_board:
+ ld de,BOARD
+book_cell:
+ ld a,e
+ and 8
+ ld c,0
+ jr nz,book_compare
+ ld a,e
+ and 0x70
+ jr z,book_back_white
+ cp 0x70
+ jr z,book_back_black
+ cp 0x10
+ jr z,book_pawn_white
+ cp 0x60
+ jr nz,book_compare
+ ld c,9
+ jr book_compare
+book_pawn_white:
+ inc c
+ jr book_compare
+book_back_black:
+ ld c,8
+book_back_white:
+ ld a,e
+ and 7
+ ld hl,core_back
+ add a,l
+ ld l,a
+ jr nc,core_start_no_carry
+ inc h
+core_start_no_carry:
+ ld a,c
+ or (hl)
+ ld c,a
+book_compare:
+ bit 0,b
+ jr z,core_start_compare
+ ld a,c
+ ld (de),a
+ jr core_start_next
+core_start_compare:
+ ld a,(de)
+ cp c
+ ret nz
+core_start_next:
+ inc e
+ ld a,e
+ or a
+ jr nz,book_cell
+ xor a
+ ret
 
 ; D source, E destination, A piece. Attack geometry, no color test.
 core_geom:
@@ -96,14 +142,15 @@ core_geom:
  ld (DX),a
  call core_abs
  ld (AX),a
+ ld h,a
  ld a,e
  and 0x70
  ld c,a
  ld a,d
  and 0x70
- ld h,a
+ ld l,a
  ld a,c
- sub h
+ sub l
  sra a
  sra a
  sra a
@@ -111,6 +158,7 @@ core_geom:
  ld (DY),a
  call core_abs
  ld (AY),a
+ ld l,a
  ld a,b
  cp 1
  jr z,core_geom_pawn
@@ -118,9 +166,9 @@ core_geom:
  jr z,core_geom_knight
  cp 6
  jr z,core_geom_king
- ld a,(AX)
+ ld a,h
  ld c,a
- ld a,(AY)
+ ld a,l
  cp c
  jr z,core_geom_diag
  ld a,b
@@ -129,7 +177,7 @@ core_geom:
  ld a,c
  or a
  jr z,core_geom_ray
- ld a,(AY)
+ ld a,l
  or a
  jr nz,core_no
  jr core_geom_ray
@@ -173,21 +221,21 @@ core_yes:
  or a
  ret
 core_geom_king:
- ld a,(AX)
+ ld a,h
  cp 2
  jr nc,core_no
  ld c,a
- ld a,(AY)
+ ld a,l
  cp 2
  jr nc,core_no
  or c
  ret
 core_geom_knight:
- ld a,(AX)
+ ld a,h
  or a
  jr z,core_no
  ld c,a
- ld a,(AY)
+ ld a,l
  or a
  jr z,core_no
  add a,c
@@ -195,7 +243,7 @@ core_geom_knight:
  jr z,core_yes
  jr core_no
 core_geom_pawn:
- ld a,(AX)
+ ld a,h
  cp 1
  jr nz,core_no
  ld l,d
@@ -273,11 +321,12 @@ core_undo_ptr:
 core_undo_index:
  ld l,a
  ld h,0
- add hl,hl
- add hl,hl
- add hl,hl
- add hl,hl
  ld de,0x6C00
+core_node_scaled:
+ add hl,hl
+ add hl,hl
+ add hl,hl
+ add hl,hl
  add hl,de
  push hl
  pop IY
@@ -517,10 +566,8 @@ core_unmake_meta:
  ret
 
 root_gen:
- ld a,(CF)
- push af
- ld a,(CT)
- push af
+ ld hl,(CF)
+ push hl
  ld a,(CP)
  push af
  xor a
@@ -612,11 +659,7 @@ core_gen_pdir:
  cp e
  jp nz,core_gen_nextto
 core_gen_pcapture:
- ld a,(GP)
- call core_geom
- or a
- jp z,core_gen_nextto
- jr core_gen_candidate
+ jr core_gen_geometry
 core_gen_pdouble:
  ld a,d
  and 0x70
@@ -748,10 +791,8 @@ core_gen_history:
  call core_terminal
  pop af
  ld (CP),a
- pop af
- ld (CT),a
- pop af
- ld (CF),a
+ pop hl
+ ld (CF),hl
  ret
 core_gen_castle:
  call core_castle
@@ -898,8 +939,20 @@ core_terminal_draws:
 core_claimable:
  ld a,1
  ld (0x6821),a
+ ; Preserve legacy hypothetical claim policy independently of assignment.
+ ; Search classifies an optional claim as an UNPROVEN zero, never mate proof.
+ ld a,(CU)
+ or a
+ jr z,core_real_claim_policy
  ld a,(CS)
  or a
+ ret z
+ jr core_draw
+core_real_claim_policy:
+ ld a,(HUMAN)
+ ld b,a
+ ld a,(CS)
+ cp b
  ret z
 core_draw:
  ld a,3
@@ -957,28 +1010,34 @@ core_dead_next:
  jp core_no
 
 core_try:
+ ; Preserve actual adjudication before legal generation can apply claim policy.
+ ; Rejected-input/error status is not a terminal game result.
+ ld a,(0x6801)
+ cp 4
+ jr c,core_try_save_result
+ xor a
+core_try_save_result:
+ push af
  call root_gen
  ld hl,MOVES
  ld bc,(CN)
 core_try_loop:
  ld a,b
  or c
- jr z,core_illegal
+ jr z,core_try_illegal
  push bc
- ld a,(CF)
+ push hl
+ ld de,CF
+ ld b,3
+core_try_compare:
+ ld a,(de)
  cp (hl)
- jr nz,core_try_skip
+ jr nz,core_try_compared
+ inc de
  inc hl
- ld a,(CT)
- cp (hl)
- dec hl
- jr nz,core_try_skip
- inc hl
- inc hl
- ld a,(CP)
- cp (hl)
- dec hl
- dec hl
+ djnz core_try_compare
+core_try_compared:
+ pop hl
  jr z,core_try_found
 core_try_skip:
  inc hl
@@ -989,7 +1048,21 @@ core_try_skip:
  jr core_try_loop
 core_try_found:
  pop bc
+ pop af
+ ld (GAME_RESULT),a
+ ld hl,HC
+ ld de,GAME_HISTORY
+ ld bc,3
+ ldir
  call make_move
+ ; Save the actual move BEFORE history_commit and root_gen legality probes.
+ ld hl,0x6C00
+ ld de,GAME_UNDO
+ ld bc,16
+ ldir
+ ld a,1
+ ld (GAME_VALID),a
+ call core_record_move
  call history_commit
  xor a
  ld (CU),a
@@ -1008,6 +1081,8 @@ core_try_found:
  cp 3
  jp nc,core_draw
  ret
+core_try_illegal:
+ pop af
 core_illegal:
  xor a
  ld (0x680F),a
@@ -1022,7 +1097,115 @@ core_claim:
  ld a,(0x6822)
  cp 3
  jp nc,core_draw
- jp core_illegal
+ jr core_illegal
+
+; Display history only changes on successful real commits, never make_move.
+core_record_move:
+ ld hl,(GAME_NUMBER)
+ ld (GAME_OLDNUMBER),hl
+ ld a,(CS)
+ or a
+ jr nz,core_record_number
+ inc hl
+ ld (GAME_NUMBER),hl
+core_record_number:
+ ld hl,GAME_MOVES+9
+ ld de,GAME_EVICT
+ ld bc,3
+ ldir
+ ld a,(GAME_COUNT)
+ ld (GAME_OLDCOUNT),a
+ cp 4
+ jr z,core_record_shift
+ inc a
+ ld (GAME_COUNT),a
+core_record_shift:
+ ld hl,GAME_MOVES+8
+ ld de,GAME_MOVES+11
+ ld bc,9
+ lddr
+ ld hl,CF
+ ld de,GAME_MOVES
+ ld bc,3
+ ldir
+ ; Saved actual unmake record includes the captured pawn for en passant.
+ ld a,(GAME_UNDO+3)
+ or a
+ ret z
+ dec de
+ ex de,hl
+ set 7,(hl)
+ ret
+
+; One real halfmove only. Hypothetical make/unmake never owns GAME_UNDO.
+core_game_undo:
+ ld a,(GAME_VALID)
+ or a
+ jr z,core_illegal
+ xor a
+ ld (GAME_VALID),a
+ ld (0x680F),a
+ ld (0x6870),a ; invalidate NN cache after changing the position
+ ld hl,GAME_UNDO
+ ld de,0x6C00
+ ld bc,16
+ ldir
+ ld a,1
+ ld (CU),a
+ call unmake_move
+ ld hl,GAME_HISTORY
+ ld de,HC
+ ld bc,3
+ ldir
+ ; Reset destroys HBASE, never HLOG. Reconstruct the prior base backwards
+ ; from the restored pre-move board and its still-intact reversible prefix.
+ ld hl,BOARD
+ ld de,HBASE
+ ld b,8
+ call history_copy_row
+ ld a,(HC)
+core_undo_history:
+ or a
+ jr z,core_undo_ready
+ dec a
+ ld (GY),a
+ ld l,a
+ ld h,0
+ add hl,hl
+ ld de,HLOG
+ add hl,de
+ ld a,(hl)
+ call history_sq64
+ ld e,a
+ inc hl
+ ld a,(hl)
+ call history_sq64
+ ld l,a
+ ld h,0x6E
+ ld a,(hl)
+ ld (hl),0
+ ld l,e
+ ld (hl),a
+ ld a,(GY)
+ jr core_undo_history
+core_undo_ready:
+ ld hl,GAME_MOVES+3
+ ld de,GAME_MOVES
+ ld bc,9
+ ldir
+ ld hl,GAME_EVICT
+ ld bc,3
+ ldir
+ ld a,(GAME_OLDCOUNT)
+ ld (GAME_COUNT),a
+ ld hl,(GAME_OLDNUMBER)
+ ld (GAME_NUMBER),hl
+ call root_gen
+ ; Undo restores the previous adjudication; it must not make a new claim
+ ; just because X changed the human assignment after the committed move.
+ ld a,(GAME_RESULT)
+ ld (0x6801),a
+ ret
 
 ; Exact history: 64-byte base,64-byte replay,150 reversible pairs.
 history_reset:
@@ -1047,10 +1230,10 @@ history_copy_row:
 history_commit:
  ld a,(CI)
  or a
- jp nz,history_reset
+ jr nz,history_reset
  ld a,(HC)
  cp 150
- jp nc,history_reset
+ jr nc,history_reset
  ld l,a
  ld h,0
  add hl,hl
@@ -1137,7 +1320,7 @@ history_advance:
  ld a,(GY)
  inc a
  ld (GY),a
- jp history_replay
+ jr history_replay
 history_done:
  ; Only a real root is already included by the real-history replay.
  ld a,(CU)
@@ -1153,14 +1336,12 @@ history_store:
  ret
 history_sq64:
  ld c,a
- and 7
- push af
- ld a,c
- and 0x70
- srl a
- ld c,a
- pop af
- or c
+ rrca
+ xor c
+ and 56
+ xor c
+ and 63
+ or a
  ret
 ; Search-only exact repetition. Replay reversible hypothetical moves BACKWARD
 ; in HWORK, never in BOARD or the real log. Stop before any irreversible edge.

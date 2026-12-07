@@ -60,7 +60,7 @@ level_mobility:
     ADD HL,DE
     JR level_denominator
 level_sliders:
-    ; Sparse sliders with continuous display: D=21+3P+M+8(if any queen).
+    ; Sparse sliders with continuous display: D=15+3P+M+8(if any queen).
     LD E,L
     LD D,0
     ADD HL,HL
@@ -68,7 +68,7 @@ level_sliders:
     LD A,(API+68)
     LD E,A
     ADD HL,DE
-    LD DE,21
+    LD DE,15
     ADD HL,DE
     LD A,(API+114)
     AND 8
@@ -104,7 +104,7 @@ level_denominator:
     LD A,(API+66)
     CP 1
     JR C,level_default
-    CP 4
+    CP 7
     JR C,level_valid
 level_default:
     LD A,1
@@ -125,13 +125,8 @@ level_valid:
     RR E
     ADD HL,DE
     LD DE,(API+69)
-    LD BC,0
 level_divide:
-    OR A
-    SBC HL,DE
-    JR C,level_done
-    INC BC
-    JR level_divide
+    CALL s_div
 level_done:
     LD A,B
     CP 4
@@ -152,8 +147,7 @@ level_store:
     LD (API+16),A
     LD A,B
     LD (API+71),A
-    XOR A
-    LD (API+1),A
+    ; root_gen established API+1=0; all intervening budget work preserves it.
     RET
 level_targets:
-    DEFW 1632,3786,6010
+    DEFW 1632,3786,6010,11801,17902,35800

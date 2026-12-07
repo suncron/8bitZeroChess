@@ -21,12 +21,23 @@ def assemble(source,stem):
     stem.with_suffix('.labels.json').write_text(json.dumps(labels,indent=2)+'\n')
     return binary,labels
 
+def model_payload():
+    """The shipped Z80 DEFB include is the build authority, not a training tree."""
+    data=bytearray()
+    for line in (HERE/'model.inc').read_text(encoding='ascii').splitlines():
+        text=line.split(';',1)[0].strip()
+        if not text:continue
+        directive,values=text.split(None,1)
+        if directive.lower()!='defb':raise ValueError('model.inc must contain literal DEFB bytes only')
+        data.extend(int(v.strip(),0) for v in values.split(','))
+    model=bytes(data)
+    assert len(model)==1858 and model[:4]==b'ZPV1','Not the contracted shipped ZPV1 export'
+    return model
+
 def build():
-    for p in ('core.asm','search.asm','search_v2_params.inc','levels.asm','weights/model.bin'):
+    for p in ('core.asm','search.asm','search_v2_params.inc','levels.asm','input.asm','book.asm','model.inc'):
         if not (HERE/p).is_file():raise FileNotFoundError('Required genuine component: '+p)
-    model=(HERE/'weights/model.bin').read_bytes()
-    assert len(model)==1858 and model[:4]==b'ZPV1','Not the contracted trained ZPV1 export'
-    (HERE/'model.inc').write_text('\n'.join('    defb '+','.join(map(str,model[i:i+16])) for i in range(0,len(model),16))+'\n')
+    model=model_payload()
     (HERE/'engine.asm').write_text('''    org 16514
     include "platform.inc"
 entry:
@@ -53,8 +64,16 @@ entry_without_video:
     pop ix
     pop iy
 entry_result:
+    push af
+    ld a,(API)
+    cp 9
+    ld a,(API+117)
+    jr z,entry_return
     ld a,(API+1)
+entry_return:
     ld c,a
+    pop af
+    ld a,c
     ld b,0
     ret
 dispatch:
@@ -75,6 +94,12 @@ dispatch:
     jp z,level_budget
     cp 7
     jp z,render_board
+    cp 8
+    jp z,core_game_undo
+    cp 9
+    jp z,input_move
+    cp 10
+    jp z,input_best_commit
     ld a,5
     ld (API+1),a
     ret
@@ -87,6 +112,8 @@ dispatch_nn:
     include "search.asm"
     include "levels.asm"
     include "render.asm"
+    include "input.asm"
+    include "book.asm"
 MODEL:
     include "model.inc"
 image_end:
@@ -95,7 +122,9 @@ image_end:
     assert labels['entry']==ORIGIN and labels['image_end']==ORIGIN+binary.stat().st_size
     assert labels['image_end']<0x6800,'Native payload crosses protected workspace'
     assert binary.read_bytes()[labels['MODEL']-ORIGIN:]==model
-    report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':sha(HERE/'weights/model.bin'),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['platform.inc','reserve.asm','video.asm','render.asm','core.asm','search.asm','search_v2_params.inc','levels.asm','model.inc','engine.asm']}}
+    report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':hashlib.sha256(model).hexdigest(),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['platform.inc','reserve.asm','video.asm','render.asm','input.asm','book.asm','core.asm','search.asm','search_v2_params.inc','levels.asm','model.inc','engine.asm']}}
+    config=json.loads((HERE/'level_config.json').read_text())
+    report.update(level_count=6,targets_seconds=config['targets_seconds'],simulation_cap=1024,tree_nodes=256,tree_node_bytes=16,maximum_depth=15,level_calibration='Rebuilding alone is not timing evidence; see supplied RELEASE.json')
     (HERE/'native-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ('labels','sources')},indent=2))
     return report

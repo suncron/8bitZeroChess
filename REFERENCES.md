@@ -1,40 +1,31 @@
 # References and origins
 
+These primary sources identify ideas used in the program, not equivalent implementations or evidence of playing strength.
+
 ## Search and evaluation
 
-- **AlphaZero-style search:** Silver et al. describe a joint policy/value network and Monte Carlo tree search that combines move priors, evaluations and visit counts.[1]
-  This project adapts that idea to a small Z80 policy/value search with integer PUCT selection. It is not an AlphaZero port and makes no claim to comparable playing strength.
-- **NNUE principles from the Stockfish documentation:** sparse inputs, incrementally updated affine accumulators, integer quantization and clipped ReLU.[2]
-  This implementation stores raw sums before clipping and updates them when features change. The `0..31` activation range is specific to this project.
-  It is an independent adaptation, not a Stockfish port: it uses no Stockfish weights and does not promise compatibility with Stockfish network architectures or weight formats.
-- **Terminal mate proofs:** Winands, Björnsson and Saito describe MCTS-Solver with separate proven win/loss values and their backpropagation.[4]
-  Here, proofs start only from generated checkmate positions: a child lost for the opponent proves a win; a loss requires a complete child list in which every child is won for the opponent.
-  A high network evaluation is not a mate proof. Leaves limited by memory or depth remain unproven. There is no draw-proof state or shortest-mate guarantee.
+- **Policy/value network and MCTS:** Silver et al., *Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm* (2017), describe learned move priors and values guiding Monte Carlo tree search, with root visits providing a move policy.[1] This project adapts that architecture to a tiny integer network and bounded Z80 PUCT search; it is not an AlphaZero port or a claim to comparable strength.
+- **Incremental integer inference:** the Stockfish NNUE documentation explains sparse features, incrementally updated affine accumulators, quantization and clipped ReLU.[2] This implementation reuses raw board accumulators before clipping and reapplies metadata separately. Its four hidden units, ternary input weights, `0..31` clipping and ZPV1 format are project-specific, not Stockfish architecture/weight compatibility. No Stockfish weights are supplied.
+- **Terminal win/loss propagation:** Winands, Björnsson and Saito, *Monte-Carlo Tree Search Solver* (2008), describe proven outcomes propagated separately from sampled evaluations.[4] Here a generated checkmate can prove a loss, a child lost for the opponent can prove a win, and a loss requires a complete list of opponent-win children. Network saturation and depth/pool cutoffs do not prove mate; no draw-proof or shortest-mate claim is made.
 
-## Chess rules and project-specific adaptations
+Integer FPU reduction, PUCT scaling/rounding, factorized from/to/promotion logits, exact repetition over real history plus the hypothetical path, compact make/unmake records and the opening table are implementation choices. These citations do not establish an external origin for every line of code or numeric constant.
 
-- **Rules reference:** the FIDE Laws of Chess (2023), particularly Article 3 for legal moves, castling, en passant and promotion; Article 5 for game endings; and Article 9 for repetition and move-count rules.[3]
-  Threefold repetition and the 50-move rule permit a claim. Fivefold repetition and the 75-move rule end the game automatically, with checkmate on the last move taking precedence.[3]
-  This is the rules reference, not a claim of complete tournament administration or FIDE certification.
-- **Project-specific adaptations:** integer first-play urgency (FPU) with a reduction from the parent value, PUCT scaling and rounding, exact repetition checks across real history and the search path, and compact internal make/unmake records.
-  These are not claims of copied external source code, and the memory layouts and numeric formats are not external standards.
-  Search conservatively treats an available draw claim as a zero-valued leaf, rather than optimally solving the optional claim or assigning a mate proof.
+## Rules and platform
+
+- **Rules reference:** the FIDE Laws of Chess (2023), especially Articles 3, 5 and 9, cover legal moves and game endings, including claimable threefold/50-move and automatic fivefold/75-move draws, with checkmate precedence on the last move.[3] The program does not implement full tournament administration, and its limited material-based dead-position detection is not a complete test for all dead positions.
+- **ZX81 system variables:** Steven Vickers, *ZX81 BASIC Programming*, chapter 28, documents the two-byte FRAMES variable at address **16436** and its display-frame countdown.[7] The opening selector mixes its low byte with the Z80 refresh register after INPUT returns; this is timing variation, not a source of cryptographic entropy.
+- **LFSR feedback:** Philip Koopman's *Maximal Length LFSR Feedback Terms* gives the right-shifting recurrence; its 8-bit table includes **B8**.[8][9] This project uses that feedback in an 8-bit Galois LFSR, repairs zero to one and rejects states 253–255 before mapping the remaining states to four choices. The book contents and rejection mapping are project-specific.
 
 ## External build tools
 
-- **zxtools / zxtext2p**, by Charlie Robson: converts a text representation of a ZX81 BASIC program to a `.P` file.[5]
-- **pyz80 1.3.0**, by Andrew Collier and contributors: a Z80 cross-assembler.[6]
+- Charlie Robson's **zxtools / zxtext2p** converts textual ZX81 BASIC to a P-file; the build also uses zxtool for native REM insertion and autostart.[5]
+- Andrew Collier and contributors' **pyz80 1.3.0** is the Z80 cross-assembler used by the build.[6]
 
-Obtain or install these tools separately from their original sources. Their binaries are not included in this release, and their own licences apply.
+Obtain the tools separately from their original sources. Their binaries and a ZX81 ROM are not included. Tool licences apply to those tools independently; these references do not grant rights to third-party material.
 
-These references explain the ideas behind the implementation. They do not replace testing of the supplied program or establish its playing strength.
+## Cassette audio
 
-[1]: https://arxiv.org/abs/1712.01815
-[2]: https://official-stockfish.github.io/docs/nnue-pytorch-wiki/docs/nnue.html
-[3]: https://handbook.fide.com/chapter/E012023
-[4]: https://dke.maastrichtuniversity.nl/m.winands/documents/uctloa.pdf
-[5]: https://github.com/charlierobson/zxtools
-[6]: https://pypi.org/project/pyz80/1.3.0
+The supplied WAV was generated with Simon Holdsworth's ZX81 Tape Utilities.[10] Its complete program SAVE area was decoded with that library and independently with `zx81putil`.[11] These checks establish software round-trip integrity, not loading reliability on physical hardware. Neither converter is required to rebuild the supplied P-file, and neither tool binary is included.
 
 ## Sources
 
@@ -44,3 +35,8 @@ These references explain the ideas behind the implementation. They do not replac
 [4] https://dke.maastrichtuniversity.nl/m.winands/documents/uctloa.pdf — Winands, Björnsson and Saito (2008): Monte-Carlo Tree Search Solver
 [5] https://github.com/charlierobson/zxtools — Charlie Robson: zxtools / zxtext2p
 [6] https://pypi.org/project/pyz80/1.3.0 — Andrew Collier et al.: pyz80 1.3.0
+[7] https://worldofspectrum.net/ZX81BasicProgramming/chap28.html — Steven Vickers: ZX81 BASIC Programming, chapter 28
+[8] https://users.ece.cmu.edu/~koopman/lfsr — Philip Koopman: Maximal Length LFSR Feedback Terms
+[9] https://users.ece.cmu.edu/~koopman/lfsr/8.txt — Philip Koopman: 8-bit maximal-length LFSR feedback terms
+[10] https://zx81stuff.org.uk/zx81/tapeutils/overview.html — Simon Holdsworth: ZX81 Tape Utilities
+[11] https://github.com/mcleod-ideafix/zx81putil — ZX81 P-file / WAV conversion utility
