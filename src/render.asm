@@ -2,6 +2,7 @@
 ; All 32 cells per row are written; existing NEWLINEs are retained.
 ; No ROM calls, no evaluation or rule changes. IY is video-adapter protected.
 render_board:
+    call render_stats
     call render_side
     call render_human
     ld iy,BOARD+112
@@ -195,6 +196,30 @@ render_digit_next:
     pop de
     pop bc
     ret
+render_stats:
+    ld hl,(0x400C)
+    ld de,628 ; row19, col0: leading NEWLINE + 19*33
+    add hl,de
+    ex de,hl
+    ld hl,render_stats_sim
+    ld bc,4
+    ldir
+    ex de,hl
+    ld de,(MOVE_STATS)
+    call render_number
+    ex de,hl
+    ld hl,render_stats_depth
+    ld bc,7
+    ldir
+    ex de,hl
+    ld a,(MOVE_STATS+2)
+    ld e,a
+    ld d,0
+    jp render_number
+render_stats_sim:
+    defb 56,46,50,0 ; SIM
+render_stats_depth:
+    defb 0,41,42,53,57,45,0 ; DEPTH
 render_divisors:
     defw 10000,1000,100,10
 render_coordinate:

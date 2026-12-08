@@ -58,15 +58,22 @@
   "cassette_audio": {
     "bits_per_sample": 16,
     "channels": 1,
-    "frames": 11770002,
-    "program_save_bytes": 9976,
-    "program_save_sha256": "2e869f82e8f7572f40a99bb563e099a1b4c52184ed5c86fab3291d8259984c99",
+    "frames": 11857964,
+    "program_save_bytes": 10040,
+    "program_save_sha256": "cc24cfefcc0500e81d6c16c38c67b28ba0c2243fd44e5ec31452af218deae4e2",
     "sample_rate": 44100,
-    "seconds": 266.8934693877551,
-    "wav_bytes": 23540048,
-    "wav_sha256": "1632d3cceaa02ffdb5fe9b3823e8ec5b733c5a637fff1088c9fbfb67122dab59"
+    "seconds": 268.8880725623583,
+    "wav_bytes": 23715972,
+    "wav_sha256": "821316e1da2c4036cfe468d7ae453a69f54140c42ccb02521b2121306360c84a"
   },
   "features": {
+    "display_statistics": {
+      "DEPTH": "maximum reached search ply",
+      "SIM": "completed simulations of last real search",
+      "boot_new_human_book": "0/0",
+      "invalid_level_idle": "retain last real result",
+      "undo": "clears to 0/0"
+    },
     "displayed_fullmove_rows": 3,
     "extra_level_multipliers": {
       "7": 2,
@@ -107,20 +114,20 @@
       "sha256": "0676201298e7e895ac00a6533c073df92d9ab516b9ad0cd5a32e5364376e5cab"
     },
     "MINIAZ.p": {
-      "bytes": 9977,
-      "sha256": "55be51f66ceb985a2a8518e641b112bfd530b371f06c695a29c9bc839adbb1bd"
+      "bytes": 10041,
+      "sha256": "3e21dba62840a47945e1a59224d4379e5b359a9c1c20cffa44b17210e46f1ff6"
     },
     "MINIAZ.wav": {
-      "bytes": 23540048,
-      "sha256": "1632d3cceaa02ffdb5fe9b3823e8ec5b733c5a637fff1088c9fbfb67122dab59"
+      "bytes": 23715972,
+      "sha256": "821316e1da2c4036cfe468d7ae453a69f54140c42ccb02521b2121306360c84a"
     },
     "PLAYING.md": {
-      "bytes": 2760,
-      "sha256": "65d5a9d805ab33fc29110a4a2f7b044cfcbd16fc2e5b6c0a0ad28cd92722f8fe"
+      "bytes": 3403,
+      "sha256": "ae369444b440ba930097921a8c197132351f355c287d0e3421c00c5504c21de1"
     },
     "README.md": {
-      "bytes": 2909,
-      "sha256": "33154fd42b012207d8d9071e6006ab59f5843054068f7575e86f3831e7c8668c"
+      "bytes": 3105,
+      "sha256": "dbb0ef0e81c6893f6754d86750dd906df5fe7281381803eb48367ae57dc66b0c"
     },
     "REFERENCES.md": {
       "bytes": 4882,
@@ -143,8 +150,8 @@
       "sha256": "f1af9679a498b2eb126e7ea37b26054cfc57b27e2e3450809aa1a944ce7c07ff"
     },
     "src/core.asm": {
-      "bytes": 21840,
-      "sha256": "9577be282b180062a2568888b1cc76232647b4b06147f7ff18e09a712e0fc4b7"
+      "bytes": 22416,
+      "sha256": "a3f6f1bfd6439d436c5540dfed634b5f649286ec169bdd83f30952b4e6db704d"
     },
     "src/input.asm": {
       "bytes": 4992,
@@ -155,8 +162,8 @@
       "sha256": "8b502123c08e59cc774e0fab2053cf8f30515537fddc7071491b3465af3b3601"
     },
     "src/levels.asm": {
-      "bytes": 2747,
-      "sha256": "8e6447e60d2ecd948b0b15aaf39a34e83e09ed2153197eeb9091fb4b81429c3e"
+      "bytes": 2790,
+      "sha256": "23317b6811e72c5c7cec27d5ef77f435f0b701a20dbd5053d9aa651ba3e98be3"
     },
     "src/model.inc": {
       "bytes": 6562,
@@ -167,8 +174,8 @@
       "sha256": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a"
     },
     "src/render.asm": {
-      "bytes": 4736,
-      "sha256": "e16935aa6de17a01493600719da441e276f015806ab9c9e96885453c67eccac3"
+      "bytes": 5221,
+      "sha256": "e6a70d61187548708d7822f141d7a89167fb4d79bdaf85aaa4312fba2f798ce9"
     },
     "src/reserve.asm": {
       "bytes": 869,
@@ -196,19 +203,19 @@
     }
   },
   "image": {
-    "bytes": 9977,
+    "bytes": 10041,
     "path": "MINIAZ.p",
-    "sha256": "55be51f66ceb985a2a8518e641b112bfd530b371f06c695a29c9bc839adbb1bd"
+    "sha256": "3e21dba62840a47945e1a59224d4379e5b359a9c1c20cffa44b17210e46f1ff6"
   },
   "model": {
     "bytes": 1858,
     "canonical_source": "src/model.inc",
-    "provenance": "Fixed teacher-guided policy/value distillation with a material-focused refinement; no new model training for this release.",
+    "provenance": "Fixed teacher-guided policy/value distillation with a material-focused refinement; unchanged deployment model.",
     "sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968"
   },
   "native": {
-    "bytes": 8278,
-    "sha256": "0d9e84f8b423e46962a8ef5ec0d90d960d75d09fa58a0be27206e7c09efa59ec"
+    "bytes": 8342,
+    "sha256": "b2fe04bbb3675f73c6a0ea018f53a2e9a973cff83ddf712ab53a8a1449b64646"
   },
   "reproducible_public_only_build": true,
   "schema": "zx81-mini-az-release-v2",

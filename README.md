@@ -28,6 +28,7 @@ Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Ca
 - Inverse-video Black pieces.
 - Board visible while the engine thinks.
 - Three numbered fullmove rows with separate White and Black columns.
+- `SIM`: completed simulations in the last real search; `DEPTH`: its maximum reached ply. Selective PUCT depth is not exhaustive minimax depth, and a simulation need not play out a complete game.
 
 ## Thinking levels
 

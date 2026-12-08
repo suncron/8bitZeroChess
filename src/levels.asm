@@ -1,4 +1,4 @@
-; Position-sensitive selected simulation budgets; final timing qualification pending.
+; Position-sensitive simulation budgets for all nine levels.
 ; All core/NN/tree capacities and the trained model remain unchanged.
 ; API+66 level, +67 pieces, +68 mobility, +69..70 denominator, +71 request high.
 ; Unit remains8192 Z80 T-states; fitted common overhead H=2.386703376826005s.
@@ -131,4 +131,4 @@ level_targets:
 ; first; crossing66FF after RAMTOP reservation otherwise presents a transient
 ; STKEND=67xx above the live CPU stack. Preserve the strict opcode audit.
 level_rom_alignment:
-    DEFS 35
+    DEFS 0 ; statistics successor measured ROM stack collision with old padding

@@ -42,6 +42,7 @@ GAME_COUNT: EQU 0x6FD7
 GAME_OLDCOUNT: EQU 0x6FD8
 GAME_RESULT: EQU 0x6FD9 ; pre-commit adjudication, independent of later HUMAN changes
 GAME_NUMBER: EQU 0x6FD3 ; unsigned fullmove number, modulo 65536, initially 1
+MOVE_STATS: EQU 0x6FDD ; completed unsigned16, maximum observed ply byte; ends 0x6FDF
 GAME_OLDNUMBER: EQU 0x6FD5 ; exact pre-commit number for one-halfmove undo
 HUMAN: EQU 0x682F ; assigned human color, not current side
 
@@ -1103,8 +1104,10 @@ core_claim:
  jr c,core_illegal ; both rejected comparisons retain carry; core_draw clears it
  ret
 
+
 ; Display history only changes on successful real commits, never make_move.
 core_record_move:
+ call stats_commit
  ld hl,(GAME_NUMBER)
  ld (GAME_OLDNUMBER),hl
  ld a,(CS)
@@ -1148,6 +1151,7 @@ core_game_undo:
  jr z,core_illegal
  xor a
  ld (GAME_VALID),a
+ call stats_clear
  ld (0x680F),a
  ld (0x6870),a ; invalidate NN cache after changing the position
  ld hl,GAME_UNDO
@@ -1441,4 +1445,27 @@ core_gen_ptr:
  add hl,de
  ld de,MOVES
  add hl,de
+ ret
+
+; Snapshot successful real moves only; API+26 is actual completed simulations.
+; API+24 is NN calls and can differ. INIT zeros these three owned tail bytes.
+stats_commit:
+ ld a,(API)
+ cp 10
+ jr z,stats_engine
+ cp 6
+ jr nz,stats_clear
+stats_engine:
+ ld a,(API+119)
+ or a
+ jr nz,stats_clear
+ ld hl,(API+26)
+ ld a,(API+32)
+ jr stats_store
+stats_clear:
+ ld hl,0
+ xor a
+stats_store:
+ ld (MOVE_STATS),hl
+ ld (MOVE_STATS+2),a
  ret

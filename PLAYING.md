@@ -21,4 +21,10 @@ Enter uppercase commands without spaces, then press NEW LINE:
 
 After `U`, the program **waits at INPUT**, regardless of human assignment: edit the current side's move, use NEW LINE for AUTO, or switch assignment with `X`. A committed move resumes normal assigned-color behavior. Finished games remain at INPUT for `U`, `X` or `S`; other inputs cannot restart play. An ordinary coordinate move still permits the usual reply by the assigned computer side. NEW LINE/AUTO is the explicit single-halfmove side-switching command. No search runs while INPUT is idle. Input is not an immediate search-cancel mechanism.
 
+## Search statistics
+
+`SIM` shows the simulations actually completed by the last real search, not its requested budget or the number of neural-network evaluations. `DEPTH` is that search's maximum reached ply (halfmove), not an exhaustive minimax depth or a strength rating. Cached and terminal work can complete simulations without a new neural evaluation.
+
+A fresh game, a human-only move or an immediate opening-book reply shows `SIM 0 DEPTH 0`. Invalid input, a level change and idle INPUT retain the last real result. Undo clears both values to zero. Values remain visible after a completed search; they are not a live progress counter.
+
 [Back to the project overview](README.md).
