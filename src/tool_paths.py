@@ -1,4 +1,4 @@
-"""Explicit external build tools; no ROM or personal-path fallback."""
+"""Explicit external build-tool root."""
 from pathlib import Path
 import os
 TEST_TOOLS=Path(os.environ["ZX81_TEST_TOOLS"]).resolve()

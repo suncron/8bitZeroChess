@@ -2,7 +2,7 @@
 
 For loading instructions, see [LOADING.md](LOADING.md).
 
-The fixed-orientation 8×8 letter board has White at the bottom, file/rank coordinates, normal White pieces and inverse-video Black pieces. Current side and human assignment appear above the last three numbered fullmove rows. White and Black moves occupy fixed columns. The display retains up to six real halfmoves; after White moves, the current row has an empty Black column. Quiet moves use `-`; captures use `X`, including en passant. Promotion suffixes are retained, for example `E7-E8Q` or `E7XD8Q`. Type coordinate input without separators, for example `E2E4`.
+The fixed-orientation 8×8 letter board has White at the bottom, file/rank coordinates, normal White pieces and inverse-video Black pieces. Current side and human assignment appear above the last three numbered fullmove rows. White and Black moves occupy fixed columns. The display retains up to six real halfmoves; after White moves, the current row has an empty Black column. Promotion suffixes are retained. Enter moves as shown below.
 
 Enter uppercase commands without spaces, then press NEW LINE:
 

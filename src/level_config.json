@@ -1,17 +1,17 @@
 {
   "application_variant": "ZX81 Mini-AZ",
   "clock_hz": 3250000,
-  "expected_model_sha256": "8ea2f74fc3be737d3eac3c2468469fce79a846a0599ae355ab19a9889e937301",
+  "expected_model_sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968",
   "heavy_endgame_base": 15,
   "maximum_error_percent": 20,
   "model_format_version": 2,
   "numerators": [
-    1632,
-    3786,
-    6010,
-    11801,
-    17902,
-    35800
+    1678,
+    4066,
+    6416,
+    13137,
+    19858,
+    40068
   ],
   "raw_value_perspective": "White",
   "schema": 1,

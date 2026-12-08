@@ -150,4 +150,4 @@ level_store:
     ; root_gen established API+1=0; all intervening budget work preserves it.
     RET
 level_targets:
-    DEFW 1632,3786,6010,11801,17902,35800
+    DEFW 1678,4066,6416,13137,19858,40068

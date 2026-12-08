@@ -2,7 +2,7 @@
 
 Neural-network chess for the Sinclair ZX81 with a 16 KiB RAM expansion.
 
-Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Carlo tree search. The policy supplies move preferences; the value output evaluates positions. A BASIC frontend provides the board and controls, with the chess engine implemented in embedded Z80 assembly.
+Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Carlo tree search. The policy supplies move preferences; the value output evaluates positions. The fixed model uses teacher-guided policy/value distillation with a material-focused refinement. A BASIC frontend provides the board and controls, with the chess engine implemented in embedded Z80 assembly.
 
 ## Engine
 

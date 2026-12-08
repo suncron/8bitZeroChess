@@ -122,7 +122,7 @@ image_end:
     assert binary.read_bytes()[labels['MODEL']-ORIGIN:]==model
     report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':hashlib.sha256(model).hexdigest(),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['platform.inc','reserve.asm','video.asm','render.asm','input.asm','book.asm','core.asm','search.asm','search_v2_params.inc','levels.asm','model.inc','engine.asm']}}
     config=json.loads((HERE/'level_config.json').read_text())
-    report.update(level_count=6,targets_seconds=config['targets_seconds'],simulation_cap=1024,tree_nodes=256,tree_node_bytes=16,maximum_depth=15,level_calibration='Rebuilding alone is not timing evidence; see supplied RELEASE.json')
+    report.update(level_count=6,targets_seconds=config['targets_seconds'],simulation_cap=1024,tree_nodes=256,tree_node_bytes=16,maximum_depth=15,level_calibration='See supplied RELEASE.json')
     (HERE/'native-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ('labels','sources')},indent=2))
     return report

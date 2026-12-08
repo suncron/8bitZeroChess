@@ -2,11 +2,10 @@
 
 ## Requirements
 
-The supplied helpers target **Windows with Git Bash**, Python 3 and `uv` on PATH. Obtain the external tools separately; no tool binaries or ROM are included.
+The supplied helpers target **Windows with Git Bash**, Python 3 and `uv` on PATH. Obtain the external tools separately.
 
 - `pyz80==1.3.0`, invoked by `build_native.py` through `uv tool run --from pyz80==1.3.0 pyz80`.
 - [zxtools](https://github.com/charlierobson/zxtools), providing `zxtools/bin-win/zxtext2p.exe` and `zxtools/bin-win/zxtool.exe` beneath the directory named by `ZX81_TEST_TOOLS`.
-- No PyTorch, NumPy, trainer, dataset, checkpoint, emulator or ZX81 ROM is required to build.
 
 The assembler must already be available in the local uv cache for an offline build. Otherwise uv may retrieve it; the scripts do not bundle it. Other operating systems require compatible converter executables and corresponding path adaptations; the current helper explicitly names Windows `.exe` files.
 
@@ -17,12 +16,12 @@ For example, if the external zxtools checkout is `C:/work/zx-tools/zxtools`, set
 ```bash
 cd src
 export ZX81_TEST_TOOLS='C:/work/zx-tools'
-env -u PYTHONPATH python build_p.py
+env -u PYTHONPATH python -S build_p.py
 ```
 
 This rebuilds the native engine, tokenizes the BASIC frontend and inserts the native bytes into line 1 REM. The resulting P-file autostarts at line 10. Building writes generated files inside `src`; it does not replace the supplied root `MINIAZ.p`.
 
-`src/model.inc` is the canonical fixed model: literal `DEFB` bytes only. The builder parses its 1,858-byte ZPV1 version-2 payload and verifies that the assembled model region matches it. It does **not** export weights from a checkpoint or read `weights/model.bin`.
+`src/model.inc` is the canonical fixed model: literal `DEFB` bytes only. The builder parses its 1,858-byte ZPV1 version-2 payload and verifies that the assembled model region matches it.
 
 ### Required source files
 
