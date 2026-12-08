@@ -12,6 +12,7 @@ Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Ca
 - PUCT search with a 256-node tree, 16 bytes per node, a depth cap of 15 plies and a simulation cap of 65,535 per search.
 - Terminal mate propagation and repetition detection within the search.
 - Small randomized opening book with direct replies.
+- Piece-specific step/ray move generation and target-centric attack detection on a compact 0x88 board.
 
 ## Chess features
 

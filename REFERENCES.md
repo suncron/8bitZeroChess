@@ -9,6 +9,11 @@
 
 Factorized from/to/promotion policy heads, ternary input weights, integer PUCT/FPU arithmetic, the ZPV1 version-2 format, compact make/unmake records and the opening table are Mini-AZ implementation choices. The raw network value is White-relative; the search uses side-to-move values.
 
+## Move generation and attack detection
+
+- **Piece-specific steps and rays:** Peter Jennings' original KIM-1 Microchess material describes single-step and sliding move traversal. Mini-AZ retains its own 0x88 occupancy board and complete special-move rules; it uses short movement-direction lists rather than testing every destination square.[14]
+- **Target-centric attack inquiry:** Dan and Kathe Spracklen's *Sargon* (1978) describes finding attackers by scanning outward from the queried square. Mini-AZ uses that direction of inquiry for a boolean king-safety test while retaining its own legality and state-restoration paths.[15]
+
 ## Rules and platform
 
 - **Chess rules:** the FIDE Laws of Chess (2023), especially Articles 3, 5 and 9, cover legal moves and game endings, including repetition, move-count draws and checkmate precedence.[3]
@@ -37,3 +42,5 @@ Factorized from/to/promotion policy heads, ternary input weights, integer PUCT/F
 [11] https://github.com/mcleod-ideafix/zx81putil — ZX81 P-file / WAV conversion utility
 [12] https://arxiv.org/abs/1503.02531 — Hinton, Vinyals and Dean (2015): Distilling the Knowledge in a Neural Network
 [13] https://stockfishchess.org/ — Stockfish chess engine
+[14] https://benlo.com/microchess/Kim-1Microchess.html — Peter Jennings: original KIM-1 Microchess manuals and listing
+[15] https://raw.githubusercontent.com/billforsternz/retro-sargon/fc5b6a51bd43b2c50411844608294a2a3dab722f/stages/sargon1.asm — Dan and Kathe Spracklen: Sargon (1978), modern reconstruction of the published book listing, fixed commit

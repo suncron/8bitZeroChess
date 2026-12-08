@@ -1,7 +1,7 @@
-; Position-sensitive, measured simulation budgets for nominal 20/40/60-second turns.
+; Position-sensitive selected simulation budgets; final timing qualification pending.
 ; All core/NN/tree capacities and the trained model remain unchanged.
 ; API+66 level, +67 pieces, +68 mobility, +69..70 denominator, +71 request high.
-; One unit=8192 Z80 T-states. Includes a fitted fixed BASIC/commit/draw allowance.
+; Unit remains8192 Z80 T-states; fitted common overhead H=2.386703376826005s.
 level_budget:
     CALL root_gen
     LD A,(API+1)
@@ -49,56 +49,23 @@ level_mobility:
     JR NC,level_large
     LD A,(API+114)
     AND 1
-    JR NZ,level_sliders
-    ; Sparse pawn/minor endings: D=25+5P.
-    LD E,L
-    LD D,0
-    ADD HL,HL
-    ADD HL,HL
-    ADD HL,DE
-    LD DE,25
-    ADD HL,DE
-    JR level_denominator
+    ; Selected sparse pawn/minor branch: D=30+P.
+    LD DE,30
+    JR Z,level_add_base
 level_sliders:
-    ; Sparse sliders with continuous display: D=15+3P+M+8(if any queen).
-    LD E,L
-    LD D,0
-    ADD HL,HL
-    ADD HL,DE
-    LD A,(API+68)
-    LD E,A
-    ADD HL,DE
-    LD DE,15
-    ADD HL,DE
-    LD A,(API+114)
-    AND 8
-    LD E,A
-    LD D,0
-    ADD HL,DE
-    JR level_denominator
+    ; Selected sparse rook/queen branch: D=20+P+M.
+    LD DE,20
+    JR level_with_mobility
 level_large:
-    ; Remaining positions: D=-11+4P+floor(9M/4).
-    ADD HL,HL
-    ADD HL,HL
-    PUSH HL
+    ; Selected dense branch (P>=9): D=15+P+M.
+    LD DE,15
+level_with_mobility:
+    ADD HL,DE
     LD A,(API+68)
-    LD L,A
-    LD H,0
-    LD E,L
+    LD E,A
     LD D,0
-    ADD HL,HL
-    ADD HL,HL
-    ADD HL,HL
+level_add_base:
     ADD HL,DE
-    SRL H
-    RR L
-    SRL H
-    RR L
-    POP DE
-    ADD HL,DE
-    LD DE,11
-    OR A
-    SBC HL,DE
 level_denominator:
     LD (API+69),HL
     LD A,(API+66)
@@ -159,4 +126,9 @@ level_store:
     ; root_gen established API+1=0; all intervening budget work preserves it.
     RET
 level_targets:
-    DEFW 1678,4066,6416,13137,19858,40068
+    DEFW 3049,6399,9746,19799,29849,59994
+; Keep initial BASIC VARS at0x6700. ROM09C3 updates moving pointers high-byte
+; first; crossing66FF after RAMTOP reservation otherwise presents a transient
+; STKEND=67xx above the live CPU stack. Preserve the strict opcode audit.
+level_rom_alignment:
+    DEFS 35

@@ -10,8 +10,9 @@ n_sq: EQU 0x6FE8
 n_op: EQU 0x6FE9
 n_count: EQU 0x6FEB
 n_hp: EQU 0x6FEC
-; Board accumulator cache: 32 packed squares, eight UNCLIPPED bytes.
-; Metadata is reapplied exactly after copying the board-only cache.
+; Board-only cache is kept current by make/unmake write barriers.
+; n_cache's former packed-snapshot allocation holds the feature target pointer.
+; n_raw remains four UNCLIPPED signed16 accumulators. Metadata is never cached.
 n_cache: EQU s_api+72
 n_raw: EQU s_api+104
 n_valid: EQU s_api+112
@@ -30,6 +31,8 @@ nn_evaluate_search:
     LD (n_mode),A
 n_mask: EQU 0x6FF0
 n_begin:
+    LD HL,n_acc
+    LD (n_cache),HL
     LD HL,(s_api+24)
     INC HL
     LD (s_api+24),HL
@@ -113,12 +116,6 @@ n_vones:
     JP NZ,n_error
     INC HL
     DJNZ n_vones
-    XOR A
-    LD HL,n_cache
-    LD (HL),A
-    LD DE,n_cache+1
-    LD BC,31
-    LDIR
     ; Signed16 hidden accumulators, seeded by signed8 biases.
     LD HL,MODEL+800
     LD DE,n_acc
@@ -133,17 +130,10 @@ n_seed:
     LD (DE),A
     INC DE
     DJNZ n_seed
-    JR n_boardstart
-n_cached:
-    LD HL,n_raw
-    LD DE,n_acc
-    LD BC,8
-    LDIR
-n_boardstart:
     XOR A
+    LD (n_remove),A
     LD (n_sq),A
 n_boardloop:
-    ; Compact square index maps to 0x88 board and packed snapshot.
     LD A,(n_sq)
     AND 56
     ADD A,A
@@ -155,56 +145,7 @@ n_boardloop:
     LD E,A
     LD D,0x68
     LD A,(DE)
-    LD (n_new),A
-    LD A,(n_sq)
-    SRL A
-    LD E,A
-    LD D,0
-    LD HL,n_cache
-    ADD HL,DE
-    LD B,(HL)
-    LD A,(n_sq)
-    RRCA
-    LD A,B
-    JR NC,n_lowpiece
-    RRCA
-    RRCA
-    RRCA
-    RRCA
-n_lowpiece:
-    AND 15
-    LD C,A
-    LD A,(n_new)
-    CP C
-    JR Z,n_boardnext
-    LD A,(n_sq)
-    RRCA
-    LD A,(n_new)
-    JR NC,n_writelow
-    RLCA
-    RLCA
-    RLCA
-    RLCA
-    LD D,A
-    LD A,B
-    AND 15
-    JR n_writepiece
-n_writelow:
-    LD D,A
-    LD A,B
-    AND 240
-n_writepiece:
-    OR D
-    LD (HL),A
-    LD A,1
-    LD (n_remove),A
-    LD A,C
     CALL n_piecefeature
-    XOR A
-    LD (n_remove),A
-    LD A,(n_new)
-    CALL n_piecefeature
-n_boardnext:
     LD A,(n_sq)
     INC A
     LD (n_sq),A
@@ -216,6 +157,11 @@ n_boardnext:
     LDIR
     LD A,1
     LD (n_valid),A
+n_cached:
+    LD HL,n_raw
+    LD DE,n_acc
+    LD BC,8
+    LDIR
     XOR A
     LD (n_remove),A
     LD HL,MODEL+16+768
@@ -304,11 +250,9 @@ n_output:
     RRCA
     RRCA
     RRCA
-    AND 15
-    LD E,A
-    LD D,0
-    LD HL,n_mask
-    ADD HL,DE
+    OR 0xF0
+    LD L,A
+    LD H,0x6F
     LD A,(HL)
 n_masktest:
     RRCA
@@ -331,10 +275,8 @@ n_dotstart:
     LD D,(HL)
     INC HL
     LD (n_bias),HL
-    LD HL,s_hidden
-    LD (n_hp),HL
     EX DE,HL
-    LD C,4
+    LD C,0x85 ; low byte of s_hidden; all four bytes remain in page 0x6D
 n_dot:
     LD A,(IY+0)
     INC IY
@@ -343,19 +285,23 @@ n_dot:
     SBC A,A
     LD D,A
     PUSH HL
-    LD HL,(n_hp)
+    LD H,0x6D
+    LD L,C
     LD B,(HL)
-    INC HL
-    LD (n_hp),HL
+    INC C
     POP HL
-    INC B
-    JR n_mulcheck
+    LD A,B
+    OR A
+    JR Z,n_mulend
 n_mul:
     ADD HL,DE
 n_mulcheck:
     DJNZ n_mul
-    DEC C
+n_mulend:
+    LD A,C
+    CP 0x89
     JR NZ,n_dot
+    LD C,0 ; preserve original completed-dot BC register result
     LD B,4
 n_shift:
     SRA H
@@ -387,9 +333,8 @@ n_outstore:
     INC DE
     LD (n_op),DE
 n_nextout:
-    LD A,(n_count)
-    DEC A
-    LD (n_count),A
+    LD HL,n_count
+    DEC (HL)
     JP NZ,n_output
     LD A,(s_out+132)
     LD (s_api+21),A
@@ -445,15 +390,58 @@ n_markbit:
     RRCA
     RRCA
     RRCA
-    AND 15
-    LD E,A
-    LD D,0
-    LD HL,n_mask
-    ADD HL,DE
+    OR 0xF0
+    LD L,A
+    LD H,0x6F
     LD A,(HL)
     OR B
     LD (HL),A
     POP HL
+    RET
+ ; Board write barrier. Legality probes temporarily invalidate tracking.
+n_zero:
+    PUSH AF
+    LD A,(n_valid)
+    OR A
+    JR NZ,n_zero_tracked
+    POP AF
+    LD (HL),0
+    RET
+n_zero_tracked:
+    XOR A
+    CALL n_store
+    POP AF
+    RET
+n_store:
+    PUSH AF
+    LD A,(n_valid)
+    OR A
+    JR Z,n_store_plain
+    POP AF
+    PUSH AF
+    LD (n_new),A
+    PUSH BC
+    PUSH DE
+    PUSH HL
+    LD A,L
+    CALL n_square
+    LD (n_sq),A
+    LD DE,n_raw
+    LD (n_cache),DE
+    LD A,1
+    LD (n_remove),A
+    LD A,(HL)
+    CALL n_piecefeature
+    XOR A
+    LD (n_remove),A
+    LD A,(n_new)
+    CALL n_piecefeature
+    POP HL
+    POP DE
+    POP BC
+n_store_plain:
+    POP AF
+    LD (HL),A
     RET
 ; Apply a changed board piece, with signed removal before addition.
 n_piecefeature:
@@ -501,7 +489,7 @@ n_feature:
     OR E
     LD C,A
 n_fpositive:
-    LD HL,n_acc
+    LD HL,(n_cache)
     LD B,4
 n_floop:
     LD A,C
@@ -629,10 +617,11 @@ s_historysave:
     LD HL,1
     LD (s_api+30),HL
     LD IY,0x7000
-    LD (IY+3),255
-    LD (IY+4),255
-    LD (IY+5),255
-    LD (IY+6),255
+    DEC A ; A=0 from the complete tree clear
+    LD (IY+3),A
+    LD (IY+4),A
+    LD (IY+5),A
+    LD (IY+6),A
 s_sim:
     XOR A
     LD (s_depth),A
@@ -668,10 +657,9 @@ s_walk:
     LD BC,3
     LDIR
     CALL make_move
-    LD A,(s_depth)
-    INC A
-    LD (s_depth),A
-    LD C,A
+    LD HL,s_depth
+    INC (HL)
+    LD C,(HL)
     LD A,(s_api+32)
     CP C
     JR NC,s_depthok
@@ -777,11 +765,10 @@ s_backup:
     LD (s_value),A
 s_backunproven:
     ENDIF
-    LD L,(IY+7)
-    LD H,(IY+8)
-    INC HL
-    LD (IY+7),L
-    LD (IY+8),H
+    INC (IY+7)
+    JR NZ,s_visitincremented
+    INC (IY+8)
+s_visitincremented:
     LD A,(s_value)
     LD E,A
     ADD A,A
@@ -802,9 +789,8 @@ s_backunproven:
     LD A,(s_value)
     NEG
     LD (s_value),A
-    LD A,(s_depth)
-    DEC A
-    LD (s_depth),A
+    LD HL,s_depth
+    DEC (HL)
     JR s_backup
 s_simdone:
     LD HL,(s_api+26)
@@ -823,9 +809,8 @@ s_unwind:
     OR A
     JR Z,s_finish
     CALL unmake_move
-    LD A,(s_depth)
-    DEC A
-    LD (s_depth),A
+    LD HL,s_depth
+    DEC (HL)
     JR s_unwind
 s_finish:
     LD HL,(0x7007)
@@ -1075,22 +1060,14 @@ s_logit:
     LD HL,(s_mp)
     LD A,(HL)
     CALL s_square
-    LD E,A
-    LD D,0
-    LD HL,s_out
-    ADD HL,DE
-    CALL s_signed
+    CALL s_head
     PUSH HL
     LD HL,(s_mp)
     INC HL
     LD A,(HL)
     CALL s_square
     ADD A,64
-    LD E,A
-    LD D,0
-    LD HL,s_out
-    ADD HL,DE
-    CALL s_signed
+    CALL s_head
     POP DE
     ADD HL,DE
     PUSH HL
@@ -1101,11 +1078,7 @@ s_logit:
     OR A
     JR Z,s_nopromologit
     ADD A,126
-    LD E,A
-    LD D,0
-    LD HL,s_out
-    ADD HL,DE
-    CALL s_signed
+    CALL s_head
     POP DE
     ADD HL,DE
     RET
@@ -1395,3 +1368,9 @@ s_rootnext:
     JR NZ,s_rootloop
     RET
 search_end:
+
+; Exact fixed-page output-head address, returning signed HL.
+s_head:
+    LD L,A
+    LD H,0x6D
+    JP s_signed

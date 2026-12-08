@@ -127,188 +127,117 @@ core_start_next:
  xor a
  ret
 
-; D source, E destination, A piece. Attack geometry, no color test.
-core_geom:
- and 7
- ld b,a
- ld a,e
- and 7
- ld c,a
- ld a,d
- and 7
- ld h,a
- ld a,c
- sub h
- ld (DX),a
- call core_abs
- ld (AX),a
- ld h,a
- ld a,e
- and 0x70
- ld c,a
- ld a,d
- and 0x70
- ld l,a
- ld a,c
- sub l
- sra a
- sra a
- sra a
- sra a
- ld (DY),a
- call core_abs
- ld (AY),a
- ld l,a
- ld a,b
- cp 1
- jr z,core_geom_pawn
- cp 2
- jr z,core_geom_knight
- cp 6
- jr z,core_geom_king
- ld a,h
- ld c,a
- ld a,l
- cp c
- jr z,core_geom_diag
- ld a,b
- cp 3
- jr z,core_no
- ld a,c
- or a
- jr z,core_geom_ray
- ld a,l
- or a
- jr nz,core_no
- jr core_geom_ray
-core_geom_diag:
- ld a,b
- cp 4
- jr z,core_no
-core_geom_ray:
- ld a,(DX)
- call core_sign
- ld c,a
- ld a,(DY)
- call core_sign
- add a,a
- add a,a
- add a,a
- add a,a
- add a,c
- ld c,a
- ld a,d
-core_ray:
- add a,c
- cp e
- jr z,core_yes
- ld l,a
- set 7,l
- ld h,0x68
- push af
- ld a,(hl)
- or a
- jr nz,core_ray_blocked
- pop af
- jr core_ray
-core_ray_blocked:
- pop af
+; Target-centric boolean attacks. Only AT/AC scratch, no bitmap writes.
+; All direct board accesses follow a byte-wrapped 0x88 rejection.
 core_no:
  xor a
  ret
 core_yes:
- ld a,1
- or a
+ xor a
+ inc a
  ret
-core_geom_king:
- ld a,h
- cp 2
- jr nc,core_no
- ld c,a
- ld a,l
- cp 2
- jr nc,core_no
- or c
- ret
-core_geom_knight:
- ld a,h
- or a
- jr z,core_no
- ld c,a
- ld a,l
- or a
- jr z,core_no
- add a,c
- cp 3
- jr z,core_yes
- jr core_no
-core_geom_pawn:
- ld a,h
- cp 1
- jr nz,core_no
- ld l,d
- set 7,l
- ld h,0x68
- bit 3,(hl)
- ld a,(DY)
- jr z,core_geom_wp
- neg
-core_geom_wp:
- cp 1
- jr z,core_yes
- jr core_no
-core_abs:
- or a
- ret p
- neg
- ret
-core_sign:
- or a
- ret z
- ld a,1
- ret p
- ld a,255
- ret
-
+core_vectors:
+ defb 1,255,16,240,15,17,241,239,2,254
+core_knights:
+ defb 33,31,18,14,242,238,225,223
+core_pawns:
+ defb 16,32,15,17
+core_move_descriptors:
+ defb 18,4,10,8,4,4,0,4,0,8,0,10
 ; A target C attacking side. A=0/1, ordinary registers clobbered.
+; A target C attacking side. A=0/1, ordinary registers clobbered.
+; Only AT/AC memory scratch; a saved table cursor is balanced on every exit.
 is_attacked:
  ld (AT),a
  ld a,c
  ld (AC),a
- xor a
- ld (AS),a
-core_attack_loop:
- ld a,(AS)
- ld l,a
+ ld hl,core_knights
+ ld b,8
+core_attack_knight:
+ ld e,(hl)
+ inc hl
+ push hl
+ ld a,(AT)
+ add a,e
+ ld e,a
+ and 0x88
+ jr nz,core_attack_knext
+ ld l,e
+ set 7,l
+ ld h,0x68
+ ld a,(AC)
+ or 2
+ cp (hl)
+ jr z,core_attack_found
+core_attack_knext:
+ pop hl
+ djnz core_attack_knight
+ ld hl,core_vectors
+ ld b,8
+core_attack_dir:
+ ld c,(hl)
+ inc hl
+ push hl
+ ld a,(AT)
+ ld d,a
+ ld e,0
+core_attack_ray:
+ ld a,d
+ add a,c
+ ld d,a
+ and 0x88
+ jr nz,core_attack_next
+ inc e
+ ld l,d
  set 7,l
  ld h,0x68
  ld a,(hl)
  or a
- jr z,core_attack_next
- ld b,a
- and 8
- ld c,a
+ jr z,core_attack_ray
  ld a,(AC)
- cp c
- jr nz,core_attack_next
- ld a,(AS)
- ld d,a
- ld a,(AT)
- ld e,a
- cp d
- jr z,core_attack_next
+ xor (hl)
+ cp 8
+ jr nc,core_attack_next
+ cp 5
+ jr z,core_attack_found
+ ld l,a
  ld a,b
- call core_geom
- or a
- jr nz,core_yes
+ cp 5
+ ld a,l
+ jr c,core_attack_diag
+ cp 4
+ jr z,core_attack_found
+ jr core_attack_adjacent
+core_attack_diag:
+ cp 3
+ jr z,core_attack_found
+core_attack_adjacent:
+ ld a,e
+ cp 1
+ jr nz,core_attack_next
+ ld a,l
+ cp 6
+ jr z,core_attack_found
+ cp 1
+ jr nz,core_attack_next
+ ld a,b
+ cp 5
+ jr nc,core_attack_next
+ ld a,(AC)
+ rrca
+ rrca
+ rrca
+ rrca
+ xor c
+ jp m,core_attack_found
 core_attack_next:
- ld a,(AS)
- call core_next_square
- ld (AS),a
- cp 128
- jr c,core_attack_loop
+ pop hl
+ djnz core_attack_dir
  xor a
  ret
+core_attack_found:
+ pop hl
+ jp core_yes
 core_next_square:
  inc a
  bit 3,a
@@ -333,17 +262,14 @@ core_node_scaled:
  ret
 make_move:
  call core_undo_ptr
- ld a,(CU)
- inc a
- ld (CU),a
+ ld hl,CU
+ inc (hl)
  ld a,(CF)
  ld (IY+0),a
- ld l,a
- set 7,l
- ld h,0x68
+ call core_probe_ptr
  ld a,(hl)
  ld (IY+2),a
- ld (hl),0
+ call n_zero
  ld a,(CT)
  ld (IY+1),a
  ld (IY+4),a
@@ -375,11 +301,11 @@ make_move:
  ld a,255
  ld (CE),a
  ld (0x6823),a
- ld a,(CH)
+ ld hl,CH
+ ld a,(hl)
  cp 150
  jr nc,core_make_hm
- inc a
- ld (CH),a
+ inc (hl)
 core_make_hm:
  ld a,(IY+3)
  or a
@@ -389,15 +315,16 @@ core_make_hm:
  cp 1
  jr nz,core_make_nonpawn
  call core_irrev
- ld a,(IY+1)
- sub (IY+0)
- cp 32
- jr z,core_make_ep_set
- cp 224
+ ld hl,(CF)
+ ld a,h
+ sub l
+ add a,32
+ and 0xBF
  jr nz,core_make_ep_capture
 core_make_ep_set:
- ld a,(IY+0)
- add a,(IY+1)
+ ld hl,(CF)
+ ld a,l
+ add a,h
  srl a
  ld (CE),a
 core_make_ep_capture:
@@ -414,12 +341,10 @@ core_make_ep_capture:
  and 7
  or b
  ld (IY+4),a
- ld l,a
- set 7,l
- ld h,0x68
+ call core_probe_ptr
  ld a,(hl)
  ld (IY+3),a
- ld (hl),0
+ call n_zero
 core_make_promote:
  ld a,(CP)
  or a
@@ -435,7 +360,7 @@ core_make_place:
  ld l,(IY+1)
  set 7,l
  ld h,0x68
- ld (hl),a
+ call n_store
  ld a,(IY+2)
  and 7
  cp 6
@@ -454,8 +379,9 @@ core_make_bking:
  and 3
 core_make_kingrights:
  ld (CR),a
- ld a,(IY+1)
- sub (IY+0)
+ ld hl,(CF)
+ ld a,h
+ sub l
  cp 2
  jr z,core_make_ks
  cp 254
@@ -479,10 +405,11 @@ core_make_rook:
  set 7,l
  ld h,0x68
  ld b,(hl)
- ld (hl),0
+ call n_zero
  ld l,a
  set 7,l
- ld (hl),b
+ ld a,b
+ call n_store
 core_make_rights:
  ld a,(IY+0)
  call core_clear_right
@@ -505,6 +432,7 @@ core_irrev:
  ld (CI),a
  ret
 core_clear_right:
+ ld hl,CR
  ld b,254
  cp 0
  jr z,core_right_mask
@@ -518,37 +446,36 @@ core_clear_right:
  cp 119
  ret nz
 core_right_mask:
- ld a,(CR)
- and b
- ld (CR),a
+ ld a,b
+ and (hl)
+ ld (hl),a
  ret
 unmake_move:
- ld a,(CU)
- dec a
- ld (CU),a
+ ld hl,CU
+ dec (hl)
  call core_undo_ptr
  ld l,(IY+1)
  set 7,l
  ld h,0x68
- ld (hl),0
+ call n_zero
  ld l,(IY+0)
  set 7,l
  ld a,(IY+2)
- ld (hl),a
+ call n_store
  ld l,(IY+4)
  set 7,l
  ld a,(IY+3)
- ld (hl),a
+ call n_store
  ld a,(IY+5)
  cp 255
  jr z,core_unmake_meta
  ld l,(IY+6)
  set 7,l
  ld a,(hl)
- ld (hl),0
+ call n_zero
  ld l,(IY+5)
  set 7,l
- ld (hl),a
+ call n_store
 core_unmake_meta:
  push IY
  pop hl
@@ -570,7 +497,10 @@ root_gen:
  push hl
  ld a,(CP)
  push af
+ ld a,(0x6870)
+ push af
  xor a
+ ld (0x6870),a
  ld (CN),a
  ld (CN+1),a
  ld (GF),a
@@ -578,9 +508,7 @@ root_gen:
  ld (0x6823),a
 core_gen_from:
  ld a,(GF)
- ld l,a
- set 7,l
- ld h,0x68
+ call core_probe_ptr
  ld a,(hl)
  or a
  jp z,core_gen_nextfrom
@@ -592,18 +520,76 @@ core_gen_from:
  jp nz,core_gen_nextfrom
  ld a,b
  ld (GP),a
- xor a
+; Direct natural-order emission. No bitmap and no sorting.
+; HL cursor is stacked per direction; BC/DE are preserved across the legal
+; candidate consumer (which restores both board cells before returning).
+core_gen_piece:
+ ld a,(GP)
+ and 7
+ dec a
+ add a,a
+ ld e,a
+ ld d,0
+ ld hl,core_move_descriptors
+ add hl,de
+ ld e,(hl)
+ inc hl
+ ld b,(hl)
+ ld hl,core_vectors
+ add hl,de
+ ld a,(GP)
+ and 7
+ ld d,a
+core_emit_direction:
+ ld c,(hl)
+ inc hl
+ push hl
+ ld a,d
+ cp 1
+ jr nz,core_emit_source
+ ld a,(CS)
+ or a
+ jr z,core_emit_source
+ ld a,c
+ neg
+ ld c,a
+core_emit_source:
+ ld a,(GF)
+ ld e,a
+core_emit_ray:
+ ld a,e
+ add a,c
+ ld e,a
+ and 0x88
+ jr nz,core_emit_next
+ ld a,e
  ld (GT),a
+ push bc
+ push de
+ call core_gen_to
+ pop de
+ pop bc
+ ld a,d
+ cp 3
+ jr c,core_emit_next
+ cp 6
+ jr z,core_emit_next
+ ld l,e
+ set 7,l
+ ld h,0x68
+ ld a,(hl)
+ or a
+ jr z,core_emit_ray
+core_emit_next:
+ pop hl
+ djnz core_emit_direction
+ jp core_gen_nextfrom
 core_gen_to:
  ld a,(GT)
  ld e,a
- ld l,a
- set 7,l
- ld h,0x68
+ call core_probe_ptr
  ld a,(GF)
  ld d,a
- cp e
- jp z,core_gen_nextto
  ld a,(hl)
  or a
  jr z,core_gen_empty
@@ -623,43 +609,26 @@ core_gen_empty:
  cp 1
  jr z,core_gen_pawn
  cp 6
- jr nz,core_gen_geometry
+ jr nz,core_gen_candidate
  ld a,e
  sub d
- cp 2
- jp z,core_gen_castle
- cp 254
- jp z,core_gen_castle
-core_gen_geometry:
- ld a,(GP)
- call core_geom
- or a
- jp z,core_gen_nextto
- jr core_gen_candidate
+ add a,2
+ and 0xFB
+ jr nz,core_gen_candidate
+ jp core_gen_castle
+core_gen_special:
+ ld a,1
+ jr core_gen_probe_kind
 core_gen_pawn:
- ld a,(GP)
- bit 3,a
- ld b,16
- jr z,core_gen_pdir
- ld b,240
-core_gen_pdir:
+ ; Only {+/-16,+/-32,+/-15,+/-17} are emitted for this pawn.
+ ; File equality separates pushes. Bit4 toggles on a one-rank push only.
  ld a,e
- sub d
- cp b
- jr z,core_gen_pforward
- ld c,a
- ld a,b
- add a,a
- cp c
- jr z,core_gen_pdouble
- ld a,(hl)
- or a
+ xor d
+ ld b,a
+ and 7
  jr nz,core_gen_pcapture
- ld a,(CE)
- cp e
- jp nz,core_gen_nextto
-core_gen_pcapture:
- jr core_gen_geometry
+ bit 4,b
+ jr nz,core_gen_pforward
 core_gen_pdouble:
  ld a,d
  and 0x70
@@ -673,7 +642,8 @@ core_gen_pstart:
  cp c
  jp nz,core_gen_nextto
  ld a,d
- add a,b
+ add a,e
+ srl a
  ld l,a
  set 7,l
  ld a,(hl)
@@ -685,7 +655,19 @@ core_gen_pforward:
  ld a,(hl)
  or a
  jp nz,core_gen_nextto
+ jr core_gen_candidate
+core_gen_pcapture:
+ ld a,(hl)
+ or a
+ jr nz,core_gen_candidate
+ ld a,(CE)
+ cp e
+ jp nz,core_gen_nextto
+ jr core_gen_special
 core_gen_candidate:
+ xor a
+core_gen_probe_kind:
+ ld (AS),a
  xor a
  ld (CP),a
  ld a,(GP)
@@ -693,47 +675,23 @@ core_gen_candidate:
  cp 1
  jr nz,core_gen_probe
  ld a,(GT)
- and 0x70
- jr z,core_gen_promotion
- cp 0x70
+ add a,16
+ and 0x60
  jr nz,core_gen_probe
 core_gen_promotion:
  ld a,2
  ld (CP),a
 core_gen_probe:
- ld a,(GF)
- ld (CF),a
- ld a,(GT)
- ld (CT),a
- call make_move
- ld a,(CS)
- ld c,a
- xor 8
- ld a,(CW)
- jr z,core_gen_king
- ld a,(CB)
-core_gen_king:
- call is_attacked
- push af
- call unmake_move
- pop af
- or a
+ ld hl,(GF)
+ ld (CF),hl
+ call core_probe
  jr nz,core_gen_promonext
  ld hl,(CN)
- push hl
- add hl,hl
- pop de
- add hl,de
- ld de,MOVES
- add hl,de
- ld a,(GF)
- ld (hl),a
- inc hl
- ld a,(GT)
- ld (hl),a
- inc hl
- ld a,(CP)
- ld (hl),a
+ call core_gen_ptr
+ ex de,hl
+ ld hl,CF
+ ld bc,3
+ ldir
  ld hl,(CN)
  inc hl
  ld (CN),hl
@@ -751,16 +709,13 @@ core_gen_promonext:
  ld a,(CP)
  or a
  jr z,core_gen_nextto
- inc a
- ld (CP),a
+ ld hl,CP
+ inc (hl)
+ ld a,(hl)
  cp 6
  jr c,core_gen_probe
 core_gen_nextto:
- ld a,(GT)
- call core_next_square
- ld (GT),a
- cp 128
- jp c,core_gen_to
+ ret
 core_gen_nextfrom:
  ld a,(GF)
  call core_next_square
@@ -768,15 +723,7 @@ core_gen_nextfrom:
  cp 128
  jp c,core_gen_from
  ld a,(CS)
- xor 8
- ld c,a
- ld a,(CS)
- or a
- ld a,(CW)
- jr z,core_gen_check
- ld a,(CB)
-core_gen_check:
- call is_attacked
+ call core_king_check
  ld (CK),a
  ld a,(CU)
  or a
@@ -790,6 +737,8 @@ core_gen_history:
  call history_count
  call core_terminal
  pop af
+ ld (0x6870),a
+ pop af
  ld (CP),a
  pop hl
  ld (CF),hl
@@ -797,14 +746,78 @@ core_gen_history:
 core_gen_castle:
  call core_castle
  or a
- jr z,core_gen_nextto
- jp core_gen_candidate
+ jp z,core_gen_nextto
+ jp core_gen_special
+
+; Legal generation only: suspended NN cache, no history/meta changes.
+; Full special probes retained for king two-step and empty-target EP.
+core_probe:
+ ld a,(AS)
+ or a
+ jr nz,core_probe_full
+core_probe_lean:
+ ld de,(GF)
+ ld l,e
+ set 7,l
+ ld h,0x68
+ ld (hl),0
+ push hl
+ ld l,d
+ set 7,l
+ ld b,(hl)
+ push bc
+ push hl
+ ld a,(CP)
+ or a
+ jr nz,core_probe_promote
+ ld a,(GP)
+ jr core_probe_place
+core_probe_promote:
+ ld b,a
+ ld a,(CS)
+ or b
+core_probe_place:
+ ld (hl),a
+ ; Compute attacker C first; C=0 means the mover's cached king is Black.
+ ld a,(CS)
+ xor 8
+ ld c,a
+ or a
+ ld a,(CB)
+ jr z,core_probe_cachedking
+ ld a,(CW)
+core_probe_cachedking:
+ ld hl,GF
+ cp (hl)
+ jr nz,core_probe_attack
+ ld a,(GT)
+core_probe_attack:
+ call is_attacked
+ pop hl
+ pop bc
+ ld (hl),b
+ pop hl
+ ld b,a
+ ld a,(GP)
+ ld (hl),a
+ ld a,b
+ ret
+core_probe_ptr:
+ ld l,a
+ set 7,l
+ ld h,0x68
+ ret
+core_probe_full:
+ call make_move
+ ld a,(CS)
+ xor 8
+ call core_king_check
+ push af
+ call unmake_move
+ pop af
+ ret
 
 core_castle:
- ld a,d
- and 7
- cp 4
- jp nz,core_no
  ld a,(CS)
  or a
  ld a,4
@@ -834,9 +847,7 @@ core_castle_right:
  ld (DIR),a
  ld a,d
  add a,c
- ld l,a
- set 7,l
- ld h,0x68
+ call core_probe_ptr
  ld a,(hl)
  or a
  jp nz,core_no
@@ -894,15 +905,12 @@ core_castle_rook_check:
  call is_attacked
  pop de
  pop bc
- push af
  ld l,d
  set 7,l
  ld h,0x68
  ld (hl),b
- pop af
- or a
- jp nz,core_no
- jp core_yes
+ xor 1
+ ret
 
 core_terminal:
  xor a
@@ -979,12 +987,11 @@ core_dead_loop:
  jp nz,core_no
  inc b
  ld a,e
- ld h,a
  rrca
  rrca
  rrca
  rrca
- xor h
+ xor e
  and 1
  cp c
  jr z,core_dead_next
@@ -1161,12 +1168,13 @@ core_game_undo:
  ld b,8
  call history_copy_row
  ld a,(HC)
+ ld b,a
 core_undo_history:
+ ld a,b
  or a
  jr z,core_undo_ready
- dec a
- ld (GY),a
- ld l,a
+ dec b
+ ld l,b
  ld h,0
  add hl,hl
  ld de,HLOG
@@ -1183,7 +1191,6 @@ core_undo_history:
  ld (hl),0
  ld l,e
  ld (hl),a
- ld a,(GY)
  jr core_undo_history
 core_undo_ready:
  ld hl,GAME_MOVES+3
@@ -1241,9 +1248,8 @@ history_commit:
  inc hl
  ld a,(CT)
  ld (hl),a
- ld a,(HC)
- inc a
- ld (HC),a
+ ld hl,HC
+ inc (hl)
  ret
 history_count:
  ld a,1
@@ -1411,9 +1417,28 @@ history_compare_byte:
  xor a
  ret
 history_increment:
- ld a,(0x6822)
- inc a
- ld (0x6822),a
+ ld hl,0x6822
+ inc (hl)
  ret
 core_end:
 
+
+; Input A=king side (0/8). Tail-call preserves the attack boolean ABI.
+core_king_check:
+ xor 8
+ ld c,a
+ or a
+ ld a,(CB)
+ jr z,core_king_target
+ ld a,(CW)
+core_king_target:
+ jp is_attacked
+
+core_gen_ptr:
+ ld d,h
+ ld e,l
+ add hl,hl
+ add hl,de
+ ld de,MOVES
+ add hl,de
+ ret

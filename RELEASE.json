@@ -1,15 +1,70 @@
 {
+  "budget_cost_model": {
+    "branches": {
+      "dense": {
+        "a": 15,
+        "b": 1,
+        "c": 1,
+        "q": 0,
+        "s": 0
+      },
+      "nonsliders": {
+        "a": 30,
+        "b": 1,
+        "c": 0,
+        "q": 0,
+        "s": 0
+      },
+      "sliders": {
+        "a": 20,
+        "b": 1,
+        "c": 1,
+        "q": 0,
+        "s": 0
+      }
+    },
+    "mode": "piece-mobility-branches-v1",
+    "schema": 1
+  },
+  "budget_cost_model_declared": true,
+  "budget_cost_oracle_binding": {
+    "branches": {
+      "dense": {
+        "a": 15,
+        "b": 1,
+        "c": 1,
+        "q": 0,
+        "s": 0
+      },
+      "nonsliders": {
+        "a": 30,
+        "b": 1,
+        "c": 0,
+        "q": 0,
+        "s": 0
+      },
+      "sliders": {
+        "a": 20,
+        "b": 1,
+        "c": 1,
+        "q": 0,
+        "s": 0
+      }
+    },
+    "mode": "piece-mobility-branches-v1",
+    "schema": 1
+  },
   "build_site_packages_disabled": true,
   "cassette_audio": {
     "bits_per_sample": 16,
     "channels": 1,
-    "frames": 11854014,
-    "program_save_bytes": 10031,
-    "program_save_sha256": "33ae398c448c2ca78d47752afe7e1f933093742a1561a681519c7663dc1eafd7",
+    "frames": 11770002,
+    "program_save_bytes": 9976,
+    "program_save_sha256": "2e869f82e8f7572f40a99bb563e099a1b4c52184ed5c86fab3291d8259984c99",
     "sample_rate": 44100,
-    "seconds": 268.79850340136056,
-    "wav_bytes": 23708072,
-    "wav_sha256": "a8cb89d25c049a616aa20ec760bffe575a9611dfd7059f12d2269317182a26bc"
+    "seconds": 266.8934693877551,
+    "wav_bytes": 23540048,
+    "wav_sha256": "1632d3cceaa02ffdb5fe9b3823e8ec5b733c5a637fff1088c9fbfb67122dab59"
   },
   "features": {
     "displayed_fullmove_rows": 3,
@@ -52,24 +107,24 @@
       "sha256": "0676201298e7e895ac00a6533c073df92d9ab516b9ad0cd5a32e5364376e5cab"
     },
     "MINIAZ.p": {
-      "bytes": 10032,
-      "sha256": "656116e2c0598c89fa854df74b03300bd30df00b0ccc47d20d45938f5c596f2d"
+      "bytes": 9977,
+      "sha256": "55be51f66ceb985a2a8518e641b112bfd530b371f06c695a29c9bc839adbb1bd"
     },
     "MINIAZ.wav": {
-      "bytes": 23708072,
-      "sha256": "a8cb89d25c049a616aa20ec760bffe575a9611dfd7059f12d2269317182a26bc"
+      "bytes": 23540048,
+      "sha256": "1632d3cceaa02ffdb5fe9b3823e8ec5b733c5a637fff1088c9fbfb67122dab59"
     },
     "PLAYING.md": {
       "bytes": 2760,
       "sha256": "65d5a9d805ab33fc29110a4a2f7b044cfcbd16fc2e5b6c0a0ad28cd92722f8fe"
     },
     "README.md": {
-      "bytes": 2806,
-      "sha256": "f0bf077421ac3ece8d5f09524db264bc7a98083e53a0ccf1ba3b54011b16fcb2"
+      "bytes": 2909,
+      "sha256": "33154fd42b012207d8d9071e6006ab59f5843054068f7575e86f3831e7c8668c"
     },
     "REFERENCES.md": {
-      "bytes": 3890,
-      "sha256": "e0798d6d15e1e1e933a4ee816dae4d7c837514010dd5a75bef96b26d35581b1c"
+      "bytes": 4882,
+      "sha256": "5c071c7b927336715eea58802f583cab03321b8a66e0328437cac11c43812683"
     },
     "src/basic_compaction.py": {
       "bytes": 1958,
@@ -88,20 +143,20 @@
       "sha256": "f1af9679a498b2eb126e7ea37b26054cfc57b27e2e3450809aa1a944ce7c07ff"
     },
     "src/core.asm": {
-      "bytes": 18928,
-      "sha256": "eb238ac3af1137e15ddda51f62470cbb4e31471976b3005a91b2392845fc0852"
+      "bytes": 21840,
+      "sha256": "9577be282b180062a2568888b1cc76232647b4b06147f7ff18e09a712e0fc4b7"
     },
     "src/input.asm": {
       "bytes": 4992,
       "sha256": "caf09468cf2502ce12d5f661ba228cd70ceeaea4177810d001169b352064a15a"
     },
     "src/level_config.json": {
-      "bytes": 652,
-      "sha256": "96d2fef4d9d837a538a4bf01f8904dcc00e1903dab13b3fc32ff44f27a386e02"
+      "bytes": 1061,
+      "sha256": "8b502123c08e59cc774e0fab2053cf8f30515537fddc7071491b3465af3b3601"
     },
     "src/levels.asm": {
-      "bytes": 2946,
-      "sha256": "cf4a6d97e70f8eeda250e9903fa6df33232dd8bb9a298d36be627475051a554c"
+      "bytes": 2747,
+      "sha256": "8e6447e60d2ecd948b0b15aaf39a34e83e09ed2153197eeb9091fb4b81429c3e"
     },
     "src/model.inc": {
       "bytes": 6562,
@@ -120,8 +175,8 @@
       "sha256": "de53009deb467983c1e8a9d4378ddb5f018eac85ae9dc846162d5f7b96b12aa5"
     },
     "src/search.asm": {
-      "bytes": 24227,
-      "sha256": "ba731af036fb9c72a4b3b8e54d06294c77680e1a9499bc0655954d198bbc20df"
+      "bytes": 24199,
+      "sha256": "f3aa80506f0dc868d7ab110913b878cf6cd2fd1e550cc24342c7bb4f8b3f7738"
     },
     "src/search_v2_params.inc": {
       "bytes": 378,
@@ -141,19 +196,19 @@
     }
   },
   "image": {
-    "bytes": 10032,
+    "bytes": 9977,
     "path": "MINIAZ.p",
-    "sha256": "656116e2c0598c89fa854df74b03300bd30df00b0ccc47d20d45938f5c596f2d"
+    "sha256": "55be51f66ceb985a2a8518e641b112bfd530b371f06c695a29c9bc839adbb1bd"
   },
   "model": {
     "bytes": 1858,
     "canonical_source": "src/model.inc",
-    "provenance": "Fixed teacher-distilled policy/value network with material-focused refinement.",
+    "provenance": "Fixed teacher-guided policy/value distillation with a material-focused refinement; no new model training for this release.",
     "sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968"
   },
   "native": {
-    "bytes": 8333,
-    "sha256": "99436a390bb51ff577a8be3d6da8eec2535a22dd508dca0e600980fbfc84509c"
+    "bytes": 8278,
+    "sha256": "0d9e84f8b423e46962a8ef5ec0d90d960d75d09fa58a0be27206e7c09efa59ec"
   },
   "reproducible_public_only_build": true,
   "schema": "zx81-mini-az-release-v2",
