@@ -45,7 +45,7 @@ src/ui.bas
 src/level_config.json
 ```
 
-`build_native.py` generates `engine.asm`, assembling those native includes at origin 16514. `input.asm`, `book.asm` and the supplied `level_config.json` are required for this release. The configuration records the six target times and fixed budget coefficients; it contains deployment settings, not training software. No other Python packages are imported by the build helpers themselves; pyz80 runs separately through uv.
+`build_native.py` generates `engine.asm`, assembling those native includes at origin 16514. `input.asm`, `book.asm` and the supplied `level_config.json` are required for this release. The configuration records nine levels, the six lower-level target times and fixed budget coefficients, the additional level-6 simulation multipliers, and the 65,535-simulation ceiling; it contains deployment settings, not training software. No other Python packages are imported by the build helpers themselves; pyz80 runs separately through uv.
 
 Generated outputs include `engine.asm`, `engine.bin`, `engine.map`, `engine.lst`, `engine.labels.json`, `native-build.json`, `MINIAZ.bas`, `MINIAZ.p`, `p-build.json` and the temporary insertion file `temp.q`. `MINIAZ.bas` contains a REM placeholder: tokenizing it alone is **not** a substitute for the complete build.
 

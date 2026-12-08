@@ -9,7 +9,7 @@ Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Ca
 - Integer neural network with 784 inputs, 4 hidden units and 133 outputs.
 - Fixed deployment model occupying 1,858 bytes, with ternary input weights.
 - Sparse board features and NNUE-inspired incremental accumulator updates.
-- PUCT search with a 256-node tree, 16 bytes per node, a depth cap of 15 plies and a simulation cap of 1,024 per search.
+- PUCT search with a 256-node tree, 16 bytes per node, a depth cap of 15 plies and a simulation cap of 65,535 per search.
 - Terminal mate propagation and repetition detection within the search.
 - Small randomized opening book with direct replies.
 
@@ -30,7 +30,7 @@ Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Ca
 
 ## Thinking levels
 
-Six levels select position-dependent search budgets with these nominal thinking times:
+Nine levels select position-dependent search budgets. Levels 1–6 have these nominal thinking times:
 
 | Level | Thinking time |
 |---|---:|
@@ -40,6 +40,8 @@ Six levels select position-dependent search budgets with these nominal thinking 
 | 4 | 2 minutes |
 | 5 | 3 minutes |
 | 6 | 6 minutes |
+
+Levels 7, 8 and 9 use respectively **2×, 4× and 8× the simulation budget of level 6 for the same position**, up to the 65,535-simulation ceiling. They increase search work rather than imposing a fixed waiting time. Opening-book replies remain immediate.
 
 ## Loading and playing
 

@@ -585,12 +585,7 @@ mcts_search:
     LD L,A
     LD A,(s_api+71)
     LD H,A
-    CP 4
-    jr C,s_budgetvalid
-    JP NZ,n_error
-    LD A,L
-    OR A
-    JP NZ,n_error
+    ; Full nonzero unsigned 16-bit simulation request; zero retains default32.
 s_budgetvalid:
     LD A,H
     OR L
@@ -948,7 +943,7 @@ s_fpuready:
     POP HL
     ENDIF
     LD (s_iter),HL
-    LD HL,0x8000
+    LD HL,0
     LD (s_score),HL
     XOR A
     LD (s_bprior),A
@@ -1048,9 +1043,13 @@ s_coeffproduct:
     CALL s_div
     LD DE,(s_tmp)
     ADD HL,DE
+    ; Exact same PUCT ordering with a +128 unsigned score bias.
+    LD DE,128
+    ADD HL,DE
     LD DE,(s_score)
     PUSH HL
-    CALL s_compare
+    OR A
+    SBC HL,DE
     POP HL
     JR C,s_selectnext
     JR NZ,s_selecttake

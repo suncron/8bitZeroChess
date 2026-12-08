@@ -3,17 +3,23 @@
   "cassette_audio": {
     "bits_per_sample": 16,
     "channels": 1,
-    "frames": 11845346,
-    "program_save_bytes": 10023,
-    "program_save_sha256": "deb3ae472d09247a5cfc639466c3ba88a7ff8b2e5d5726079297d3ba23670a08",
+    "frames": 11854014,
+    "program_save_bytes": 10031,
+    "program_save_sha256": "33ae398c448c2ca78d47752afe7e1f933093742a1561a681519c7663dc1eafd7",
     "sample_rate": 44100,
-    "seconds": 268.6019501133787,
-    "wav_bytes": 23690736,
-    "wav_sha256": "6bac64f995868d2193682bc07b9e9b44a8a96f8bf6e11d5791b4ef81ebedbcbe"
+    "seconds": 268.79850340136056,
+    "wav_bytes": 23708072,
+    "wav_sha256": "a8cb89d25c049a616aa20ec760bffe575a9611dfd7059f12d2269317182a26bc"
   },
   "features": {
     "displayed_fullmove_rows": 3,
+    "extra_level_multipliers": {
+      "7": 2,
+      "8": 4,
+      "9": 8
+    },
     "immediate_book_replies": true,
+    "level_count": 9,
     "level_targets_seconds": [
       20,
       40,
@@ -22,7 +28,11 @@
       180,
       360
     ],
-    "retained_real_halfmoves": 6
+    "maximum_depth": 15,
+    "retained_real_halfmoves": 6,
+    "simulation_cap": 65535,
+    "tree_node_bytes": 16,
+    "tree_nodes": 256
   },
   "files": {
     ".gitattributes": {
@@ -34,28 +44,28 @@
       "sha256": "e3b92424fe446c02f56ba8470eb47c3a440896494b274c1a96b2c71ef97b9d6e"
     },
     "BUILDING.md": {
-      "bytes": 3292,
-      "sha256": "285609f533cb7b4b7e4551434c6d07e1c1a1b5a753d79db6e461ae068d2775de"
+      "bytes": 3399,
+      "sha256": "68c141c4670d751ccbc8504f96e17572a3f7c7820c73c0dfee8554a493a1baf6"
     },
     "LOADING.md": {
       "bytes": 504,
       "sha256": "0676201298e7e895ac00a6533c073df92d9ab516b9ad0cd5a32e5364376e5cab"
     },
     "MINIAZ.p": {
-      "bytes": 10024,
-      "sha256": "198166bfca6f99802ba5ff2748006013b59ef53ed5eb6c0c4a95aeb31a934b10"
+      "bytes": 10032,
+      "sha256": "656116e2c0598c89fa854df74b03300bd30df00b0ccc47d20d45938f5c596f2d"
     },
     "MINIAZ.wav": {
-      "bytes": 23690736,
-      "sha256": "6bac64f995868d2193682bc07b9e9b44a8a96f8bf6e11d5791b4ef81ebedbcbe"
+      "bytes": 23708072,
+      "sha256": "a8cb89d25c049a616aa20ec760bffe575a9611dfd7059f12d2269317182a26bc"
     },
     "PLAYING.md": {
-      "bytes": 2580,
-      "sha256": "727dc57065f12b28214cfbb70b565e59c47f451dbc982203e497d10b5b4c7fe3"
+      "bytes": 2760,
+      "sha256": "65d5a9d805ab33fc29110a4a2f7b044cfcbd16fc2e5b6c0a0ad28cd92722f8fe"
     },
     "README.md": {
-      "bytes": 2532,
-      "sha256": "5dc5a37bba10900816a1fd83734534f73739f06c9875313dd7f54101ca902385"
+      "bytes": 2806,
+      "sha256": "f0bf077421ac3ece8d5f09524db264bc7a98083e53a0ccf1ba3b54011b16fcb2"
     },
     "REFERENCES.md": {
       "bytes": 3890,
@@ -70,8 +80,8 @@
       "sha256": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92"
     },
     "src/build_native.py": {
-      "bytes": 4472,
-      "sha256": "ab6f6525c7ebc62aeaa65a33e46d741efbc579720409bf2284abd48fa4b5c557"
+      "bytes": 4700,
+      "sha256": "fdc5c77d409369d56aaf9a205c840e6041a2ea986d4ec6f65bde8817724d107a"
     },
     "src/build_p.py": {
       "bytes": 2047,
@@ -82,16 +92,16 @@
       "sha256": "eb238ac3af1137e15ddda51f62470cbb4e31471976b3005a91b2392845fc0852"
     },
     "src/input.asm": {
-      "bytes": 4734,
-      "sha256": "7de4dd77f88c56dfdb3961dcd941529aff544ee7848c51be3e7d9dace8c009ce"
+      "bytes": 4992,
+      "sha256": "caf09468cf2502ce12d5f661ba228cd70ceeaea4177810d001169b352064a15a"
     },
     "src/level_config.json": {
-      "bytes": 534,
-      "sha256": "54f8630fec5234d357c8d26b71b1b29cb63574da5e96b22cc8bbfa7065aef24f"
+      "bytes": 652,
+      "sha256": "96d2fef4d9d837a538a4bf01f8904dcc00e1903dab13b3fc32ff44f27a386e02"
     },
     "src/levels.asm": {
-      "bytes": 2776,
-      "sha256": "fd2dbd16ca554ef546588a435b98b17d8204e4726ef2987e63520e7ac30f34ac"
+      "bytes": 2946,
+      "sha256": "cf4a6d97e70f8eeda250e9903fa6df33232dd8bb9a298d36be627475051a554c"
     },
     "src/model.inc": {
       "bytes": 6562,
@@ -110,8 +120,8 @@
       "sha256": "de53009deb467983c1e8a9d4378ddb5f018eac85ae9dc846162d5f7b96b12aa5"
     },
     "src/search.asm": {
-      "bytes": 22748,
-      "sha256": "5d17c0ebdc743767b2ea43e97ed90483e3407a85be4665474b229a409df4e0c4"
+      "bytes": 24227,
+      "sha256": "ba731af036fb9c72a4b3b8e54d06294c77680e1a9499bc0655954d198bbc20df"
     },
     "src/search_v2_params.inc": {
       "bytes": 378,
@@ -122,8 +132,8 @@
       "sha256": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d"
     },
     "src/ui.bas": {
-      "bytes": 988,
-      "sha256": "5e60dae048a5eefba9962817a6d0ec89d7edeefe7bdcaa002556bdc4c539c77e"
+      "bytes": 1037,
+      "sha256": "a5316b9a5e82038385cbbf31ed6d37117dc51da357d49a9d97b2066a13949693"
     },
     "src/video.asm": {
       "bytes": 1215,
@@ -131,19 +141,19 @@
     }
   },
   "image": {
-    "bytes": 10024,
+    "bytes": 10032,
     "path": "MINIAZ.p",
-    "sha256": "198166bfca6f99802ba5ff2748006013b59ef53ed5eb6c0c4a95aeb31a934b10"
+    "sha256": "656116e2c0598c89fa854df74b03300bd30df00b0ccc47d20d45938f5c596f2d"
   },
   "model": {
     "bytes": 1858,
     "canonical_source": "src/model.inc",
-    "provenance": "Teacher-guided quantization-aware policy/value distillation using Stockfish labels, followed by material-focused refinement and targeted rook/bishop fine-tuning.",
+    "provenance": "Fixed teacher-distilled policy/value network with material-focused refinement.",
     "sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968"
   },
   "native": {
-    "bytes": 8325,
-    "sha256": "58c8a3e2bb9273f0184a6ada668820df9871d6d3939586afd96901ac28d15cbd"
+    "bytes": 8333,
+    "sha256": "99436a390bb51ff577a8be3d6da8eec2535a22dd508dca0e600980fbfc84509c"
   },
   "reproducible_public_only_build": true,
   "schema": "zx81-mini-az-release-v2",

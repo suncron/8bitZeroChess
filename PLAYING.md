@@ -15,7 +15,8 @@ Enter uppercase commands without spaces, then press NEW LINE:
 | `U` | Undo **one real halfmove**, restoring position, rights, en passant, clock, repetition history, claim state, move numbering and move display. Single-level only: another undo requires a new committed move. |
 | `D` | Claim an available threefold-repetition or 50-move draw. |
 | `DF3G1` | Announce a move with a draw claim. A legal announced move remains committed even if the claim is invalid. `D2D4` is an ordinary pawn move; `DD2D4` announces that move with a claim. |
-| `1`, `2`, `3`, `4`, `5`, `6` | Select a nominal 20-, 40-, 60-, 120-, 180- or 360-second position-based search budget respectively; this does not make a move. Opening-book replies are played directly at every level. |
+| `1`, `2`, `3`, `4`, `5`, `6` | Select a nominal 20-, 40-, 60-, 120-, 180- or 360-second position-based search budget respectively; this does not make a move. |
+| `7`, `8`, `9` | Select respectively 2×, 4× or 8× the level-6 simulation budget for the same position, capped at 65,535 simulations. Selecting a level does not make a move. Opening-book replies remain immediate at all nine levels. |
 | `S` | STOP. `RUN` starts a fresh game and resets the human assignment, undo and move display. |
 
 After `U`, the program **waits at INPUT**, regardless of human assignment: edit the current side's move, use NEW LINE for AUTO, or switch assignment with `X`. A committed move resumes normal assigned-color behavior. Finished games remain at INPUT for `U`, `X` or `S`; other inputs cannot restart play. An ordinary coordinate move still permits the usual reply by the assigned computer side. NEW LINE/AUTO is the explicit single-halfmove side-switching command. No search runs while INPUT is idle. Input is not an immediate search-cancel mechanism.

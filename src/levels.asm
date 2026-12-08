@@ -104,12 +104,16 @@ level_denominator:
     LD A,(API+66)
     CP 1
     JR C,level_default
-    CP 7
+    CP 10
     JR C,level_valid
 level_default:
     LD A,1
     LD (API+66),A
 level_valid:
+    CP 7
+    JR C,level_table_index
+    LD A,6
+level_table_index:
     DEC A
     ADD A,A
     LD E,A
@@ -128,15 +132,20 @@ level_valid:
 level_divide:
     CALL s_div
 level_done:
-    LD A,B
-    CP 4
+    LD A,(API+66)
+    SUB 6
     JR C,level_nonzero
-    JR NZ,level_cap
-    LD A,C
-    OR A
     JR Z,level_nonzero
-level_cap:
-    LD BC,1024
+    LD E,A
+level_scale:
+    SLA C
+    RL B
+    JR C,level_saturate
+    DEC E
+    JR NZ,level_scale
+    JR level_nonzero
+level_saturate:
+    LD BC,65535
 level_nonzero:
     LD A,B
     OR C

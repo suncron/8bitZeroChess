@@ -193,7 +193,7 @@ input_control:
     cp 41 ; D
     jr z,input_claim
     sub 29
-    cp 6
+    cp 9
     jr nc,input_illegal
     inc a
     ld (0x6842),a
