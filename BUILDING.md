@@ -29,12 +29,15 @@ This rebuilds the native engine, tokenizes the BASIC frontend and inserts the na
 src/build_p.py
 src/build_native.py
 src/basic_compaction.py
+src/display_layout.py
 src/tool_paths.py
 src/platform.inc
 src/reserve.asm
 src/video.asm
 src/core.asm
 src/search.asm
+src/continuation.asm
+src/widening.asm
 src/search_v2_params.inc
 src/levels.asm
 src/render.asm
@@ -45,7 +48,9 @@ src/ui.bas
 src/level_config.json
 ```
 
-`build_native.py` generates `engine.asm`, assembling those native includes at origin 16514. `input.asm`, `book.asm` and the supplied `level_config.json` are required for this release. The configuration records nine levels, the six lower-level target times and fixed budget coefficients, the additional level-6 simulation multipliers, and the 65,535-simulation ceiling; it contains deployment settings, not training software. No other Python packages are imported by the build helpers themselves; pyz80 runs separately through uv.
+`display_layout.py` compacts only trailing blank display cells into a 428-byte D_FILE, retaining 24 visual rows and both 32-cell bottom INPUT rows. The generated frontend wrapper adds command 11 for the combined computer turn (book/manual-seed query, real-clock search and commit) at BASIC line 610; commands 0–10 remain available.
+
+`build_native.py` generates `engine.asm`, assembling those native includes at origin 16514. `input.asm`, `book.asm` and the supplied `level_config.json` are required for this release. The configuration records Timer-V2 FRAMES ticks, six lower-level real-clock targets, CMD6 manual seeds, actual-B6 high-level simulation multipliers and the 65,535-simulation ceiling. It contains deployment settings, not training software; old root-cost numerators are not runtime timing authority. No other Python packages are imported by the build helpers themselves; pyz80 runs separately through uv.
 
 Generated outputs include `engine.asm`, `engine.bin`, `engine.map`, `engine.lst`, `engine.labels.json`, `native-build.json`, `MINIAZ.bas`, `MINIAZ.p`, `p-build.json` and the temporary insertion file `temp.q`. `MINIAZ.bas` contains a REM placeholder: tokenizing it alone is **not** a substitute for the complete build.
 

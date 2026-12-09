@@ -179,8 +179,11 @@ input_auto_text:
 input_control:
     ld a,(hl)
     cp 56 ; S
+    jr nz,input_not_stop
+    call release_stack
     ld a,2
-    jr z,input_action
+    jr input_action
+input_not_stop:
     ld a,(hl)
     cp 61 ; X
     jr z,input_switch

@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,json,os,subprocess
 from build_native import build,HERE,model_payload
 from basic_compaction import compact_source
+from display_layout import compact_image
 from tool_paths import TEST_TOOLS as OLD
 
 def build_p(rebuild=True):
@@ -19,6 +20,7 @@ def build_p(rebuild=True):
     (HERE/'temp.q').write_bytes(binary_line)
     subprocess.run([str(OLD/'zxtools/bin-win/zxtool.exe'),str(image),'insert'],cwd=HERE,check=True,capture_output=True)
     subprocess.run([str(OLD/'zxtools/bin-win/zxtool.exe'),str(image),'auto=10'],check=True,capture_output=True)
+    image.write_bytes(compact_image(image.read_bytes()))
     # The binary REM payload, not the printable placeholder, is the loadable listing.
     raw=image.read_bytes();assert raw[off:off+len(native)]==native
     report={'image_sha256':hashlib.sha256(raw).hexdigest(),'pfile_bytes':len(raw),'native_bytes':len(native),'native_origin':16514,'native_end':16514+len(native),'model_sha256':hashlib.sha256(model_payload()).hexdigest(),'ui_sha256':hashlib.sha256(ui.encode('ascii')).hexdigest(),'ui_lines':len(ui.splitlines()),'placeholder_listing':True,'ui_numeric_compaction':True,'compiled_listing_sha256':hashlib.sha256(text.encode('ascii')).hexdigest(),'ramtop_reserved':0x6800}

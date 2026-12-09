@@ -1,34 +1,7 @@
 {
-  "application_variant": "ZX81 Mini-AZ",
-  "budget_cost_model": {
-    "branches": {
-      "dense": {
-        "a": 15,
-        "b": 1,
-        "c": 1,
-        "q": 0,
-        "s": 0
-      },
-      "nonsliders": {
-        "a": 30,
-        "b": 1,
-        "c": 0,
-        "q": 0,
-        "s": 0
-      },
-      "sliders": {
-        "a": 20,
-        "b": 1,
-        "c": 1,
-        "q": 0,
-        "s": 0
-      }
-    },
-    "mode": "piece-mobility-branches-v1",
-    "schema": 1
-  },
+  "application_variant": "ZX81 Mini-AZ Timer V2",
   "clock_hz": 3250000,
-  "expected_model_sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968",
+  "expected_model_sha256": "74285621189a68d72e23831d7adc009fe0bf215371651555e7909f2eecbbf976",
   "extra_level_multipliers": {
     "7": 2,
     "8": 4,
@@ -37,16 +10,50 @@
   "level_count": 9,
   "maximum_error_percent": 20,
   "model_format_version": 2,
-  "numerators": [
-    3049,
-    6399,
-    9746,
-    19799,
-    29849,
-    59994
+  "query_seed_mode": "flat-seed-v2-not-runtime-clock",
+  "query_seeds": [
+    32,
+    64,
+    96,
+    192,
+    288,
+    576
   ],
   "raw_value_perspective": "White",
-  "schema": 1,
+  "runtime_timer": {
+    "abi_version": 2,
+    "command": 11,
+    "frames_address": 16436,
+    "higher_levels": "Capture actual base count at same L6 completed prefix, continue same initialized tree to min65535,2/4/8xB6",
+    "low_bits": 15,
+    "manual_command3_fixed_count": true,
+    "nominal_search_hz_observed": 50.338429131236154,
+    "postlude_allowance_seconds": 1,
+    "reason": {
+      "0": "manual/book/not-yet-stopped; check API1 for errors",
+      "1": "deadline",
+      "2": "higher-level completed-count target",
+      "3": "cap reached before deadline: NOT timing acceptance"
+    },
+    "target_ticks": [
+      956,
+      1963,
+      2970,
+      5990,
+      9011,
+      18071
+    ],
+    "telemetry": {
+      "base_word": 80,
+      "elapsed_word": 84,
+      "mode": 74,
+      "start_word": 76,
+      "stop_reason": 82,
+      "target_word": 78,
+      "version": 75
+    }
+  },
+  "schema": 2,
   "search_value_perspective": "side-to-move",
   "simulation_cap": 65535,
   "targets_seconds": [
@@ -56,6 +63,5 @@
     120,
     180,
     360
-  ],
-  "unit_tstates": 8192
+  ]
 }

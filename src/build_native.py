@@ -35,7 +35,7 @@ def model_payload():
     return model
 
 def build():
-    for p in ('core.asm','search.asm','search_v2_params.inc','levels.asm','input.asm','book.asm','model.inc'):
+    for p in ('core.asm','search.asm','continuation.asm','widening.asm','search_v2_params.inc','levels.asm','input.asm','book.asm','model.inc'):
         if not (HERE/p).is_file():raise FileNotFoundError('Required genuine component: '+p)
     model=model_payload()
     (HERE/'engine.asm').write_text('''    org 16514
@@ -63,6 +63,8 @@ entry_restored:
     pop iy
 entry_result:
     push af
+    xor a
+    ld (t_mode),a
     ld a,(API)
     cp 9
     ld a,(API+117)
@@ -75,35 +77,48 @@ entry_return:
     ld b,0
     ret
 dispatch:
+    xor a
+    ld (t_mode),a
+    ld a,2
+    ld (t_version),a
     ld a,(API)
-    or a
-    jp z,core_init
-    cp 1
-    jp z,root_gen
-    cp 2
-    jp z,core_try
-    cp 3
-    jp z,mcts_search
-    cp 4
-    jr z,dispatch_nn
-    cp 5
-    jp z,core_claim
-    cp 6
-    jp z,book_budget
-    cp 7
-    jp z,render_board
-    cp 8
-    jp z,core_game_undo
-    cp 9
-    jp z,input_move
-    cp 10
-    jp z,input_best_commit
+    cp 12
+    jr nc,dispatch_invalid
+    add a,a
+    ld l,a
+    ld h,0
+    ld de,dispatch_table
+    add hl,de
+    ld e,(hl)
+    inc hl
+    ld d,(hl)
+    ex de,hl
+    jp (hl)
+dispatch_table:
+    defw core_init,root_gen,core_try,mcts_search,dispatch_nn,core_claim
+    defw book_budget,render_board,core_game_undo,input_move,input_best_commit,frontend_turn
+dispatch_invalid:
     ld a,5
     ld (API+1),a
     ret
 dispatch_nn:
     call root_gen
     jp nn_evaluate
+; Whole computer turn under one USR; existing component command ABI unchanged.
+frontend_turn:
+    call timer_begin
+    call book_budget
+    ld a,(API+119)
+    or a
+    ret nz
+    ld a,(API+1)
+    or a
+    ret nz
+    call mcts_search
+    ld a,(API+1)
+    or a
+    ret nz
+    jp input_best_commit
     include "reserve.asm"
     include "video.asm"
     include "core.asm"
@@ -120,9 +135,9 @@ image_end:
     assert labels['entry']==ORIGIN and labels['image_end']==ORIGIN+binary.stat().st_size
     assert labels['image_end']<0x6800,'Native payload crosses protected workspace'
     assert binary.read_bytes()[labels['MODEL']-ORIGIN:]==model
-    report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':hashlib.sha256(model).hexdigest(),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['platform.inc','reserve.asm','video.asm','render.asm','input.asm','book.asm','core.asm','search.asm','search_v2_params.inc','levels.asm','model.inc','engine.asm']}}
+    report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':hashlib.sha256(model).hexdigest(),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['platform.inc','reserve.asm','video.asm','render.asm','input.asm','book.asm','core.asm','search.asm','continuation.asm','widening.asm','search_v2_params.inc','levels.asm','model.inc','engine.asm']}}
     config=json.loads((HERE/'level_config.json').read_text())
-    report.update(level_count=config['level_count'],extra_level_multipliers=config['extra_level_multipliers'],targets_seconds=config['targets_seconds'],simulation_cap=config['simulation_cap'],tree_nodes=256,tree_node_bytes=16,maximum_depth=15,level_calibration='See supplied RELEASE.json')
+    report.update(level_count=config['level_count'],extra_level_multipliers=config['extra_level_multipliers'],targets_seconds=config['targets_seconds'],simulation_cap=config['simulation_cap'],tree_nodes=256,tree_node_bytes=16,maximum_depth=15,level_calibration='See supplied RELEASE.json',runtime_timer=config.get('runtime_timer'))
     (HERE/'native-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ('labels','sources')},indent=2))
     return report

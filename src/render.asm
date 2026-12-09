@@ -1,13 +1,27 @@
-; Emit exactly the existing eight board rows into the expanded D_FILE.
-; All 32 cells per row are written; existing NEWLINEs are retained.
-; No ROM calls, no evaluation or rule changes. IY is video-adapter protected.
+; Same visual board/history/statistics on a compact standard-ROM D_FILE.
+; Fixed row widths are defined by display_layout.py; omitted trailing blanks
+; are represented by NEWLINE. Native writes never cross a row's allocation.
 render_board:
+    ld hl,(0x400C)
+    ld de,210
+    add hl,de
+    ld a,(API+66)
+    add a,28
+    ld (hl),a
+    ld hl,(0x400C)
+    ld de,236 ; row13: clear old transient and terminal messages
+    add hl,de
+    ld b,7
+    call render_blank
+    inc hl
+    ld b,9
+    call render_blank
     call render_stats
     call render_side
     call render_human
     ld iy,BOARD+112
     ld hl,(0x400C)
-    ld de,34
+    ld de,28
     add hl,de
     ld c,8
 render_rank:
@@ -38,24 +52,19 @@ render_white:
     inc hl
     inc iy
     djnz render_square
-    ld b,14
-    xor a
-render_padding:
-    ld (hl),a
-    inc hl
-    djnz render_padding
     inc hl
     ld de,-24
     add iy,de
     dec c
     jr nz,render_rank
     ; HL is row9 start. The first eleven board rows stay unchanged.
-    ld de,231
+    ld hl,(0x400C)
+    ld de,266
     add hl,de
     push hl
     ld c,3
 render_moves_row_clear:
-    ld b,32
+    ld b,24
 render_moves_clear:
     ld (hl),0
     inc hl
@@ -148,7 +157,7 @@ render_move_space:
     inc de
     pop hl
     push bc
-    ld bc,33
+    ld bc,25
     add hl,bc
     pop bc
     push hl
@@ -198,8 +207,12 @@ render_digit_next:
     ret
 render_stats:
     ld hl,(0x400C)
-    ld de,628 ; row19, col0: leading NEWLINE + 19*33
+    ld de,341 ; row19, col0 in visually equivalent compact D_FILE
     add hl,de
+    push hl
+    ld b,18
+    call render_blank
+    pop hl
     ex de,hl
     ld hl,render_stats_sim
     ld bc,4
@@ -215,7 +228,7 @@ render_stats:
     ld a,(MOVE_STATS+2)
     ld e,a
     ld d,0
-    jp render_number
+    jr render_number
 render_stats_sim:
     defb 56,46,50,0 ; SIM
 render_stats_depth:
@@ -241,7 +254,7 @@ render_coordinate:
 ; Called before the zero-move return: HUMAN is independent of GAME_COUNT.
 render_side:
     ld hl,(0x400C)
-    ld de,331
+    ld de,198
     add hl,de
     ex de,hl
     ld a,(CS)
@@ -254,7 +267,7 @@ render_side:
     jr render_color
 render_human:
     ld hl,(0x400C)
-    ld de,496
+    ld de,254
     add hl,de
     ex de,hl
     ld hl,render_human_text
@@ -277,3 +290,9 @@ render_black_text:
     defb 39,49,38,40,48
 render_piece_codes:
     defb 0,53,51,39,55,54,48,0
+; Clear only allocated character cells, never NEWLINEs.
+render_blank:
+    ld (hl),0
+    inc hl
+    djnz render_blank
+    ret

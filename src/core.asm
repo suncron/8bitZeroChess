@@ -71,6 +71,7 @@ core_init:
  ldir
  ld a,1
  ld (GAME_NUMBER),a
+ ld (API+66),a ; initial UI level, without a live BASIC POKE expression
  jp history_reset
 core_back:
  defb 4,2,3,5,6,3,2,4
@@ -649,13 +650,13 @@ core_gen_pstart:
  set 7,l
  ld a,(hl)
  or a
- jp nz,core_gen_nextto
+ jr nz,core_gen_nextto
  ld l,e
  set 7,l
 core_gen_pforward:
  ld a,(hl)
  or a
- jp nz,core_gen_nextto
+ jr nz,core_gen_nextto
  jr core_gen_candidate
 core_gen_pcapture:
  ld a,(hl)
@@ -663,7 +664,7 @@ core_gen_pcapture:
  jr nz,core_gen_candidate
  ld a,(CE)
  cp e
- jp nz,core_gen_nextto
+ jr nz,core_gen_nextto
  jr core_gen_special
 core_gen_candidate:
  xor a
@@ -747,7 +748,7 @@ core_gen_history:
 core_gen_castle:
  call core_castle
  or a
- jp z,core_gen_nextto
+ jr z,core_gen_nextto
  jp core_gen_special
 
 ; Legal generation only: suspended NN cache, no history/meta changes.
@@ -1451,6 +1452,8 @@ core_gen_ptr:
 ; API+24 is NN calls and can differ. INIT zeros these three owned tail bytes.
 stats_commit:
  ld a,(API)
+ cp 11
+ jr z,stats_engine
  cp 10
  jr z,stats_engine
  cp 6

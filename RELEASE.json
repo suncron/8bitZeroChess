@@ -1,72 +1,111 @@
 {
-  "budget_cost_model": {
-    "branches": {
-      "dense": {
-        "a": 15,
-        "b": 1,
-        "c": 1,
-        "q": 0,
-        "s": 0
-      },
-      "nonsliders": {
-        "a": 30,
-        "b": 1,
-        "c": 0,
-        "q": 0,
-        "s": 0
-      },
-      "sliders": {
-        "a": 20,
-        "b": 1,
-        "c": 1,
-        "q": 0,
-        "s": 0
-      }
-    },
-    "mode": "piece-mobility-branches-v1",
-    "schema": 1
-  },
-  "budget_cost_model_declared": true,
-  "budget_cost_oracle_binding": {
-    "branches": {
-      "dense": {
-        "a": 15,
-        "b": 1,
-        "c": 1,
-        "q": 0,
-        "s": 0
-      },
-      "nonsliders": {
-        "a": 30,
-        "b": 1,
-        "c": 0,
-        "q": 0,
-        "s": 0
-      },
-      "sliders": {
-        "a": 20,
-        "b": 1,
-        "c": 1,
-        "q": 0,
-        "s": 0
-      }
-    },
-    "mode": "piece-mobility-branches-v1",
-    "schema": 1
-  },
   "build_site_packages_disabled": true,
   "cassette_audio": {
     "bits_per_sample": 16,
     "channels": 1,
-    "frames": 11857964,
-    "program_save_bytes": 10040,
-    "program_save_sha256": "cc24cfefcc0500e81d6c16c38c67b28ba0c2243fd44e5ec31452af218deae4e2",
+    "frames": 11860782,
+    "program_save_bytes": 9989,
+    "program_save_sha256": "0df7f44c2bc201fc092f9798d34a824322e844f0e4e5db612b882c0d2fc8a633",
     "sample_rate": 44100,
-    "seconds": 268.8880725623583,
-    "wav_bytes": 23715972,
-    "wav_sha256": "821316e1da2c4036cfe468d7ae453a69f54140c42ccb02521b2121306360c84a"
+    "seconds": 268.95197278911564,
+    "wav_bytes": 23721608,
+    "wav_sha256": "f2d98db2dafdc2088513146d523a1fff615869537cd462aa1c18604e025c9ce3"
+  },
+  "clock_policy": {
+    "abi_version": 2,
+    "clock": "ROM FRAMES low15 decrementing counter",
+    "command": 11,
+    "command6": {
+      "base_seeds": [
+        32,
+        64,
+        96,
+        192,
+        288,
+        576
+      ],
+      "high_level_seeds": [
+        1152,
+        2304,
+        4608
+      ],
+      "meaning": "manual simulation seed only; not timed result or actual B6",
+      "reserved_root_cost_offsets": [
+        67,
+        68,
+        69,
+        70
+      ]
+    },
+    "counters": {
+      "NN": 24,
+      "SIM": 26,
+      "maximum_depth": 32
+    },
+    "frames_address": 16436,
+    "higher_levels": {
+      "base": "actual completed L6 360-second prefix for the same position",
+      "cap": 65535,
+      "continuation": "same initialized tree",
+      "multipliers": {
+        "7": 2,
+        "8": 4,
+        "9": 8
+      },
+      "not_time_multipliers": true
+    },
+    "low_bits": 15,
+    "lower_level_targets_seconds": [
+      20,
+      40,
+      60,
+      120,
+      180,
+      360
+    ],
+    "manual_command3": "explicit fixed completed-simulation count",
+    "maximum_error_percent": 20,
+    "poll_boundary": "after complete simulation backup only",
+    "runtime_root_cost_proxy": false,
+    "schema": "zx81-frames-backup-v2",
+    "source_sha256": {
+      "levels.asm": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e",
+      "search.asm": "638fa6a752086dcf447056442e0c92b9073ceefdc42e1f33faea58eae7bababa"
+    },
+    "stop_reasons": {
+      "1": "deadline",
+      "2": "completed-count target",
+      "3": "cap before deadline: timing acceptance failure"
+    },
+    "target_ticks": [
+      956,
+      1963,
+      2970,
+      5990,
+      9011,
+      18071
+    ],
+    "telemetry": {
+      "base_word": 80,
+      "elapsed_word": 84,
+      "mode": 74,
+      "start_word": 76,
+      "stop_reason": 82,
+      "target_word": 78,
+      "version": 75
+    }
   },
   "features": {
+    "compact_display": {
+      "bottom_input_rows_cells": [
+        32,
+        32
+      ],
+      "dfile_bytes": 428,
+      "glyph_and_inverse_bits": "preserved",
+      "trailing_blanks": "omitted before NEWLINE",
+      "visual_rows": 24
+    },
     "display_statistics": {
       "DEPTH": "maximum reached search ply",
       "SIM": "completed simulations of last real search",
@@ -80,6 +119,23 @@
       "8": 4,
       "9": 8
     },
+    "frontend": {
+      "computer_turn_command": 11,
+      "existing_commands_retained": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "search_basic_line": 610
+    },
     "immediate_book_replies": true,
     "level_count": 9,
     "level_targets_seconds": [
@@ -91,8 +147,29 @@
       360
     ],
     "maximum_depth": 15,
+    "progressive_widening": {
+      "partial_children_prove_universal_loss": false,
+      "prior_denominator": "complete legal move list",
+      "root_and_checked_nodes": "eager full legal admission when capacity permits",
+      "scope": "nonroot nodes not in check",
+      "target": "min(legal_count, 2 + floor(node_visits / 4))"
+    },
     "retained_real_halfmoves": 6,
     "simulation_cap": 65535,
+    "tactical_continuation": {
+      "additional_edge_allowance": 8,
+      "evaluation": "unchanged neural value",
+      "maximum_total_ply": 15,
+      "moves": [
+        "captures",
+        "en_passant",
+        "all_promotions",
+        "legal_check_evasions"
+      ],
+      "resource_cutoff_is_mate_proof": false,
+      "shared_branching_allowance": true,
+      "stand_pat_in_check": false
+    },
     "tree_node_bytes": 16,
     "tree_nodes": 256
   },
@@ -106,32 +183,32 @@
       "sha256": "e3b92424fe446c02f56ba8470eb47c3a440896494b274c1a96b2c71ef97b9d6e"
     },
     "BUILDING.md": {
-      "bytes": 3399,
-      "sha256": "68c141c4670d751ccbc8504f96e17572a3f7c7820c73c0dfee8554a493a1baf6"
+      "bytes": 3851,
+      "sha256": "d9f5d9f6c244dc9611a3fae03e40e92150d0e5a6eb7634ded219a9e519c2d35a"
     },
     "LOADING.md": {
       "bytes": 504,
       "sha256": "0676201298e7e895ac00a6533c073df92d9ab516b9ad0cd5a32e5364376e5cab"
     },
     "MINIAZ.p": {
-      "bytes": 10041,
-      "sha256": "3e21dba62840a47945e1a59224d4379e5b359a9c1c20cffa44b17210e46f1ff6"
+      "bytes": 9990,
+      "sha256": "6267616df0f6e3fb0528231e028cd0c92a5c944250ae8bbcb7b099b8a37f6827"
     },
     "MINIAZ.wav": {
-      "bytes": 23715972,
-      "sha256": "821316e1da2c4036cfe468d7ae453a69f54140c42ccb02521b2121306360c84a"
+      "bytes": 23721608,
+      "sha256": "f2d98db2dafdc2088513146d523a1fff615869537cd462aa1c18604e025c9ce3"
     },
     "PLAYING.md": {
-      "bytes": 3403,
-      "sha256": "ae369444b440ba930097921a8c197132351f355c287d0e3421c00c5504c21de1"
+      "bytes": 4616,
+      "sha256": "d149bfc1b8d1bcb622d815e4d6e331f7925f03aea7062e04b936de891ee30059"
     },
     "README.md": {
-      "bytes": 3105,
-      "sha256": "dbb0ef0e81c6893f6754d86750dd906df5fe7281381803eb48367ae57dc66b0c"
+      "bytes": 5565,
+      "sha256": "e7d084c509d28653163e497bd0a92672703c26de5e4dc990fdb5cb4db9eae775"
     },
     "REFERENCES.md": {
-      "bytes": 4882,
-      "sha256": "5c071c7b927336715eea58802f583cab03321b8a66e0328437cac11c43812683"
+      "bytes": 7372,
+      "sha256": "5766a40f99319884af01c05aab8084cc8e14291aaa53f826bebfa1daf36a8e54"
     },
     "src/basic_compaction.py": {
       "bytes": 1958,
@@ -142,48 +219,56 @@
       "sha256": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92"
     },
     "src/build_native.py": {
-      "bytes": 4700,
-      "sha256": "fdc5c77d409369d56aaf9a205c840e6041a2ea986d4ec6f65bde8817724d107a"
+      "bytes": 5249,
+      "sha256": "3f348ee0dc3429b5b1e39c16d4f6d637f488d65633e796f312e2a1caeb1398cb"
     },
     "src/build_p.py": {
-      "bytes": 2047,
-      "sha256": "f1af9679a498b2eb126e7ea37b26054cfc57b27e2e3450809aa1a944ce7c07ff"
+      "bytes": 2145,
+      "sha256": "90668f440260b925ff73372c298e94f7c9a3f03c7bb4a87d8065375d5f1c1f45"
+    },
+    "src/continuation.asm": {
+      "bytes": 3652,
+      "sha256": "4e89b160ec9bc934094adfbe4055e2ad27f5a4554f14122ab3c33d970520398c"
     },
     "src/core.asm": {
-      "bytes": 22416,
-      "sha256": "a3f6f1bfd6439d436c5540dfed634b5f649286ec169bdd83f30952b4e6db704d"
+      "bytes": 22517,
+      "sha256": "77d21639b6d3f106cef839c0630e06dbc64b9c20b77fc13ed29f4b6676fcf77d"
+    },
+    "src/display_layout.py": {
+      "bytes": 1569,
+      "sha256": "fcfc61cbec4961313a6fe1b71adca66b100b5c3d93911b4d1489fd072adfbffb"
     },
     "src/input.asm": {
-      "bytes": 4992,
-      "sha256": "caf09468cf2502ce12d5f661ba228cd70ceeaea4177810d001169b352064a15a"
+      "bytes": 5057,
+      "sha256": "03dc1ca24dd74327ad616eb4e81445eecdd3ada8dc8f1682980239e4b19824e7"
     },
     "src/level_config.json": {
-      "bytes": 1061,
-      "sha256": "8b502123c08e59cc774e0fab2053cf8f30515537fddc7071491b3465af3b3601"
+      "bytes": 1543,
+      "sha256": "e18e3f0e2082f180b955c182dfdf7b8a1333556fc6df5d32c7994b6d9abf8ba4"
     },
     "src/levels.asm": {
-      "bytes": 2790,
-      "sha256": "23317b6811e72c5c7cec27d5ef77f435f0b701a20dbd5053d9aa651ba3e98be3"
+      "bytes": 3004,
+      "sha256": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e"
     },
     "src/model.inc": {
-      "bytes": 6562,
-      "sha256": "29501368574ab93b2a4e46fae6937a0e7ec086f910f9dfc96a8c560dfbd8e2ad"
+      "bytes": 6356,
+      "sha256": "74bed6ce51a012420e39f9165e653733ea200f8d49a1d62fac7702cce3cb751d"
     },
     "src/platform.inc": {
       "bytes": 340,
       "sha256": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a"
     },
     "src/render.asm": {
-      "bytes": 5221,
-      "sha256": "e6a70d61187548708d7822f141d7a89167fb4d79bdaf85aaa4312fba2f798ce9"
+      "bytes": 5624,
+      "sha256": "db5e417310c4c1c5674361d6bff64aa664152c6eb4084c26d714725b11172ff0"
     },
     "src/reserve.asm": {
-      "bytes": 869,
-      "sha256": "de53009deb467983c1e8a9d4378ddb5f018eac85ae9dc846162d5f7b96b12aa5"
+      "bytes": 2161,
+      "sha256": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b"
     },
     "src/search.asm": {
-      "bytes": 24199,
-      "sha256": "f3aa80506f0dc868d7ab110913b878cf6cd2fd1e550cc24342c7bb4f8b3f7738"
+      "bytes": 20464,
+      "sha256": "638fa6a752086dcf447056442e0c92b9073ceefdc42e1f33faea58eae7bababa"
     },
     "src/search_v2_params.inc": {
       "bytes": 378,
@@ -194,31 +279,121 @@
       "sha256": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d"
     },
     "src/ui.bas": {
-      "bytes": 1037,
-      "sha256": "a5316b9a5e82038385cbbf31ed6d37117dc51da357d49a9d97b2066a13949693"
+      "bytes": 666,
+      "sha256": "72697df98c48ff37335399a4f7fa24a1d0191f40bcb3bce273e12f36797d39ef"
     },
     "src/video.asm": {
       "bytes": 1215,
       "sha256": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714"
+    },
+    "src/widening.asm": {
+      "bytes": 3693,
+      "sha256": "5bf1126cd6930cbe41ce25174aaec2505dc8772b09694f147f15d4336b3fed9b"
     }
   },
   "image": {
-    "bytes": 10041,
+    "bytes": 9990,
     "path": "MINIAZ.p",
-    "sha256": "3e21dba62840a47945e1a59224d4379e5b359a9c1c20cffa44b17210e46f1ff6"
+    "sha256": "6267616df0f6e3fb0528231e028cd0c92a5c944250ae8bbcb7b099b8a37f6827"
   },
   "model": {
     "bytes": 1858,
     "canonical_source": "src/model.inc",
-    "provenance": "Fixed teacher-guided policy/value distillation with a material-focused refinement; unchanged deployment model.",
-    "sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968"
+    "provenance": "The deployment weights are a host policy/value self-play continuation of the original Stockfish-guided, quantization-aware teacher-distilled model and its material-focused refinement, not a pure self-play-from-scratch AlphaZero model. In a finite native comparison against the initial model, the selected MID model scored 2 wins, 5 draws and 1 loss, while LAST scored 1 win, 4 draws and 3 losses, over eight completed games each at 128 simulations with book and noise disabled and four color-swapped starts. These results do not establish Elo or general strength superiority. The known Black tactical counterexample remains.",
+    "sha256": "74285621189a68d72e23831d7adc009fe0bf215371651555e7909f2eecbbf976"
   },
   "native": {
-    "bytes": 8342,
-    "sha256": "b2fe04bbb3675f73c6a0ea018f53a2e9a973cff83ddf712ab53a8a1449b64646"
+    "bytes": 8939,
+    "sha256": "63a979987a3bf4534e292698891b167f85fb9796f9d02123f5953b99dca7e58c"
   },
+  "qualification": {
+    "complete": true,
+    "fresh_readback_sha256": "f86abfdb0d09b2e7a6fa7fa5ccf436af8a02324c08522d2c2b3c5ff54f386398",
+    "phases": {
+      "book": "PASS",
+      "game": "PASS",
+      "highlevels": "PASS",
+      "keyboard": "PASS",
+      "nmi": "PASS",
+      "preflight": "PASS",
+      "selection": "PASS",
+      "semantic": "PASS",
+      "timing": "PASS"
+    },
+    "readback_sha256": "f86abfdb0d09b2e7a6fa7fa5ccf436af8a02324c08522d2c2b3c5ff54f386398",
+    "runtime_timer_passed": true,
+    "static_display_restart_passed": true,
+    "statistics_ui_passed": true
+  },
+  "qualification_level_config_sha256": "d5492cf07d28e4d812883781f7669bdffbfb4832f50721ca8119a7c3658f7beb",
   "reproducible_public_only_build": true,
   "schema": "zx81-mini-az-release-v2",
+  "source_files": {
+    "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
+    "book.asm": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92",
+    "build_native.py": "3f348ee0dc3429b5b1e39c16d4f6d637f488d65633e796f312e2a1caeb1398cb",
+    "build_p.py": "90668f440260b925ff73372c298e94f7c9a3f03c7bb4a87d8065375d5f1c1f45",
+    "continuation.asm": "4e89b160ec9bc934094adfbe4055e2ad27f5a4554f14122ab3c33d970520398c",
+    "core.asm": "77d21639b6d3f106cef839c0630e06dbc64b9c20b77fc13ed29f4b6676fcf77d",
+    "display_layout.py": "fcfc61cbec4961313a6fe1b71adca66b100b5c3d93911b4d1489fd072adfbffb",
+    "input.asm": "03dc1ca24dd74327ad616eb4e81445eecdd3ada8dc8f1682980239e4b19824e7",
+    "level_config.json": "e18e3f0e2082f180b955c182dfdf7b8a1333556fc6df5d32c7994b6d9abf8ba4",
+    "levels.asm": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e",
+    "model.inc": "74bed6ce51a012420e39f9165e653733ea200f8d49a1d62fac7702cce3cb751d",
+    "platform.inc": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a",
+    "render.asm": "db5e417310c4c1c5674361d6bff64aa664152c6eb4084c26d714725b11172ff0",
+    "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
+    "search.asm": "638fa6a752086dcf447056442e0c92b9073ceefdc42e1f33faea58eae7bababa",
+    "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
+    "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
+    "ui.bas": "72697df98c48ff37335399a4f7fa24a1d0191f40bcb3bce273e12f36797d39ef",
+    "video.asm": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714",
+    "widening.asm": "5bf1126cd6930cbe41ce25174aaec2505dc8772b09694f147f15d4336b3fed9b"
+  },
   "third_party_roms_or_tools_included": false,
+  "training_provenance": {
+    "completed_games": 5097,
+    "discarded_optimizer_updates": 2,
+    "eligibility_limitation": "Producer logs aggregate mask count, not per-sample masks; completed-game availability is independently bounded by real terminal move timestamps",
+    "eligibility_timing_ambiguities": 425,
+    "first_release_qualification": {
+      "complete": false,
+      "pass_count": 7,
+      "scope": "first release only; selected selfplay model requires all nine PASS",
+      "skipped_by_user": [
+        "timing",
+        "highlevels"
+      ]
+    },
+    "first_release_readiness": {
+      "model_sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968",
+      "native_sha256": "31543aba0868a80e0f82fcffd5bf590f7a6b4e48c958218ff5da9e4a408264c7",
+      "readiness_sha256": "9b9ca175320753eba1c8408946adb5585a8dd7e5803482edd6c39f7955aef242",
+      "release_sha256": "6de4f32a043b9706b977a1a0e6da7d48f5c01c895708946660a133b90c73ba71",
+      "zip_sha256": "b73e0f3ea9bd6b499a74da2571dd0cd569ff03b9d3666b5ca43205af60554348"
+    },
+    "heldout_feature_disjoint_claim": false,
+    "initial_model_sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968",
+    "last_model_sha256": "5bb6c40807efb3c951bae4aa582129223cff3840f0ece759e103800807e4f43f",
+    "last_persisted_optimizer_updates": 15804,
+    "method": "host policy/value self-play continuation",
+    "migration_attestation_sha256": "f998102a2978534a16bfbbeee01b09be950e306fb7c124bcbb329767d562cea6",
+    "mode": "PRODUCTION_HOST_SELFPLAY",
+    "moves": 906226,
+    "native_search_parity": false,
+    "persisted_value_bearing_updates": 15799,
+    "playing_strength_claim": false,
+    "producer_sha256": "ff38b9cb6f63ad5e72cb9a1fd31b4d626b92826ba784097357e79d3d0139f0d0",
+    "production_auditor_sha256": "d455020578248fd636e4bbaced6c517b392098202a323027626511c818c83d6b",
+    "results_sha256": "cd2f0e84ba5fb61ed196b93c6a6000b706b88c7e1fac38cbd5fcbbf6acb12738",
+    "selected_checkpoint_sha256": "d0c09e6fd8ab76cc3e4f536f294bfd4a6e4719e2af7a61366dce3a414cf687a5",
+    "selected_generation_id": "s1-u8584-1796798769603772600",
+    "selected_generation_optimizer_step": 8584,
+    "selected_model_sha256": "74285621189a68d72e23831d7adc009fe0bf215371651555e7909f2eecbbf976",
+    "selection_record_sha256": "2b4a0ffb55654263b9bd20c0d66dd0d860bdcf75d841d11ec448009863890927",
+    "selection_scope": "Append-only parent selection after completed production audit; no audit replay claimed",
+    "train_heldout_feature_overlap": 874,
+    "training_audit_sha256": "28e84d0eb152bf47dd2b629d4870043fa163c363b206fc8167fac1dcab9b3fe8"
+  },
   "training_software_included": false
 }

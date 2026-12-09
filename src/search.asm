@@ -24,11 +24,7 @@ video_tree_iy:
 nn_evaluate:
     XOR A
     LD (n_valid),A
-    LD (n_mode),A
-    JR n_begin
 nn_evaluate_search:
-    LD A,1
-    LD (n_mode),A
 n_mask: EQU 0x6FF0
 n_begin:
     LD HL,n_acc
@@ -222,9 +218,7 @@ n_hstore:
     LD (DE),A
     INC DE
     DJNZ n_cliphidden
-    LD A,(n_mode)
-    OR A
-    CALL NZ,n_buildmask
+    ; Full exact heads reclaim code space for selective search; weights unchanged.
     LD IY,MODEL+804
     LD HL,MODEL+1336
     LD (n_bias),HL
@@ -233,41 +227,6 @@ n_hstore:
     LD A,133
     LD (n_count),A
 n_output:
-    LD A,(n_mode)
-    OR A
-    JR Z,n_dotstart
-    LD A,(n_count)
-    CP 6
-    JR C,n_dotstart
-    LD B,A
-    LD A,133
-    SUB B
-    LD C,A
-    AND 7
-    INC A
-    LD B,A
-    LD A,C
-    RRCA
-    RRCA
-    RRCA
-    OR 0xF0
-    LD L,A
-    LD H,0x6F
-    LD A,(HL)
-n_masktest:
-    RRCA
-    DJNZ n_masktest
-    JR C,n_dotstart
-    LD DE,4
-    ADD IY,DE
-    LD HL,(n_bias)
-    INC HL
-    INC HL
-    LD (n_bias),HL
-    LD HL,(n_op)
-    INC HL
-    LD (n_op),HL
-    jr n_nextout
 n_dotstart:
     LD HL,(n_bias)
     LD E,(HL)
@@ -335,7 +294,7 @@ n_outstore:
 n_nextout:
     LD HL,n_count
     DEC (HL)
-    JP NZ,n_output
+    JR NZ,n_output
     LD A,(s_out+132)
     LD (s_api+21),A
     RET
@@ -345,69 +304,11 @@ n_error:
     LD A,1
     LD (s_api+36),A
     RET
-; Only legal from/to policy heads are consumed. All promotion/value heads
-; remain exact, and the public diagnostic bypasses this mask entirely.
-n_buildmask:
-    XOR A
-    LD HL,n_mask
-    LD DE,n_mask+1
-    LD BC,15
-    LD (HL),A
-    LDIR
-    LD HL,s_moves
-    LD BC,(s_api+12)
-n_maskmove:
-    LD A,B
-    OR C
-    RET Z
-    PUSH BC
-    LD A,(HL)
-    CALL n_square
-    CALL n_mark
-    INC HL
-    LD A,(HL)
-    CALL n_square
-    ADD A,64
-    CALL n_mark
-    INC HL
-    INC HL
-    POP BC
-    DEC BC
-    JR n_maskmove
+; All policy, promotion and value heads are exact in both entry modes.
 n_square: EQU history_sq64
-n_mark:
-    PUSH HL
-    LD C,A
-    AND 7
-    INC A
-    LD B,A
-    LD A,128
-n_markbit:
-    RLCA
-    DJNZ n_markbit
-    LD B,A
-    LD A,C
-    RRCA
-    RRCA
-    RRCA
-    OR 0xF0
-    LD L,A
-    LD H,0x6F
-    LD A,(HL)
-    OR B
-    LD (HL),A
-    POP HL
-    RET
  ; Board write barrier. Legality probes temporarily invalidate tracking.
 n_zero:
     PUSH AF
-    LD A,(n_valid)
-    OR A
-    JR NZ,n_zero_tracked
-    POP AF
-    LD (HL),0
-    RET
-n_zero_tracked:
     XOR A
     CALL n_store
     POP AF
@@ -580,6 +481,11 @@ s_budgetvalid:
     JR NZ,s_budgetok
     LD L,32
 s_budgetok:
+    LD A,(t_mode)
+    DEC A
+    JR NZ,s_fixed_limit
+    LD HL,65535
+s_fixed_limit:
     LD (s_api+126),HL
     LD A,L
     LD (s_budget),A
@@ -598,12 +504,18 @@ s_historysave:
     ENDIF
     XOR A
     LD (s_error),A
+    LD (t_reason),A
     LD (s_api+17),A
     LD (s_api+32),A
     LD HL,0
     LD (s_api+22),HL
     LD (s_api+24),HL
     LD (s_api+26),HL
+    LD (t_base),HL
+    LD (t_elapsed),HL
+    LD (q_nodes),HL
+    LD (q_cuts),HL
+    LD (q_incomplete),A
     LD A,255
     LD (s_api+18),A
     LD (s_api+19),A
@@ -639,6 +551,8 @@ s_walk:
     JR NZ,s_cached
     BIT 0,(IY+13)
     JR Z,s_leaf
+    CALL w_revisit
+    CALL s_current
     LD A,(s_api+48)
     CP 15
     JR NC,s_leaf
@@ -737,9 +651,12 @@ s_white_consumed:
     LD A,(s_api+17)
     OR 8
     LD (s_api+17),A
-    JR s_backup
+    JP q_start
 s_expandnow:
     CALL s_expand
+    CALL s_current
+    BIT 0,(IY+13)
+    JP Z,q_start
     JR s_backup
 s_backstart:
     LD (s_value),A
@@ -796,9 +713,7 @@ s_simdone:
     LD HL,(s_api+26)
     INC HL
     LD (s_api+26),HL
-    LD DE,(s_api+126)
-    OR A
-    SBC HL,DE
+    CALL timer_poll
     JP NZ,s_sim
     JR s_finish
 s_abort:
@@ -819,6 +734,7 @@ s_finish:
     CALL root_gen
     XOR A
     LD (s_api+42),A
+    LD (t_mode),A
     LD HL,s_roottrip
     LD DE,s_api+2
     LD BC,3
@@ -1086,174 +1002,8 @@ s_nopromologit:
     POP HL
     RET
 s_square: EQU history_sq64
-s_signed:
-    LD A,(HL)
-    LD L,A
-    ADD A,A
-    SBC A,A
-    LD H,A
-    RET
-; Atomic allocation: capacity tested before parent link or child writes.
-s_expand:
-    LD HL,(s_api+12)
-    LD (s_count),HL
-    LD A,H
-    OR L
-    RET Z
-    LD DE,(s_api+30)
-    ADD HL,DE
-    LD BC,257
-    OR A
-    SBC HL,BC
-    JR C,s_capacityok
-    SET 2,(IY+13)
-    LD A,(s_api+17)
-    OR 4
-    LD (s_api+17),A
-    RET
-s_capacityok:
-    LD HL,(s_api+30)
-    LD (s_start),HL
-    LD (s_iter),HL
-    LD (IY+3),L
-    LD (IY+4),H
-    SET 0,(IY+13)
-    IF S_V2_REPETITION
-    ; Cache only canonical LEGAL EP, not the raw double-pawn target.
-    LD A,(s_api+35)
-    INC A
-    JR Z,s_expand_epready
-    DEC A
-    AND 7
-    INC A
-    RLCA
-    RLCA
-    RLCA
-    RLCA
-s_expand_epready:
-    OR (IY+13)
-    LD (IY+13),A
-    ENDIF
-    LD DE,(s_count)
-    ADD HL,DE
-    LD (s_api+30),HL
-    LD HL,(s_count)
-    LD (s_left),HL
-    LD HL,s_moves
-    LD (s_mp),HL
-    LD HL,0x8000
-    LD (s_max),HL
-s_allocloop:
-    CALL s_logit
-    LD (s_tmp),HL
-    LD DE,(s_max)
-    PUSH HL
-    CALL s_compare
-    POP HL
-    JR C,s_notmax
-    LD (s_max),HL
-s_notmax:
-    LD HL,(s_iter)
-    CALL s_node
-    LD HL,(s_mp)
-    LD A,(HL)
-    LD (IY+0),A
-    INC HL
-    LD A,(HL)
-    LD (IY+1),A
-    INC HL
-    LD A,(HL)
-    LD (IY+2),A
-    INC HL
-    LD (s_mp),HL
-    LD (IY+3),255
-    LD (IY+4),255
-    LD HL,(s_tmp)
-    LD (IY+9),L
-    LD (IY+10),H
-    LD HL,(s_iter)
-    INC HL
-    LD (s_iter),HL
-    LD (IY+5),L
-    LD (IY+6),H
-    LD HL,(s_left)
-    DEC HL
-    LD (s_left),HL
-    LD A,H
-    OR L
-    JR NZ,s_allocloop
-    LD (IY+5),255
-    LD (IY+6),255
-    LD HL,0
-    LD (s_sum),HL
-    LD HL,(s_start)
-    LD (s_iter),HL
-    LD HL,(s_count)
-    LD (s_left),HL
-s_weightloop:
-    LD HL,(s_iter)
-    CALL s_node
-    LD E,(IY+9)
-    LD D,(IY+10)
-    LD HL,(s_max)
-    OR A
-    SBC HL,DE
-    LD A,H
-    OR A
-    LD A,L
-    JR Z,s_deltaready
-    LD A,255
-s_deltaready:
-    LD E,A
-    LD D,0
-    LD HL,MODEL+1602
-    ADD HL,DE
-    LD E,(HL)
-    LD D,0
-    LD (IY+11),E
-    LD HL,(s_sum)
-    ADD HL,DE
-    LD (s_sum),HL
-    CALL s_expandnext
-    JR NZ,s_weightloop
-    LD HL,(s_start)
-    LD (s_iter),HL
-    LD HL,(s_count)
-    LD (s_left),HL
-s_normalizeloop:
-    LD HL,(s_iter)
-    CALL s_node
-    ; weight * 255 = (weight << 8) - weight.
-    LD H,(IY+11)
-    LD L,0
-    LD E,H
-    LD D,0
-    OR A
-    SBC HL,DE
-    LD DE,(s_sum)
-    CALL s_div
-    LD A,L
-    OR A
-    JR NZ,s_priorready
-    INC A
-s_priorready:
-    LD (IY+11),A
-    XOR A
-    LD (IY+9),A
-    LD (IY+10),A
-    CALL s_expandnext
-    JR NZ,s_normalizeloop
-    RET
-s_expandnext:
-    LD HL,(s_iter)
-    INC HL
-    LD (s_iter),HL
-    LD HL,(s_left)
-    DEC HL
-    LD (s_left),HL
-    LD A,H
-    OR L
-    RET
+    INCLUDE "widening.asm"
+
     IF S_V2_SOLVER
 ; Separate theorem byte15: 0 UNKNOWN,1 WIN,2 LOSS (node side).
 ; Only a complete atomic child list permits the universal LOSS rule.
@@ -1270,6 +1020,9 @@ s_solve:
     RET Z
     PUSH IY
     LD B,2
+    BIT 2,(IY+13)
+    JR Z,s_solveloop
+    LD B,0 ; incomplete child lists cannot establish universal LOSS
 s_solveloop:
     CALL s_node
     LD A,(IY+15)
@@ -1373,4 +1126,11 @@ search_end:
 s_head:
     LD L,A
     LD H,0x6D
-    JP s_signed
+s_signed:
+    LD A,(HL)
+    LD L,A
+    ADD A,A
+    SBC A,A
+    LD H,A
+    RET
+    INCLUDE "continuation.asm"
