@@ -206,44 +206,9 @@
       "widening.asm": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
     }
   },
-  "cassette_audio": {
-    "bits_per_sample": 16,
-    "channels": 1,
-    "decoders": {
-      "independent": {
-        "bytes": 11271,
-        "outside_save_suffix_hex": "80",
-        "program_save_sha256": "8535f4ca9524db82d5228afbfb545081bffa6dc81b9dd73131bbc2730469b119",
-        "sha256": "ca6c236cce3657b421a34344035da580111b28538f87c3693a66bf0ce925f2ad"
-      },
-      "java": {
-        "bytes": 11270,
-        "outside_save_suffix_hex": "",
-        "program_save_sha256": "8535f4ca9524db82d5228afbfb545081bffa6dc81b9dd73131bbc2730469b119",
-        "sha256": "8535f4ca9524db82d5228afbfb545081bffa6dc81b9dd73131bbc2730469b119"
-      }
-    },
-    "frames": 13506080,
-    "program_save_bytes": 11270,
-    "program_save_sha256": "8535f4ca9524db82d5228afbfb545081bffa6dc81b9dd73131bbc2730469b119",
-    "sample_rate": 44100,
-    "seconds": 306.2603174603175,
-    "tape_name": "MINIAZ",
-    "truncated_controls": {
-      "independent": {
-        "complete_save_match": false,
-        "exit_code": 0,
-        "output_bytes": 5998,
-        "output_sha256": "dfdaace0b9902b85662c387d9763a15b43fab56117b9500b8e0cc95f7eac7f04",
-        "rejected_by_save_validator": true
-      },
-      "java": {
-        "output_exists": false,
-        "rejected": true
-      }
-    },
-    "verification_limits": "Software dual-decoder round-trip, not physical EAR-path validation",
-    "wav_sha256": "3e6d95798e4d1ed155ce865c11a8ef99e4fc9b556341f583c9e1993a2a38b4d6"
+  "distribution": {
+    "program": "MINIAZ.p",
+    "cassette_audio_included": false
   },
   "features": {
     "optional_ponder": {
@@ -281,28 +246,24 @@
   },
   "files": {
     ".gitattributes": {
-      "bytes": 105,
-      "sha256": "b86eba2af6f57e08b0d354136f2565f899e0ba950665e6106c23fd5b2f4b46df"
+      "bytes": 93,
+      "sha256": "0edcec3b1f70675fe60492b78ca5a1cbd239774326b458ac21d2e7cff7cbb1e0"
     },
     ".gitignore": {
-      "bytes": 132,
-      "sha256": "5caad241526c8d48073b06e7a99d5aa7c754f87ef1b4ee5908a4847356c283c2"
+      "bytes": 138,
+      "sha256": "0745ca530863deaa97c6225f58a9e7e3f6dd42ba0d46217e4f84af1cdfcffb6a"
     },
     "BUILDING.md": {
       "bytes": 3807,
       "sha256": "de5e3e21ec03406f799c2ce19325dffdb9029679c7dceb3eb1370d8b14e3ebe0"
     },
     "LOADING.md": {
-      "bytes": 504,
-      "sha256": "0676201298e7e895ac00a6533c073df92d9ab516b9ad0cd5a32e5364376e5cab"
+      "bytes": 734,
+      "sha256": "929bee91de931375eb9c22c46e60fecfb7bf1f0557cc924584226c5a969903a6"
     },
     "MINIAZ.p": {
       "bytes": 11271,
       "sha256": "4239ea952a6301881be3d27297ea16028a73041d162bcf4ec3235b2112e9ec5e"
-    },
-    "MINIAZ.wav": {
-      "bytes": 27012204,
-      "sha256": "3e6d95798e4d1ed155ce865c11a8ef99e4fc9b556341f583c9e1993a2a38b4d6"
     },
     "PLAYING.md": {
       "bytes": 6483,
