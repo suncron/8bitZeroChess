@@ -1,4 +1,31 @@
 ; Same visual board/history/statistics on a compact standard-ROM D_FILE.
+; A=0 idle, 1 foreground THINKING, 2 background PONDER.
+; Reuse the existing nine-cell terminal-status row; never allocate a row.
+render_activity:
+    push af
+    ld hl,(0x400C)
+    ld de,244
+    add hl,de
+    push hl
+    ld b,9
+    call render_blank
+    pop de
+    pop af
+    or a
+    ret z
+    ld hl,render_thinking_text
+    ld bc,8
+    dec a
+    jr z,render_activity_copy
+    ld hl,render_ponder_text
+    ld c,6
+render_activity_copy:
+    ldir
+    ret
+render_thinking_text:
+    defb 57,45,46,51,48,46,51,44 ; THINKING
+render_ponder_text:
+    defb 53,52,51,41,42,55 ; PONDER
 ; Fixed row widths are defined by display_layout.py; omitted trailing blanks
 ; are represented by NEWLINE. Native writes never cross a row's allocation.
 render_board:
@@ -66,9 +93,7 @@ render_white:
 render_moves_row_clear:
     ld b,24
 render_moves_clear:
-    ld (hl),0
-    inc hl
-    djnz render_moves_clear
+    call render_blank
     inc hl ; retain each NEWLINE
     dec c
     jr nz,render_moves_row_clear

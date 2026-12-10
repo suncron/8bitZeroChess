@@ -2,18 +2,22 @@
 ; 4 refresh/pause,5 illegal. API118 transient prior terminal result.
 ; All input features retained; ROM variable order/pointers are not fixed.
 input_move:
+    call input_begin
+    ld hl,(0x4010) ; VARS
+    jr input_find
+input_begin:
     call book_mix
     xor a
-    ld (0x680F),a
-    ld (0x6875),a
-    ld a,(0x6801)
+    ld (0x6d0f),a
+    ld (0x6d75),a
+    ld a,(0x6d01)
     cp 4
     jr c,input_terminal_save
     xor a
 input_terminal_save:
-    ld (0x6876),a
-    ld (0x6801),a
-    ld hl,(0x4010) ; VARS
+    ld (0x6d76),a
+    ld (0x6d01),a
+    ret
 input_find:
     ld a,(hl)
     cp 0x47 ; ZX81 string B$: type2 + character B low5
@@ -54,6 +58,7 @@ input_found:
     inc hl
     ld d,(hl)
     inc hl
+input_text_loaded:
     ld a,d
     or a
     jp nz,input_illegal
@@ -62,7 +67,7 @@ input_found:
     jp z,input_auto
     cp 1
     jp z,input_control
-    ld a,(0x6876)
+    ld a,(0x6d76)
     or a
     jp nz,input_pause
     ld a,e
@@ -98,7 +103,7 @@ input_move_text:
     inc hl
     dec e
     ld a,1
-    ld (0x680F),a
+    ld (0x6d0f),a
 input_length:
     ld a,e
     cp 4
@@ -139,7 +144,7 @@ input_square:
     ld a,(CF)
     or 128
     ld e,a
-    ld d,0x68
+    ld d,0x6d
     ld a,(de)
     and 7
     cp 1
@@ -163,7 +168,7 @@ input_promo_loop:
     inc hl
     inc c
     djnz input_promo_loop
-    jr input_illegal
+    jp input_illegal
 input_promo_found:
     ld a,c
 input_try:
@@ -184,12 +189,13 @@ input_control:
     ld a,2
     jr input_action
 input_not_stop:
-    ld a,(hl)
+    cp 53 ; P: optional ponder toggle also available after terminal
+    jr z,input_ponder
     cp 61 ; X
     jr z,input_switch
     cp 58 ; U
     jr z,input_undo
-    ld a,(0x6876)
+    ld a,(0x6d76)
     or a
     jr nz,input_pause
     ld a,(hl)
@@ -199,12 +205,18 @@ input_not_stop:
     cp 9
     jr nc,input_illegal
     inc a
-    ld (0x6842),a
+    ld (0x6d42),a
+    jr input_pause
+input_ponder:
+    ld a,(p_enabled)
+    xor 1
+    ld (p_enabled),a
     jr input_pause
 input_switch:
     ld a,(HUMAN)
     xor 8
     ld (HUMAN),a
+    call tree_invalidate
     ld a,3
     jr input_action
 input_undo:
@@ -213,16 +225,16 @@ input_undo:
 input_claim:
     call core_claim
 input_refresh:
-    ld a,(0x6801)
+    ld a,(0x6d01)
     cp 4
     jr z,input_illegal
 input_pause:
     ld a,4
 input_action:
-    ld (0x6875),a
+    ld (0x6d75),a
     ret
 input_auto:
-    ld a,(0x6876)
+    ld a,(0x6d76)
     or a
     jr nz,input_pause
     ; Explicit AUTO owns the old side as computer BEFORE root adjudication.
@@ -230,32 +242,33 @@ input_auto:
     ld a,(CS)
     xor 8
     ld (HUMAN),a
+    call tree_invalidate
     ld a,1
     jr input_action
 input_illegal:
     call core_illegal
-    ld a,(0x6876)
+    ld a,(0x6d76)
     or a
     jr z,input_bad_action
-    ld (0x6801),a ; a rejected terminal U must not reopen a finished game
+    ld (0x6d01),a ; a rejected terminal U must not reopen a finished game
 input_bad_action:
     ld a,5
     jr input_action
 input_best_commit:
     xor a
     ld (API+119),a
-    ld a,(0x6812)
+    ld a,(0x6d12)
     cp 255
     jp z,core_claim
     call book_choose
 input_selected_commit:
-    ld hl,0x6812
+    ld hl,0x6d12
     ld de,CF
     ld bc,3
     ldir
 input_commit:
     call core_try
-    ld a,(0x6801)
+    ld a,(0x6d01)
     cp 4
     jr z,input_bad_action
     ret

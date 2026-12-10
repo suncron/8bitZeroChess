@@ -23,7 +23,7 @@ def build_p(rebuild=True):
     image.write_bytes(compact_image(image.read_bytes()))
     # The binary REM payload, not the printable placeholder, is the loadable listing.
     raw=image.read_bytes();assert raw[off:off+len(native)]==native
-    report={'image_sha256':hashlib.sha256(raw).hexdigest(),'pfile_bytes':len(raw),'native_bytes':len(native),'native_origin':16514,'native_end':16514+len(native),'model_sha256':hashlib.sha256(model_payload()).hexdigest(),'ui_sha256':hashlib.sha256(ui.encode('ascii')).hexdigest(),'ui_lines':len(ui.splitlines()),'placeholder_listing':True,'ui_numeric_compaction':True,'compiled_listing_sha256':hashlib.sha256(text.encode('ascii')).hexdigest(),'ramtop_reserved':0x6800}
+    report={'image_sha256':hashlib.sha256(raw).hexdigest(),'pfile_bytes':len(raw),'native_bytes':len(native),'native_origin':16514,'native_end':16514+len(native),'model_sha256':hashlib.sha256(model_payload()).hexdigest(),'ui_sha256':hashlib.sha256(ui.encode('ascii')).hexdigest(),'ui_lines':len(ui.splitlines()),'placeholder_listing':True,'ui_numeric_compaction':True,'compiled_listing_sha256':hashlib.sha256(text.encode('ascii')).hexdigest(),'ramtop_reserved':0x6CD8}
     (HERE/'p-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2));return report
 if __name__=='__main__':build_p()

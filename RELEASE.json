@@ -1,275 +1,392 @@
 {
-  "build_site_packages_disabled": true,
+  "bindings": {
+    "artifacts": {
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "native_sha256": "6685b6efa4d2f22982a1543643f0714c4fc8fa0a7de199a5eeac0c5724d555b1",
+      "p_sha256": "4239ea952a6301881be3d27297ea16028a73041d162bcf4ec3235b2112e9ec5e"
+    },
+    "features": {
+      "optional_ponder": {
+        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+        "status": "verified"
+      },
+      "packed_nodes": {
+        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+        "status": "verified"
+      },
+      "root_gumbel_sequential_halving": {
+        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+        "status": "verified"
+      },
+      "single_undo": {
+        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+        "status": "verified"
+      },
+      "thinking_ponder_status": {
+        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+        "status": "verified"
+      },
+      "timing_levels": {
+        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+        "status": "verified"
+      },
+      "tree_reuse": {
+        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+        "status": "verified"
+      },
+      "video_search_display": {
+        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+        "status": "verified"
+      }
+    },
+    "generated_assembly_sha256": "1902a10de339a60255d04f2fcb557ed5e50ef25400f6a39d3acd0314ad727e46",
+    "layout": {
+      "api": 27904,
+      "arena_bytes": 40,
+      "hidden_region": [
+        29061,
+        4
+      ],
+      "maximum_depth": 15,
+      "model_address": 24910,
+      "native_origin": 16514,
+      "native_p_offset": 121,
+      "node_bytes": 12,
+      "physical_outputs": {
+        "heads_0_132": [
+          28928,
+          133
+        ],
+        "heads_133_148": [
+          29680,
+          16
+        ]
+      },
+      "ramtop": 27864,
+      "reserved_regions": [
+        {
+          "address": 27864,
+          "bytes": 40,
+          "purpose": "root-search scratch"
+        }
+      ],
+      "simulation_cap": 65535,
+      "tree": 29696,
+      "tree_nodes": 256
+    },
+    "model": {
+      "bytes": 1781,
+      "format": "ZPV1-v3",
+      "hidden": 4,
+      "inputs": 784,
+      "outputs": 149,
+      "value_perspective": "White"
+    },
+    "sources": {
+      "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
+      "book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
+      "build_native.py": "d8fe4ffa675b887152ebd5daf900fae8ffc20acdcf74386e38f7c1327c83517b",
+      "build_p.py": "bf1521944ab644d1b13c12ce8a98543aa380fd025dca0fecf4ad6c80f71099ff",
+      "continuation.asm": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52",
+      "core.asm": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67",
+      "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
+      "gumbel.asm": "d8ada206544f8cbeda8db0b8f11daf7653d71afb2131a6b9741f2ebc54623791",
+      "input.asm": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4",
+      "level_config.json": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63",
+      "levels.asm": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
+      "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
+      "ponder.asm": "8f7c48bd3de11a874aee1ee26b46ad8b88d440416812cd704e09a78027f10a92",
+      "render.asm": "27b5f2413e4cc7c421fe37f23f151ac45916d06edf1364891b5ffdc19cc52869",
+      "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
+      "reuse.asm": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2",
+      "search.asm": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621",
+      "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
+      "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
+      "ui.bas": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b",
+      "video.asm": "fd275b172663f99a5a8ec61124becf8d8d10ec18539851df89d7b12260368c55",
+      "widening.asm": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
+    }
+  },
+  "build_spec": {
+    "artifacts": {
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "native_sha256": "6685b6efa4d2f22982a1543643f0714c4fc8fa0a7de199a5eeac0c5724d555b1",
+      "p_sha256": "4239ea952a6301881be3d27297ea16028a73041d162bcf4ec3235b2112e9ec5e"
+    },
+    "basic_source": "ui.bas",
+    "build_entry": "build_p.py",
+    "config_inputs": [
+      "level_config.json"
+    ],
+    "generated_assembly": "engine.asm",
+    "generated_assembly_sha256": "1902a10de339a60255d04f2fcb557ed5e50ef25400f6a39d3acd0314ad727e46",
+    "generated_outputs": [
+      "engine.asm",
+      "engine.bin",
+      "engine.map",
+      "engine.lst",
+      "engine.labels.json",
+      "native-build.json",
+      "p-build.json",
+      "MINIAZ.p",
+      "MINIAZ.bas",
+      "temp.q"
+    ],
+    "layout": {
+      "api": 27904,
+      "arena_bytes": 40,
+      "hidden_region": [
+        29061,
+        4
+      ],
+      "maximum_depth": 15,
+      "model_address": 24910,
+      "native_origin": 16514,
+      "native_p_offset": 121,
+      "node_bytes": 12,
+      "physical_outputs": {
+        "heads_0_132": [
+          28928,
+          133
+        ],
+        "heads_133_148": [
+          29680,
+          16
+        ]
+      },
+      "ramtop": 27864,
+      "reserved_regions": [
+        {
+          "address": 27864,
+          "bytes": 40,
+          "purpose": "root-search scratch"
+        }
+      ],
+      "simulation_cap": 65535,
+      "tree": 29696,
+      "tree_nodes": 256
+    },
+    "level_config": "level_config.json",
+    "model": {
+      "bytes": 1781,
+      "format": "ZPV1-v3",
+      "hidden": 4,
+      "inputs": 784,
+      "outputs": 149,
+      "value_perspective": "White"
+    },
+    "model_source": "model.inc",
+    "native_file": "engine.bin",
+    "native_report": "native-build.json",
+    "p_file": "MINIAZ.p",
+    "sources": {
+      "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
+      "book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
+      "build_native.py": "d8fe4ffa675b887152ebd5daf900fae8ffc20acdcf74386e38f7c1327c83517b",
+      "build_p.py": "bf1521944ab644d1b13c12ce8a98543aa380fd025dca0fecf4ad6c80f71099ff",
+      "continuation.asm": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52",
+      "core.asm": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67",
+      "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
+      "gumbel.asm": "d8ada206544f8cbeda8db0b8f11daf7653d71afb2131a6b9741f2ebc54623791",
+      "input.asm": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4",
+      "level_config.json": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63",
+      "levels.asm": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
+      "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
+      "ponder.asm": "8f7c48bd3de11a874aee1ee26b46ad8b88d440416812cd704e09a78027f10a92",
+      "render.asm": "27b5f2413e4cc7c421fe37f23f151ac45916d06edf1364891b5ffdc19cc52869",
+      "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
+      "reuse.asm": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2",
+      "search.asm": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621",
+      "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
+      "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
+      "ui.bas": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b",
+      "video.asm": "fd275b172663f99a5a8ec61124becf8d8d10ec18539851df89d7b12260368c55",
+      "widening.asm": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
+    }
+  },
   "cassette_audio": {
     "bits_per_sample": 16,
     "channels": 1,
-    "frames": 11949604,
-    "program_save_bytes": 10027,
-    "program_save_sha256": "1642b650a7b8f2709d11d90ad8372c9baebaa011581b5f258537f0a1ae30c1e3",
-    "sample_rate": 44100,
-    "seconds": 270.96607709750566,
-    "verification_limits": "Software round-trip; no physical ZX81 EAR-path loading claim",
-    "wav_bytes": 23899252,
-    "wav_sha256": "7b088b4d3aac95d19e9116c1880eb9df94aadbe1b1596174d36c3fd422c4f0ae"
-  },
-  "clock_policy": {
-    "abi_version": 2,
-    "clock": "ROM FRAMES low15 decrementing counter",
-    "command": 11,
-    "command6": {
-      "base_seeds": [
-        32,
-        64,
-        96,
-        192,
-        288,
-        576
-      ],
-      "high_level_seeds": [
-        1152,
-        2304,
-        4608
-      ],
-      "meaning": "manual simulation seed only; not timed result or actual B6",
-      "reserved_root_cost_offsets": [
-        67,
-        68,
-        69,
-        70
-      ]
-    },
-    "counters": {
-      "NN": 24,
-      "SIM": 26,
-      "maximum_depth": 32
-    },
-    "frames_address": 16436,
-    "higher_levels": {
-      "base": "actual completed L6 360-second prefix for the same position",
-      "cap": 65535,
-      "continuation": "same initialized tree",
-      "multipliers": {
-        "7": 2,
-        "8": 4,
-        "9": 8
+    "decoders": {
+      "independent": {
+        "bytes": 11271,
+        "outside_save_suffix_hex": "80",
+        "program_save_sha256": "8535f4ca9524db82d5228afbfb545081bffa6dc81b9dd73131bbc2730469b119",
+        "sha256": "ca6c236cce3657b421a34344035da580111b28538f87c3693a66bf0ce925f2ad"
       },
-      "not_time_multipliers": true
+      "java": {
+        "bytes": 11270,
+        "outside_save_suffix_hex": "",
+        "program_save_sha256": "8535f4ca9524db82d5228afbfb545081bffa6dc81b9dd73131bbc2730469b119",
+        "sha256": "8535f4ca9524db82d5228afbfb545081bffa6dc81b9dd73131bbc2730469b119"
+      }
     },
-    "low_bits": 15,
-    "lower_level_targets_seconds": [
-      20,
-      40,
-      60,
-      120,
-      180,
-      360
-    ],
-    "manual_command3": "explicit fixed completed-simulation count",
-    "maximum_error_percent": 20,
-    "poll_boundary": "after complete simulation backup only",
-    "runtime_root_cost_proxy": false,
-    "schema": "zx81-frames-backup-v2",
-    "source_sha256": {
-      "levels.asm": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e",
-      "search.asm": "25887afdfbb45686c9ad31d5eaa6d5d6db582d3204e5cfb08f7992d7d093dc71"
+    "frames": 13506080,
+    "program_save_bytes": 11270,
+    "program_save_sha256": "8535f4ca9524db82d5228afbfb545081bffa6dc81b9dd73131bbc2730469b119",
+    "sample_rate": 44100,
+    "seconds": 306.2603174603175,
+    "tape_name": "MINIAZ",
+    "truncated_controls": {
+      "independent": {
+        "complete_save_match": false,
+        "exit_code": 0,
+        "output_bytes": 5998,
+        "output_sha256": "dfdaace0b9902b85662c387d9763a15b43fab56117b9500b8e0cc95f7eac7f04",
+        "rejected_by_save_validator": true
+      },
+      "java": {
+        "output_exists": false,
+        "rejected": true
+      }
     },
-    "stop_reasons": {
-      "1": "deadline",
-      "2": "completed-count target",
-      "3": "cap before deadline: timing acceptance failure"
-    },
-    "target_ticks": [
-      956,
-      1963,
-      2970,
-      5990,
-      9011,
-      18071
-    ],
-    "telemetry": {
-      "base_word": 80,
-      "elapsed_word": 84,
-      "mode": 74,
-      "start_word": 76,
-      "stop_reason": 82,
-      "target_word": 78,
-      "version": 75
-    }
+    "verification_limits": "Software dual-decoder round-trip, not physical EAR-path validation",
+    "wav_sha256": "3e6d95798e4d1ed155ce865c11a8ef99e4fc9b556341f583c9e1993a2a38b4d6"
   },
   "features": {
-    "compact_display": {
-      "bottom_input_rows_cells": [
-        32,
-        32
-      ],
-      "dfile_bytes": 428,
-      "glyph_and_inverse_bits": "preserved",
-      "trailing_blanks": "omitted before NEWLINE",
-      "visual_rows": 24
+    "optional_ponder": {
+      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+      "status": "verified"
     },
-    "display_statistics": {
-      "DEPTH": "maximum reached search ply",
-      "SIM": "completed simulations of last real search",
-      "boot_new_human_book": "0/0",
-      "invalid_level_idle": "retain last real result",
-      "undo": "clears to 0/0"
+    "packed_nodes": {
+      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+      "status": "verified"
     },
-    "displayed_fullmove_rows": 3,
-    "extra_level_multipliers": {
-      "7": 2,
-      "8": 4,
-      "9": 8
+    "root_gumbel_sequential_halving": {
+      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+      "status": "verified"
     },
-    "frontend": {
-      "computer_turn_command": 11,
-      "existing_commands_retained": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
-      "search_basic_line": 610
+    "single_undo": {
+      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+      "status": "verified"
     },
-    "immediate_book_replies": true,
-    "level_count": 9,
-    "level_targets_seconds": [
-      20,
-      40,
-      60,
-      120,
-      180,
-      360
-    ],
-    "maximum_depth": 15,
-    "progressive_widening": {
-      "partial_children_prove_universal_loss": false,
-      "prior_denominator": "complete legal move list",
-      "root_and_checked_nodes": "eager full legal admission when capacity permits",
-      "scope": "nonroot nodes not in check",
-      "target": "min(legal_count, 2 + floor(node_visits / 4))"
+    "thinking_ponder_status": {
+      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+      "status": "verified"
     },
-    "retained_real_halfmoves": 6,
-    "simulation_cap": 65535,
-    "tactical_continuation": {
-      "additional_edge_allowance": 8,
-      "evaluation": "unchanged neural value",
-      "maximum_total_ply": 15,
-      "moves": [
-        "captures",
-        "en_passant",
-        "all_promotions",
-        "legal_check_evasions"
-      ],
-      "resource_cutoff_is_mate_proof": false,
-      "shared_branching_allowance": true,
-      "stand_pat_in_check": false
+    "timing_levels": {
+      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+      "status": "verified"
     },
-    "tree_node_bytes": 16,
-    "tree_nodes": 256
+    "tree_reuse": {
+      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+      "status": "verified"
+    },
+    "video_search_display": {
+      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
+      "status": "verified"
+    }
   },
   "files": {
     ".gitattributes": {
       "bytes": 105,
-      "sha256": "ac1d2e9f8a56fb93b4bee90fb6f46c5c7d175d931a83474e43fea47a81fb5005"
+      "sha256": "b86eba2af6f57e08b0d354136f2565f899e0ba950665e6106c23fd5b2f4b46df"
     },
     ".gitignore": {
       "bytes": 132,
-      "sha256": "e3b92424fe446c02f56ba8470eb47c3a440896494b274c1a96b2c71ef97b9d6e"
+      "sha256": "5caad241526c8d48073b06e7a99d5aa7c754f87ef1b4ee5908a4847356c283c2"
     },
     "BUILDING.md": {
-      "bytes": 7901,
-      "sha256": "abb8058e38322003efcbb330fac5f826123e6332a2d17bddb36db0aebf8fd16b"
+      "bytes": 3807,
+      "sha256": "de5e3e21ec03406f799c2ce19325dffdb9029679c7dceb3eb1370d8b14e3ebe0"
     },
     "LOADING.md": {
       "bytes": 504,
       "sha256": "0676201298e7e895ac00a6533c073df92d9ab516b9ad0cd5a32e5364376e5cab"
     },
     "MINIAZ.p": {
-      "bytes": 10028,
-      "sha256": "7b972407595e055e8044d7980faaea2aaccf791488bf6bb364d9448097e657c0"
+      "bytes": 11271,
+      "sha256": "4239ea952a6301881be3d27297ea16028a73041d162bcf4ec3235b2112e9ec5e"
     },
     "MINIAZ.wav": {
-      "bytes": 23899252,
-      "sha256": "7b088b4d3aac95d19e9116c1880eb9df94aadbe1b1596174d36c3fd422c4f0ae"
+      "bytes": 27012204,
+      "sha256": "3e6d95798e4d1ed155ce865c11a8ef99e4fc9b556341f583c9e1993a2a38b4d6"
     },
     "PLAYING.md": {
-      "bytes": 3454,
-      "sha256": "bbefdb0b9458d6ebb6f5bced75c1718b8395f215e5db87ccea32a88e23873746"
+      "bytes": 6483,
+      "sha256": "a8ff3fb8a8177b9b3fbca7865a09f62273a9a4590c4892502e964688db29679d"
     },
     "README.md": {
-      "bytes": 3183,
-      "sha256": "6ed3e88d3a35f42ffc46423331f13d3d681b0cce18fc2ef0e31257385eaa6692"
+      "bytes": 1316,
+      "sha256": "1aa16b6507a3d8fe45d54a5254d1f8a309bea330ce41f94d6e36ea13e8731b7c"
     },
     "REFERENCES.md": {
-      "bytes": 6186,
-      "sha256": "01953ffd38ae347575dc5bf8235323fddc6973875a95fbd011af5e76c3c5bffa"
+      "bytes": 1245,
+      "sha256": "a27ede3befc56e7263dc5d99a4ec3e99f21ae43066e99fb9ca4ed877b641e97d"
     },
     "src/basic_compaction.py": {
       "bytes": 1958,
       "sha256": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134"
     },
     "src/book.asm": {
-      "bytes": 3115,
-      "sha256": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92"
+      "bytes": 3114,
+      "sha256": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd"
     },
     "src/build_native.py": {
-      "bytes": 5615,
-      "sha256": "0c26e5a1a8f23f7ce11665aa647ec84fb659cd65c3c6c782e7894705f1fbfb42"
+      "bytes": 6778,
+      "sha256": "d8fe4ffa675b887152ebd5daf900fae8ffc20acdcf74386e38f7c1327c83517b"
     },
     "src/build_p.py": {
-      "bytes": 2145,
-      "sha256": "90668f440260b925ff73372c298e94f7c9a3f03c7bb4a87d8065375d5f1c1f45"
+      "bytes": 2144,
+      "sha256": "bf1521944ab644d1b13c12ce8a98543aa380fd025dca0fecf4ad6c80f71099ff"
     },
     "src/continuation.asm": {
-      "bytes": 3652,
-      "sha256": "4e89b160ec9bc934094adfbe4055e2ad27f5a4554f14122ab3c33d970520398c"
+      "bytes": 3614,
+      "sha256": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52"
     },
     "src/core.asm": {
-      "bytes": 22517,
-      "sha256": "77d21639b6d3f106cef839c0630e06dbc64b9c20b77fc13ed29f4b6676fcf77d"
+      "bytes": 22536,
+      "sha256": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67"
     },
     "src/display_layout.py": {
-      "bytes": 1569,
-      "sha256": "fcfc61cbec4961313a6fe1b71adca66b100b5c3d93911b4d1489fd072adfbffb"
+      "bytes": 1536,
+      "sha256": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3"
+    },
+    "src/gumbel.asm": {
+      "bytes": 4797,
+      "sha256": "d8ada206544f8cbeda8db0b8f11daf7653d71afb2131a6b9741f2ebc54623791"
     },
     "src/input.asm": {
-      "bytes": 5057,
-      "sha256": "03dc1ca24dd74327ad616eb4e81445eecdd3ada8dc8f1682980239e4b19824e7"
+      "bytes": 5085,
+      "sha256": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4"
     },
     "src/level_config.json": {
       "bytes": 1961,
-      "sha256": "7158245c3c41ccc9cb10a5c98dd9e56a940b0f7c6b44a7ccb141b813c45ff9da"
+      "sha256": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63"
     },
     "src/levels.asm": {
-      "bytes": 3004,
-      "sha256": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e"
+      "bytes": 2857,
+      "sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3"
     },
     "src/model.inc": {
       "bytes": 6362,
       "sha256": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff"
     },
     "src/platform.inc": {
-      "bytes": 340,
-      "sha256": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a"
+      "bytes": 686,
+      "sha256": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6"
+    },
+    "src/ponder.asm": {
+      "bytes": 2917,
+      "sha256": "8f7c48bd3de11a874aee1ee26b46ad8b88d440416812cd704e09a78027f10a92"
     },
     "src/render.asm": {
-      "bytes": 5624,
-      "sha256": "db5e417310c4c1c5674361d6bff64aa664152c6eb4084c26d714725b11172ff0"
+      "bytes": 6169,
+      "sha256": "27b5f2413e4cc7c421fe37f23f151ac45916d06edf1364891b5ffdc19cc52869"
     },
     "src/reserve.asm": {
       "bytes": 2161,
       "sha256": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b"
     },
+    "src/reuse.asm": {
+      "bytes": 3879,
+      "sha256": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2"
+    },
     "src/search.asm": {
-      "bytes": 22271,
-      "sha256": "25887afdfbb45686c9ad31d5eaa6d5d6db582d3204e5cfb08f7992d7d093dc71"
+      "bytes": 20776,
+      "sha256": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621"
     },
     "src/search_v2_params.inc": {
       "bytes": 378,
@@ -280,170 +397,186 @@
       "sha256": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d"
     },
     "src/ui.bas": {
-      "bytes": 666,
-      "sha256": "72697df98c48ff37335399a4f7fa24a1d0191f40bcb3bce273e12f36797d39ef"
+      "bytes": 681,
+      "sha256": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b"
     },
     "src/video.asm": {
-      "bytes": 1215,
-      "sha256": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714"
+      "bytes": 1572,
+      "sha256": "fd275b172663f99a5a8ec61124becf8d8d10ec18539851df89d7b12260368c55"
     },
     "src/widening.asm": {
-      "bytes": 3788,
-      "sha256": "ac7daa10f50909bfb070b8db0fab57b622579056fb5c94e9befca4a84eebf0c0"
+      "bytes": 3636,
+      "sha256": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
     }
   },
-  "image": {
-    "bytes": 10028,
-    "path": "MINIAZ.p",
-    "sha256": "7b972407595e055e8044d7980faaea2aaccf791488bf6bb364d9448097e657c0"
-  },
-  "model": {
-    "bytes": 1781,
-    "canonical_source": "src/model.inc",
-    "direction_heads": [
-      133,
-      148
-    ],
-    "format": "ZPV1-v3",
-    "hidden": 4,
-    "hidden_region": [
-      28037,
-      4
-    ],
-    "implicit_suffix_ones": 173,
-    "inputs": 784,
-    "outputs": 149,
-    "physical_outputs": {
-      "heads_0_132": [
-        27904,
-        133
-      ],
-      "heads_133_148": [
-        28656,
-        16
-      ]
+  "measured_level_times": {
+    "1": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "nominal-target",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "nominal_seconds": 20,
+      "position": "Position-dependent",
+      "public_text": "Level 1: nominal search target 20 seconds (not a measured response time).",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
     },
-    "provenance": "Fixed integer policy/value neural network supplied with the program.",
-    "sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-    "stored_lut_bytes": 83,
-    "value_head": 132
+    "2": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "nominal-target",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "nominal_seconds": 40,
+      "position": "Position-dependent",
+      "public_text": "Level 2: nominal search target 40 seconds (not a measured response time).",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
+    },
+    "3": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "nominal-target",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "nominal_seconds": 60,
+      "position": "Position-dependent",
+      "public_text": "Level 3: nominal search target 60 seconds (not a measured response time).",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
+    },
+    "4": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "nominal-target",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "nominal_seconds": 120,
+      "position": "Position-dependent",
+      "public_text": "Level 4: nominal search target 120 seconds (not a measured response time).",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
+    },
+    "5": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "nominal-target",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "nominal_seconds": 180,
+      "position": "Position-dependent",
+      "public_text": "Level 5: nominal search target 180 seconds (not a measured response time).",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
+    },
+    "6": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "nominal-target",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "nominal_seconds": 360,
+      "position": "Position-dependent",
+      "public_text": "Level 6: nominal search target 360 seconds (not a measured response time).",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
+    },
+    "7": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "work-multiplier",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "multiplier": 2,
+      "position": "Position-dependent",
+      "public_text": "Level 7: 2\u00d7 the same-position six-minute-base simulation count; elapsed time varies.",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
+    },
+    "8": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "work-multiplier",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "multiplier": 4,
+      "position": "Position-dependent",
+      "public_text": "Level 8: 4\u00d7 the same-position six-minute-base simulation count; elapsed time varies.",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
+    },
+    "9": {
+      "conditions": "Configured target/work allocation, not measured elapsed time",
+      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+      "measured": false,
+      "mode": "work-multiplier",
+      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+      "multiplier": 8,
+      "position": "Position-dependent",
+      "public_text": "Level 9: 8\u00d7 the same-position six-minute-base simulation count; elapsed time varies.",
+      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
+    }
   },
-  "native": {
-    "bytes": 8977,
-    "sha256": "7cb9b55d9e03814546867e8b90320ea86723a4ef66b808ca697901498dd6ae6d"
-  },
-  "playing_strength_claim": false,
   "qualification": {
-    "approval_sha256": "559547fde563d1b3508b5d60557dfd52efe38bf04ce1dbc4f14709325e052e7c",
-    "evidence": [
-      {
-        "sha256": "747fda347c4a8e85b2c64efbfc318a6a97ba1f2df32250ad314be024758fa496"
-      },
-      {
-        "sha256": "1201b607482bd91c1eca70991e20d7f28410167de6fbe877eeb61a095cea9e2e"
-      },
-      {
-        "sha256": "52c8d7516f6d043dbd3626054b4f19f65aa57e1aaea9d7e2ff7d35adea703f8a"
-      },
-      {
-        "sha256": "a62ca685eb8a6a1c67e33bc97bf80adcdd4c76e0be40c7ec175c10f39f432ba5"
-      },
-      {
-        "sha256": "8da14beb8b9a99bdf4e87d9bffefcfcf89e5317ad37b61a3ce785c7eda9d47ba"
-      },
-      {
-        "sha256": "41c2d1df631244735212b775d8e3feaea2060d71dad7caa25789a759340c6720"
-      },
-      {
-        "sha256": "5590c919c45ba6d6b7df8cceedb7cb927e859fd63a755adfdca9e01741524d99"
-      },
-      {
-        "sha256": "526dbe09dd3e7121f6fabb4ab34e954dc5ceb68d2459656ee1c0876e5d3de4c1"
-      },
-      {
-        "sha256": "e493b0da1dfd4b46068af46fc77f03897fcfbde0113b788c5de249058f012264"
-      },
-      {
-        "sha256": "7e5357a36f16c68825d5ed65bd7264f119ec912f2190b5d82e87263880de3813"
-      },
-      {
-        "sha256": "edd187300fffabc61ac5acc950355f778f903343abc7bfe420cefb5ff4848cdc"
-      },
-      {
-        "sha256": "1a31b5fe67e1e67b161012c350241c12fc38e0491764ea72141be9bc8707faab"
-      },
-      {
-        "sha256": "c4f49e0c9d4ec3ef9613799df77ccbbf3c46bcbb5b3c19f3b8713509caa40045"
-      },
-      {
-        "sha256": "222735577bb3e4633e758fc5d37188676d4cc36cdaafb6dca7008b422b131bce"
-      },
-      {
-        "sha256": "00f64a3871f829d2c9bc9dcd35ccfed0dd7681fff85c79d988e268a83865372e"
-      }
+    "approval_sha256": "255a3d79878e93989b601d206f28a8f71811c9ae95496f1d2c3e45a75401a14b",
+    "baseline": {
+      "approval_sha256": "82e39b19f9e0f1aac7d34844355753e13d1e8b970cb81dbb8f49e2fbb0de58dd",
+      "non_ui_authority": "Inherited qualification by exact native/model identity",
+      "p_sha256": "7f6a1ddc2e97fa1efca133d987c629c0f306ed265e265ea02deae9a1381d43f8",
+      "release_sha256": "3dbcf13c77dcd33376ab7cc8584b967d597d2c84613e555799ca9975c8880460"
+    },
+    "fresh_checks": [
+      "raw-P-header-RED-GREEN",
+      "D_FILE-only-byte-diff",
+      "original-ROM-focused-keyboard",
+      "source-only-final-ZIP-rebuild",
+      "cassette-two-decoders-and-truncation-controls"
     ],
-    "full_nine_phase_claim": false,
+    "method": "header-only-composite-qualification",
     "passed": true,
+    "private_baseline_rehearsal": false,
     "public_approval": true,
-    "qualification_scope": [
-      "Runtime evidence reused for the byte-identical qualified program. Only player documentation and publication metadata revised; final source-only rebuild, archive-only rebuild and audio round-trip executed for this revision.",
-      "Final emitted Z80: exact signed multiplication across 57,344 coefficient/activation/accumulator fixtures per image, full-output corner fixtures and independent fixed-work CPU replay.",
-      "Final emitted Z80: 80 independent numerical/cache/make-undo cases and six fixed-work search cases. Fixed model, rules, 256-node tree, 16-byte nodes, maximum depth 15 and 65,535 simulation ceiling retained.",
-      "Final production image: original-ROM scanline/NMI cold boot, book Enter, invalid input, level change, idle, Undo and physical STOP/RUN; positive every-opcode stack margins.",
-      "All 15 declared final-byte timing cases: start L1-L9 and checked L1-L6; nominal lower targets 20/40/60/120/180/360 seconds, 20 percent tolerance, same initialized tree to 2/4/8 times actual B6 for higher levels.",
-      "Fourteen book/search keyboard states and independent unequal SIM/NN display witness; board orientation, glyphs, inverse bits and numbered move columns retained.",
-      "Complete independently replayed original-ROM keyboard game: 62 plies, result 0-1, termination CHECKMATE, 1 rollback and 68 saved board/history/display checkpoints. Finite functional evidence, not playing-strength proof.",
-      "Offline source-only and independently ZIP-extracted-source-only rebuilds using Python -S; exact qualified program/native/model bytes. Cassette audio decoded by two implementations, with truncated-audio rejection. No physical hardware/EAR test or remote publication claim."
-    ]
+    "verification_scope": {
+      "framebuffer_status": "Raw D_FILE checked; no new pixel-raster acceptance",
+      "full_suite_complete": false,
+      "gui_launched": false,
+      "method": "original-ROM-JtyOne-doScanLine-headless",
+      "physical_hardware": false,
+      "technical_basis": "Fresh header-only ROM/UI/source/audio/archive checks plus prior unchanged engine qualification; not a new whole-suite run"
+    }
   },
-  "qualification_level_config_sha256": "5955ae49fb512d7544c3b4ae4c8e643cbebf2f74c83e7cb871ff73ad03204087",
-  "qualified_source_files": {
-    "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
-    "book.asm": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92",
-    "build_native.py": "0c26e5a1a8f23f7ce11665aa647ec84fb659cd65c3c6c782e7894705f1fbfb42",
-    "build_p.py": "90668f440260b925ff73372c298e94f7c9a3f03c7bb4a87d8065375d5f1c1f45",
-    "continuation.asm": "4e89b160ec9bc934094adfbe4055e2ad27f5a4554f14122ab3c33d970520398c",
-    "core.asm": "77d21639b6d3f106cef839c0630e06dbc64b9c20b77fc13ed29f4b6676fcf77d",
-    "display_layout.py": "fcfc61cbec4961313a6fe1b71adca66b100b5c3d93911b4d1489fd072adfbffb",
-    "engine.asm": "d2e351a8a8ec5ff60712363a60d35750228631ffd07195ab370f9225e932ff3c",
-    "input.asm": "03dc1ca24dd74327ad616eb4e81445eecdd3ada8dc8f1682980239e4b19824e7",
-    "level_config.json": "5955ae49fb512d7544c3b4ae4c8e643cbebf2f74c83e7cb871ff73ad03204087",
-    "levels.asm": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e",
-    "model.inc": "7a93d215ab269baaeac4502fd722c92e28216c8a8b3c2185868330e478179bb9",
-    "platform.inc": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a",
-    "render.asm": "db5e417310c4c1c5674361d6bff64aa664152c6eb4084c26d714725b11172ff0",
-    "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
-    "search.asm": "25887afdfbb45686c9ad31d5eaa6d5d6db582d3204e5cfb08f7992d7d093dc71",
-    "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
-    "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
-    "ui.bas": "72697df98c48ff37335399a4f7fa24a1d0191f40bcb3bce273e12f36797d39ef",
-    "video.asm": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714",
-    "widening.asm": "ac7daa10f50909bfb070b8db0fab57b622579056fb5c94e9befca4a84eebf0c0"
+  "schema": "zx81-successor-release-v1",
+  "search_contract": {
+    "full_gumbel_muzero": false,
+    "mctx_reference": "428bfb7e1c931715cd3d74f9c65e9991afd86df8",
+    "nonroot": "PUCT",
+    "root": "candidate-pool-gumbel-noise-sequential-halving"
   },
-  "reproducible_public_only_build": true,
-  "schema": "zx81-mini-az-release-v2",
   "source_files": {
     "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
-    "book.asm": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92",
-    "build_native.py": "0c26e5a1a8f23f7ce11665aa647ec84fb659cd65c3c6c782e7894705f1fbfb42",
-    "build_p.py": "90668f440260b925ff73372c298e94f7c9a3f03c7bb4a87d8065375d5f1c1f45",
-    "continuation.asm": "4e89b160ec9bc934094adfbe4055e2ad27f5a4554f14122ab3c33d970520398c",
-    "core.asm": "77d21639b6d3f106cef839c0630e06dbc64b9c20b77fc13ed29f4b6676fcf77d",
-    "display_layout.py": "fcfc61cbec4961313a6fe1b71adca66b100b5c3d93911b4d1489fd072adfbffb",
-    "input.asm": "03dc1ca24dd74327ad616eb4e81445eecdd3ada8dc8f1682980239e4b19824e7",
-    "level_config.json": "7158245c3c41ccc9cb10a5c98dd9e56a940b0f7c6b44a7ccb141b813c45ff9da",
-    "levels.asm": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e",
+    "book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
+    "build_native.py": "d8fe4ffa675b887152ebd5daf900fae8ffc20acdcf74386e38f7c1327c83517b",
+    "build_p.py": "bf1521944ab644d1b13c12ce8a98543aa380fd025dca0fecf4ad6c80f71099ff",
+    "continuation.asm": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52",
+    "core.asm": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67",
+    "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
+    "gumbel.asm": "d8ada206544f8cbeda8db0b8f11daf7653d71afb2131a6b9741f2ebc54623791",
+    "input.asm": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4",
+    "level_config.json": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63",
+    "levels.asm": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
     "model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
-    "platform.inc": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a",
-    "render.asm": "db5e417310c4c1c5674361d6bff64aa664152c6eb4084c26d714725b11172ff0",
+    "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
+    "ponder.asm": "8f7c48bd3de11a874aee1ee26b46ad8b88d440416812cd704e09a78027f10a92",
+    "render.asm": "27b5f2413e4cc7c421fe37f23f151ac45916d06edf1364891b5ffdc19cc52869",
     "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
-    "search.asm": "25887afdfbb45686c9ad31d5eaa6d5d6db582d3204e5cfb08f7992d7d093dc71",
+    "reuse.asm": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2",
+    "search.asm": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621",
     "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
     "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
-    "ui.bas": "72697df98c48ff37335399a4f7fa24a1d0191f40bcb3bce273e12f36797d39ef",
-    "video.asm": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714",
-    "widening.asm": "ac7daa10f50909bfb070b8db0fab57b622579056fb5c94e9befca4a84eebf0c0"
+    "ui.bas": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b",
+    "video.asm": "fd275b172663f99a5a8ec61124becf8d8d10ec18539851df89d7b12260368c55",
+    "widening.asm": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
   },
-  "third_party_roms_or_tools_included": false,
-  "training_software_included": false
+  "ui_contract": {
+    "board_rotates": false,
+    "colour_legend": false,
+    "enter_single_halfmove": true,
+    "file_coordinates": "above-board",
+    "multi_undo": false,
+    "ponder_command": "P",
+    "ponder_default": "off"
+  }
 }

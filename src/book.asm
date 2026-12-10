@@ -1,5 +1,5 @@
 ; Two real plies only. RNG is not part of game undo.
-BOOK_RNG: EQU 0x6FD2
+BOOK_RNG: EQU 0x73d2
 book_mix:
  ld a,r
  ld hl,0x4034 ; ZX81 FRAMES low byte (16436), changes in SLOW input
@@ -154,7 +154,7 @@ book_pick:
 ; Compare every board cell, including the 0x88 gaps, to the orthodox start.
 ; Exchange the two cells; does not alter flags, DE, history or rule metadata.
 book_swap:
- ld h,0x68
+ ld h,0x6d
  ld l,e
  set 7,l
  ld c,(hl)

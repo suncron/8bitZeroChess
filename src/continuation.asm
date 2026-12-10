@@ -2,10 +2,10 @@
 ; 16 absolute-ply frames x3 bytes in previously unused CORE_SCRATCH 6D89..6DB8.
 ; Frame: next full-legal-list index u16, best signed8 STM estimate.
 ; Root/child legal lists regenerated after unmake; no child NN policy reuse.
-q_frames: EQU 0x6D89
-q_base: EQU 0x6DB9
-q_left: EQU 0x6DBA
-q_result: EQU 0x6DBB
+q_frames: EQU 0x7189
+q_base: EQU 0x71b9
+q_left: EQU 0x71ba
+q_result: EQU 0x71bb
 q_nodes: EQU s_api+120 ; unsigned16 entered tactical positions
 q_cuts: EQU s_api+122 ; unsigned16 truncation events
 q_incomplete: EQU s_api+124 ; any nonterminal resource cutoff (not proof)
@@ -89,12 +89,9 @@ q_scan:
     LD H,D
     LD L,E
     ADD HL,HL
-    ADD HL,DE
     LD DE,s_moves
     ADD HL,DE
-    LD DE,s_api+2
-    LD BC,3
-    LDIR
+    CALL m_load
     LD A,(s_api+11)
     OR A
     JR NZ,q_tactical
@@ -104,7 +101,7 @@ q_scan:
     LD A,(s_api+3)
     OR 128
     LD L,A
-    LD H,0x68
+    LD H,0x6d
     LD A,(HL)
     OR A
     JR NZ,q_tactical

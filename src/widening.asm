@@ -1,35 +1,34 @@
 ; Full legal normalization; incremental NN-ranked admission, never fixed TopK.
-w_target: EQU 0x6DBC
-w_count: EQU 0x6DBE
+w_target: EQU 0x71bc
+w_count: EQU 0x71be
 w_revisit:
-    BIT 2,(IY+13)
+    BIT 3,(IY+1)
     RET Z
     LD A,(s_api+31)
     OR A
     RET NZ
-    LD A,(IY+7)
+    LD A,(IY+5)
     AND 3
     RET NZ
     CALL root_gen
     CALL nn_evaluate_search
 s_expand:
     CALL s_current
-    BIT 0,(IY+13)
+    BIT 3,(IY+0)
     JR NZ,w_haslist
-    LD (IY+3),255
-    LD (IY+4),255
+    LD (IY+3),0
 w_haslist:
     LD L,(IY+3)
-    LD H,(IY+4)
+    LD H,0
     LD BC,0
 w_countloop:
-    LD A,H
-    CP 255
+    LD A,L
+    OR A
     JR Z,w_counted
     CALL s_node
     INC BC
-    LD L,(IY+5)
-    LD H,(IY+6)
+    LD L,(IY+4)
+    LD H,0
     JR w_countloop
 w_counted:
     LD (w_count),BC
@@ -41,8 +40,8 @@ w_counted:
     LD A,(s_api+11)
     OR A
     JR NZ,w_targetready ; root and checked nodes eagerly admit all when space exists
-    LD L,(IY+7)
-    LD H,(IY+8)
+    LD L,(IY+5)
+    LD H,(IY+6)
     SRL H
     RR L
     SRL H
@@ -55,7 +54,7 @@ w_targetready:
     LD (s_max),HL
     CALL w_scaninit
 w_maxloop:
-    CALL s_logit
+    CALL m_logit
     LD DE,(s_max)
     CALL s_compare
     JR C,w_maxnext
@@ -67,7 +66,7 @@ w_maxnext:
     LD (s_sum),HL
     CALL w_scaninit
 w_sumloop:
-    CALL s_logit
+    CALL m_logit
     CALL w_weight
     LD HL,(s_sum)
     ADD HL,DE
@@ -81,10 +80,10 @@ w_admit:
     OR A
     SBC HL,DE
     JR C,w_partial
-    RES 2,(IY+13)
+    RES 3,(IY+1)
     RET
 w_partial:
-    SET 2,(IY+13)
+    SET 3,(IY+1)
     LD HL,(w_count)
     LD DE,(w_target)
     OR A
@@ -105,30 +104,32 @@ w_room:
 w_find:
     CALL s_current
     LD L,(IY+3)
-    LD H,(IY+4)
+    LD H,0
  w_existing:
-    LD A,H
-    CP 255
+    LD A,L
+    OR A
     JR Z,w_missing
     CALL s_node
     LD HL,(s_mp)
-    LD A,(HL)
-    CP (IY+0)
+    CALL m_decode
+    LD A,(IY+0)
+    AND 0x77
+    CP E
     JR NZ,w_link
-    INC HL
-    LD A,(HL)
-    CP (IY+1)
+    LD A,(IY+1)
+    AND 0x77
+    CP D
     JR NZ,w_link
-    INC HL
-    LD A,(HL)
-    CP (IY+2)
+    LD A,(IY+2)
+    AND 7
+    CP B
     JR Z,w_findnext
 w_link:
-    LD L,(IY+5)
-    LD H,(IY+6)
+    LD L,(IY+4)
+    LD H,0
     JR w_existing
 w_missing:
-    CALL s_logit
+    CALL m_logit
     LD DE,(s_score)
     CALL s_compare
     JR C,w_findnext
@@ -141,9 +142,9 @@ w_findnext:
     JR NZ,w_find
     CALL s_current
     LD L,(IY+3)
-    LD H,(IY+4)
+    LD H,0
     LD (s_start),HL
-    SET 0,(IY+13)
+    SET 3,(IY+0)
     LD A,(s_api+35)
     INC A
     JR Z,w_epready
@@ -153,32 +154,24 @@ w_findnext:
     RLCA
     RLCA
     RLCA
-    RLCA
 w_epready:
-    OR (IY+13)
-    LD (IY+13),A
+    OR (IY+2)
+    LD (IY+2),A
     LD HL,(s_api+30)
     LD (IY+3),L
-    LD (IY+4),H
     PUSH HL
     INC HL
     LD (s_api+30),HL
     POP HL
     CALL s_node
     LD HL,(s_best)
-    LD A,(HL)
-    LD (IY+0),A
-    INC HL
-    LD A,(HL)
-    LD (IY+1),A
-    INC HL
-    LD A,(HL)
-    LD (IY+2),A
-    LD (IY+3),255
-    LD (IY+4),255
+    CALL m_decode
+    LD (IY+0),E
+    LD (IY+1),D
+    LD (IY+2),B
+    LD (IY+3),0
     LD HL,(s_start)
-    LD (IY+5),L
-    LD (IY+6),H
+    LD (IY+4),L
     LD HL,(s_score)
     CALL w_weight
     LD H,E
@@ -192,7 +185,7 @@ w_epready:
     JR NZ,w_prior
     INC A
 w_prior:
-    LD (IY+11),A
+    LD (IY+10),A
     LD HL,(w_count)
     INC HL
     LD (w_count),HL
@@ -225,7 +218,6 @@ w_scaninit:
     RET
 w_scannext:
     LD HL,(s_mp)
-    INC HL
     INC HL
     INC HL
     LD (s_mp),HL

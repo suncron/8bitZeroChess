@@ -1,54 +1,55 @@
 ; Native orthodox 0x88 Z80 rules. No ROM calls.
-CF: EQU 0x6802
-CT: EQU 0x6803
-CP: EQU 0x6804
-CS: EQU 0x6805
-CR: EQU 0x6806
-CE: EQU 0x6807
-CH: EQU 0x6808
-CW: EQU 0x6809
-CB: EQU 0x680A
-CK: EQU 0x680B
-CN: EQU 0x680C
-CI: EQU 0x680E
-CU: EQU 0x6830
-GF: EQU 0x6831
-GT: EQU 0x6832
-GP: EQU 0x6833
-AT: EQU 0x6834
-AC: EQU 0x6835
-AS: EQU 0x6836
-GX: EQU 0x6837
-GY: EQU 0x6838
-DX: EQU 0x6839
-DY: EQU 0x683A
-AX: EQU 0x683B
-AY: EQU 0x683C
-DIR: EQU 0x683D
-REQ: EQU 0x683E
-HC: EQU 0x683F
-HS: EQU 0x6840
-HE: EQU 0x6841
-HBASE: EQU 0x6E00
-HWORK: EQU 0x6E40
-HLOG: EQU 0x6E80
+CF: EQU 0x6d02
+CT: EQU 0x6d03
+CP: EQU 0x6d04
+CS: EQU 0x6d05
+CR: EQU 0x6d06
+CE: EQU 0x6d07
+CH: EQU 0x6d08
+CW: EQU 0x6d09
+CB: EQU 0x6d0a
+CK: EQU 0x6d0b
+CN: EQU 0x6d0c
+CI: EQU 0x6d0e
+CU: EQU 0x6d30
+GF: EQU 0x6d31
+GT: EQU 0x6d32
+GP: EQU 0x6d33
+AT: EQU 0x6d34
+AC: EQU 0x6d35
+AS: EQU 0x6d36
+GX: EQU 0x6d37
+GY: EQU 0x6d38
+DX: EQU 0x6d39
+DY: EQU 0x6d3a
+AX: EQU 0x6d3b
+AY: EQU 0x6d3c
+DIR: EQU 0x6d3d
+REQ: EQU 0x6d3e
+HC: EQU 0x6d3f
+HS: EQU 0x6d40
+HE: EQU 0x6d41
+HBASE: EQU 0x7200
+HWORK: EQU 0x7240
+HLOG: EQU 0x7280
 ; Persistent game/UI state; outside the 150-pair reversible log.
-GAME_UNDO: EQU 0x6FAC
-GAME_HISTORY: EQU 0x6FBC ; HC,HS,HE before last real commit
-GAME_VALID: EQU 0x6FBF
-GAME_MOVES: EQU 0x6FC0 ; six newest-first triples through 0x6FD1; promotion low3/capture bit7
-GAME_EVICT: EQU 0x6FDA
-GAME_COUNT: EQU 0x6FD7
-GAME_OLDCOUNT: EQU 0x6FD8
-GAME_RESULT: EQU 0x6FD9 ; pre-commit adjudication, independent of later HUMAN changes
-GAME_NUMBER: EQU 0x6FD3 ; unsigned fullmove number, modulo 65536, initially 1
-MOVE_STATS: EQU 0x6FDD ; completed unsigned16, maximum observed ply byte; ends 0x6FDF
-GAME_OLDNUMBER: EQU 0x6FD5 ; exact pre-commit number for one-halfmove undo
-HUMAN: EQU 0x682F ; assigned human color, not current side
+GAME_UNDO: EQU 0x73ac
+GAME_HISTORY: EQU 0x73bc ; HC,HS,HE before last real commit
+GAME_VALID: EQU 0x73bf
+GAME_MOVES: EQU 0x73c0 ; six newest-first triples through 0x73d1; promotion low3/capture bit7
+GAME_EVICT: EQU 0x73da
+GAME_COUNT: EQU 0x73d7
+GAME_OLDCOUNT: EQU 0x73d8
+GAME_RESULT: EQU 0x73d9 ; pre-commit adjudication, independent of later HUMAN changes
+GAME_NUMBER: EQU 0x73d3 ; unsigned fullmove number, modulo 65536, initially 1
+MOVE_STATS: EQU 0x73dd ; completed unsigned16, maximum observed ply byte; ends 0x73df
+GAME_OLDNUMBER: EQU 0x73d5 ; exact pre-commit number for one-halfmove undo
+HUMAN: EQU 0x6d2f ; assigned human color, not current side
 
 core_init:
- ld hl,0x6800
- ld de,0x6801
+ call g_reset
+ ld hl,0x6d00
+ ld de,0x6d01
  ld bc,127
  ld (hl),0
  ldir
@@ -58,7 +59,7 @@ core_init:
  ld (CR),a
  ld a,255
  ld (CE),a
- ld (0x6823),a
+ ld (0x6d23),a
  ld a,4
  ld (CW),a
  ld a,116
@@ -85,20 +86,17 @@ book_cell:
  jr nz,book_compare
  ld a,e
  and 0x70
- jr z,book_back_white
- cp 0x70
- jr z,book_back_black
- cp 0x10
- jr z,book_pawn_white
+ cp 0x20
+ jr c,core_start_white
  cp 0x60
- jr nz,book_compare
- ld c,9
- jr book_compare
-book_pawn_white:
+ jr c,book_compare
+ ld c,8
+ xor 0x70 ; reflect Black ranks to the White 0/0x10 pair
+core_start_white:
+ or a
+ jr z,book_back_white
  inc c
  jr book_compare
-book_back_black:
- ld c,8
 book_back_white:
  ld a,e
  and 7
@@ -166,7 +164,7 @@ core_attack_knight:
  jr nz,core_attack_knext
  ld l,e
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ld a,(AC)
  or 2
  cp (hl)
@@ -192,7 +190,7 @@ core_attack_ray:
  inc e
  ld l,d
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ld a,(hl)
  or a
  jr z,core_attack_ray
@@ -252,7 +250,7 @@ core_undo_ptr:
 core_undo_index:
  ld l,a
  ld h,0
- ld de,0x6C00
+ ld de,0x7000
 core_node_scaled:
  add hl,hl
  add hl,hl
@@ -284,17 +282,14 @@ make_move:
  push IY
  pop de
  ld bc,7
- inc de
- inc de
- inc de
- inc de
- inc de
- inc de
- inc de
+ ; Undo records are 16-byte aligned; adding seven cannot carry.
+ ld a,e
+ or 7
+ ld e,a
  ldir
  ld a,(CI)
  ld (IY+13),a
- ld a,(0x6823)
+ ld a,(0x6d23)
  ld (IY+14),a
  ld a,(CK)
  ld (IY+15),a
@@ -302,7 +297,7 @@ make_move:
  ld (CI),a
  ld a,255
  ld (CE),a
- ld (0x6823),a
+ ld (0x6d23),a
  ld hl,CH
  ld a,(hl)
  cp 150
@@ -361,7 +356,7 @@ core_make_nonpawn:
 core_make_place:
  ld l,(IY+1)
  set 7,l
- ld h,0x68
+ ld h,0x6d
  call n_store
  ld a,(IY+2)
  and 7
@@ -405,7 +400,7 @@ core_make_rook:
  ld (IY+5),b
  ld l,b
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ld b,(hl)
  call n_zero
  ld l,a
@@ -458,7 +453,7 @@ unmake_move:
  call core_undo_ptr
  ld l,(IY+1)
  set 7,l
- ld h,0x68
+ ld h,0x6d
  call n_zero
  ld l,(IY+0)
  set 7,l
@@ -489,7 +484,7 @@ core_unmake_meta:
  ld a,(IY+13)
  ld (CI),a
  ld a,(IY+14)
- ld (0x6823),a
+ ld (0x6d23),a
  ld a,(IY+15)
  ld (CK),a
  ret
@@ -499,15 +494,15 @@ root_gen:
  push hl
  ld a,(CP)
  push af
- ld a,(0x6870)
+ ld a,(0x6d70)
  push af
  xor a
- ld (0x6870),a
+ ld (0x6d70),a
  ld (CN),a
  ld (CN+1),a
  ld (GF),a
  ld a,255
- ld (0x6823),a
+ ld (0x6d23),a
 core_gen_from:
  ld a,(GF)
  call core_probe_ptr
@@ -578,7 +573,7 @@ core_emit_ray:
  jr z,core_emit_next
  ld l,e
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ld a,(hl)
  or a
  jr z,core_emit_ray
@@ -598,13 +593,13 @@ core_gen_to:
  ld b,a
  and 7
  cp 6
- jp z,core_gen_nextto
+ ret z ; core_gen_nextto is exactly RET
  ld a,b
  and 8
  ld c,a
  ld a,(CS)
  cp c
- jp z,core_gen_nextto
+ ret z ; core_gen_nextto is exactly RET
 core_gen_empty:
  ld a,(GP)
  and 7
@@ -642,7 +637,7 @@ core_gen_pdouble:
  ld a,96
 core_gen_pstart:
  cp c
- jp nz,core_gen_nextto
+ ret nz ; core_gen_nextto is exactly RET
  ld a,d
  add a,e
  srl a
@@ -650,13 +645,13 @@ core_gen_pstart:
  set 7,l
  ld a,(hl)
  or a
- jr nz,core_gen_nextto
+ ret nz ; core_gen_nextto is exactly RET
  ld l,e
  set 7,l
 core_gen_pforward:
  ld a,(hl)
  or a
- jr nz,core_gen_nextto
+ ret nz ; core_gen_nextto is exactly RET
  jr core_gen_candidate
 core_gen_pcapture:
  ld a,(hl)
@@ -664,7 +659,7 @@ core_gen_pcapture:
  jr nz,core_gen_candidate
  ld a,(CE)
  cp e
- jr nz,core_gen_nextto
+ ret nz ; core_gen_nextto is exactly RET
  jr core_gen_special
 core_gen_candidate:
  xor a
@@ -690,10 +685,10 @@ core_gen_probe:
  jr nz,core_gen_promonext
  ld hl,(CN)
  call core_gen_ptr
- ex de,hl
- ld hl,CF
- ld bc,3
- ldir
+ call m_pack
+ ld (hl),e
+ inc hl
+ ld (hl),d
  ld hl,(CN)
  inc hl
  ld (CN),hl
@@ -706,11 +701,11 @@ core_gen_probe:
  ld a,(GT)
  cp b
  jr nz,core_gen_promonext
- ld (0x6823),a
+ ld (0x6d23),a
 core_gen_promonext:
  ld a,(CP)
  or a
- jr z,core_gen_nextto
+ ret z ; core_gen_nextto is exactly RET
  ld hl,CP
  inc (hl)
  ld a,(hl)
@@ -733,13 +728,13 @@ core_gen_nextfrom:
  ld a,(HC)
  or a
  jr nz,core_gen_history
- ld a,(0x6823)
+ ld a,(0x6d23)
  ld (HE),a
 core_gen_history:
  call history_count
  call core_terminal
  pop af
- ld (0x6870),a
+ ld (0x6d70),a
  pop af
  ld (CP),a
  pop hl
@@ -748,7 +743,7 @@ core_gen_history:
 core_gen_castle:
  call core_castle
  or a
- jr z,core_gen_nextto
+ ret z ; core_gen_nextto is exactly RET
  jp core_gen_special
 
 ; Legal generation only: suspended NN cache, no history/meta changes.
@@ -761,7 +756,7 @@ core_probe_lean:
  ld de,(GF)
  ld l,e
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ld (hl),0
  push hl
  ld l,d
@@ -807,7 +802,7 @@ core_probe_attack:
 core_probe_ptr:
  ld l,a
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ret
 core_probe_full:
  call make_move
@@ -892,7 +887,7 @@ core_castle_rook_check:
  ; Remove king while testing transit, avoiding discovered attacks.
  ld l,d
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ld b,(hl)
  ld (hl),0
  push bc
@@ -909,15 +904,15 @@ core_castle_rook_check:
  pop bc
  ld l,d
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ld (hl),b
  xor 1
  ret
 
 core_terminal:
  xor a
- ld (0x6801),a
- ld (0x6821),a
+ ld (0x6d01),a
+ ld (0x6d21),a
  ld hl,(CN)
  ld a,h
  or l
@@ -928,13 +923,13 @@ core_terminal:
  jr z,core_terminal_set
  dec a
 core_terminal_set:
- ld (0x6801),a
+ ld (0x6d01),a
  ret
 core_terminal_draws:
  ld a,(CH)
  cp 150
  jr nc,core_draw
- ld a,(0x6822)
+ ld a,(0x6d22)
  cp 5
  jr nc,core_draw
  call core_dead
@@ -943,12 +938,12 @@ core_terminal_draws:
  ld a,(CH)
  cp 100
  jr nc,core_claimable
- ld a,(0x6822)
+ ld a,(0x6d22)
  cp 3
  ret c
 core_claimable:
  ld a,1
- ld (0x6821),a
+ ld (0x6d21),a
  ; Preserve legacy hypothetical claim policy independently of assignment.
  ; Search classifies an optional claim as an UNPROVEN zero, never mate proof.
  ld a,(CU)
@@ -966,7 +961,7 @@ core_real_claim_policy:
  ret z
 core_draw:
  ld a,3
- ld (0x6801),a
+ ld (0x6d01),a
  ret
 ; K/K, K minor/K, bishops exclusively on one square color.
 core_dead:
@@ -977,7 +972,7 @@ core_dead:
 core_dead_loop:
  ld l,e
  set 7,l
- ld h,0x68
+ ld h,0x6d
  ld a,(hl)
  and 7
  jr z,core_dead_next
@@ -1021,42 +1016,43 @@ core_dead_next:
 core_try:
  ; Preserve actual adjudication before legal generation can apply claim policy.
  ; Rejected-input/error status is not a terminal game result.
- ld a,(0x6801)
+ ld a,(0x6d01)
  cp 4
  jr c,core_try_save_result
  xor a
 core_try_save_result:
  push af
  call root_gen
+ ; Packed comparison must not alias invalid original triples.
+ ld a,(CF)
+ ld hl,CT
+ or (hl)
+ and 0x88
+ jr nz,core_try_illegal
+ ld a,(CP)
+ and 248
+ jr nz,core_try_illegal
+ call m_pack
  ld hl,MOVES
  ld bc,(CN)
 core_try_loop:
  ld a,b
  or c
  jr z,core_try_illegal
- push bc
- push hl
- ld de,CF
- ld b,3
-core_try_compare:
- ld a,(de)
- cp (hl)
- jr nz,core_try_compared
- inc de
+ ld a,(hl)
+ cp e
+ jr nz,core_try_skip
  inc hl
- djnz core_try_compare
-core_try_compared:
- pop hl
+ ld a,(hl)
+ cp d
+ dec hl
  jr z,core_try_found
 core_try_skip:
  inc hl
  inc hl
- inc hl
- pop bc
  dec bc
  jr core_try_loop
 core_try_found:
- pop bc
  pop af
  ld (GAME_RESULT),a
  ld hl,HC
@@ -1065,7 +1061,7 @@ core_try_found:
  ldir
  call make_move
  ; Save the actual move BEFORE history_commit and root_gen legality probes.
- ld hl,0x6C00
+ ld hl,0x7000
  ld de,GAME_UNDO
  ld bc,16
  ldir
@@ -1073,12 +1069,13 @@ core_try_found:
  ld (GAME_VALID),a
  call core_record_move
  call history_commit
+ call tree_advance
  xor a
  ld (CU),a
- ld a,(0x680F)
+ ld a,(0x6d0f)
  ld (REQ),a
  xor a
- ld (0x680F),a
+ ld (0x6d0f),a
  call root_gen
  ld a,(REQ)
  or a
@@ -1087,7 +1084,7 @@ core_claim_test:
  ld a,(CH)
  cp 100
  jp nc,core_draw
- ld a,(0x6822)
+ ld a,(0x6d22)
  cp 3
  jp nc,core_draw
  ret
@@ -1095,9 +1092,9 @@ core_try_illegal:
  pop af
 core_illegal:
  xor a
- ld (0x680F),a
+ ld (0x6d0f),a
  ld a,4
- ld (0x6801),a
+ ld (0x6d01),a
  ret
 core_claim:
  call root_gen
@@ -1147,16 +1144,17 @@ core_record_shift:
 
 ; One real halfmove only. Hypothetical make/unmake never owns GAME_UNDO.
 core_game_undo:
+ call tree_invalidate
  ld a,(GAME_VALID)
  or a
  jr z,core_illegal
  xor a
  ld (GAME_VALID),a
  call stats_clear
- ld (0x680F),a
- ld (0x6870),a ; invalidate NN cache after changing the position
+ ld (0x6d0f),a
+ ld (0x6d70),a ; invalidate NN cache after changing the position
  ld hl,GAME_UNDO
- ld de,0x6C00
+ ld de,0x7000
  ld bc,16
  ldir
  ld a,1
@@ -1191,7 +1189,7 @@ core_undo_history:
  ld a,(hl)
  call history_sq64
  ld l,a
- ld h,0x6E
+ ld h,0x72
  ld a,(hl)
  ld (hl),0
  ld l,e
@@ -1213,7 +1211,7 @@ core_undo_ready:
  ; Undo restores the previous adjudication; it must not make a new claim
  ; just because X changed the human assignment after the committed move.
  ld a,(GAME_RESULT)
- ld (0x6801),a
+ ld (0x6d01),a
  ret
 
 ; Exact history: 64-byte base,64-byte replay,150 reversible pairs.
@@ -1258,11 +1256,11 @@ history_commit:
  ret
 history_count:
  ld a,1
- ld (0x6822),a
+ ld (0x6d22),a
  ld a,(CU)
  or a
  jr z,history_real
- ld a,(0x682A)
+ ld a,(0x6d2a)
  or a
  ret z
  jp history_search_count
@@ -1286,12 +1284,12 @@ history_replay:
  jr nz,history_compare_ep_none
  ld a,(HE)
  ld b,a
- ld a,(0x6823)
+ ld a,(0x6d23)
  cp b
  jr nz,history_advance
  jr history_compare_position
 history_compare_ep_none:
- ld a,(0x6823)
+ ld a,(0x6d23)
  cp 255
  jr nz,history_advance
 history_compare_position:
@@ -1315,7 +1313,7 @@ history_advance:
  ld a,(hl)
  call history_sq64
  ld l,e
- ld h,0x6E
+ ld h,0x72
  set 6,l
  ld b,(hl)
  ld (hl),0
@@ -1335,12 +1333,12 @@ history_done:
  or a
  ret nz
  ; Replay includes current position; initial count1 removes it.
- ld a,(0x6822)
+ ld a,(0x6d22)
  dec a
  jr nz,history_store
  inc a
 history_store:
- ld (0x6822),a
+ ld (0x6d22),a
  ret
 history_sq64:
  ld c,a
@@ -1356,20 +1354,20 @@ history_sq64:
 ; API37 index,38 barrier,42 enable are private audited unused API bytes.
 history_search_count:
  ld a,(CU)
- ld (0x6825),a
+ ld (0x6d25),a
  ld a,(CI)
- ld (0x6826),a
+ ld (0x6d26),a
  ld hl,BOARD
  ld de,HWORK
  ld b,8
  call history_copy_row
 history_path_loop:
- ld a,(0x6826)
+ ld a,(0x6d26)
  or a
  ret nz
- ld a,(0x6825)
+ ld a,(0x6d25)
  dec a
- ld (0x6825),a
+ ld (0x6d25),a
  ; Root is counted exactly once by the real-history replay, not here.
  jp z,history_real
  call core_undo_index
@@ -1377,7 +1375,7 @@ history_path_loop:
  call history_sq64
  ld l,a
  set 6,l
- ld h,0x6E
+ ld h,0x72
  ld b,(hl)
  ld (hl),0
  ld a,(IY+0)
@@ -1392,14 +1390,14 @@ history_path_loop:
  jr nz,history_path_next
  ld a,(IY+14)
  ld b,a
- ld a,(0x6823)
+ ld a,(0x6d23)
  cp b
  jr nz,history_path_next
  call history_compare
  call z,history_increment
 history_path_next:
  ld a,(IY+13)
- ld (0x6826),a
+ ld (0x6d26),a
  jr history_path_loop
 history_compare:
  ld hl,BOARD
@@ -1422,7 +1420,7 @@ history_compare_byte:
  xor a
  ret
 history_increment:
- ld hl,0x6822
+ ld hl,0x6d22
  inc (hl)
  ret
 core_end:
@@ -1440,10 +1438,7 @@ core_king_target:
  jp is_attacked
 
 core_gen_ptr:
- ld d,h
- ld e,l
  add hl,hl
- add hl,de
  ld de,MOVES
  add hl,de
  ret
@@ -1471,4 +1466,83 @@ stats_clear:
 stats_store:
  ld (MOVE_STATS),hl
  ld (MOVE_STATS+2),a
+ ret
+; Lossless two-byte legal move ABI. Low6 of each byte is square64.
+; Promotion low2 bits in byte0 bits6..7; promotion bit2 in byte1 bit6.
+; CF/CT/CP remain original 0x88 / 0..5 throughout the public/core API.
+; HL preserved; DE packed word; AF/BC clobbered. Valid triple input only.
+m_pack:
+ ld a,(CF)
+ call history_sq64
+ ld e,a
+ ld a,(CP)
+ rrca
+ rrca
+ and 192
+ or e
+ ld e,a
+ ld a,(CT)
+ call history_sq64
+ ld d,a
+ ld a,(CP)
+ rlca
+ rlca
+ rlca
+ rlca
+ and 64
+ or d
+ ld d,a
+ ret
+; HL packed pointer preserved, E=from88,D=to88,B=promotion; AF/C clobbered.
+m_decode:
+ ld a,(hl)
+ rlca
+ rlca
+ and 3
+ ld b,a
+ ld a,(hl)
+ call m_square88
+ ld e,a
+ inc hl
+ ld a,(hl)
+ and 64
+ rrca
+ rrca
+ rrca
+ rrca
+ or b
+ ld b,a
+ ld a,(hl)
+ call m_square88
+ ld d,a
+ dec hl
+ ret
+m_square88:
+ and 63
+ ld c,a
+ add a,a
+ xor c
+ and 112
+ xor c
+ and 119
+ ret
+; Decode one legal buffer entry into unchanged public move triple.
+m_load:
+ call m_decode
+ ld (CF),de
+ ld a,b
+ ld (CP),a
+ ret
+; Packed-list wrapper: leave the old s_logit/s_direction triple ABI intact.
+; s_mp restored; signed HL result, original search scratch lifetimes unchanged.
+m_logit:
+ ld hl,(s_mp)
+ push hl
+ call m_load
+ ld hl,CF
+ ld (s_mp),hl
+ call s_logit
+ ex (sp),hl
+ ld (s_mp),hl
+ pop hl
  ret

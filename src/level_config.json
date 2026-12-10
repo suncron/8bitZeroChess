@@ -34,11 +34,11 @@
   "network_outputs": 149,
   "physical_output_regions": {
     "heads_0_132": [
-      27904,
+      28928,
       133
     ],
     "heads_133_148": [
-      28656,
+      29680,
       16
     ]
   },

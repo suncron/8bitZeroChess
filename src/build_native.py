@@ -1,6 +1,6 @@
 """Deterministic native assembly. Missing components fail, never use stale binaries."""
 from pathlib import Path
-import hashlib,json,os,subprocess
+import hashlib,json,os,subprocess,re
 HERE=Path(__file__).resolve().parent
 ORIGIN=16514
 
@@ -22,7 +22,7 @@ def assemble(source,stem):
     return binary,labels
 
 def model_payload():
-    """The shipped Z80 DEFB include is the build authority, not a training tree."""
+    """The shipped Z80 DEFB include is the build authority."""
     data=bytearray()
     for line in (HERE/'model.inc').read_text(encoding='ascii').splitlines():
         text=line.split(';',1)[0].strip()
@@ -35,7 +35,7 @@ def model_payload():
     return model
 
 def build():
-    for p in ('core.asm','search.asm','continuation.asm','widening.asm','search_v2_params.inc','levels.asm','input.asm','book.asm','model.inc'):
+    for p in ('core.asm','search.asm','continuation.asm','widening.asm','search_v2_params.inc','levels.asm','input.asm','ponder.asm','book.asm','model.inc'):
         if not (HERE/p).is_file():raise FileNotFoundError('Required genuine component: '+p)
     model=model_payload()
     (HERE/'engine.asm').write_text('''    org 16514
@@ -66,7 +66,10 @@ entry_result:
     xor a
     ld (t_mode),a
     ld a,(API)
+    cp 12
+    jr z,entry_input_return
     cp 9
+entry_input_return:
     ld a,(API+117)
     jr z,entry_return
     ld a,(API+1)
@@ -82,7 +85,7 @@ dispatch:
     ld a,2
     ld (t_version),a
     ld a,(API)
-    cp 12
+    cp 13
     jr nc,dispatch_invalid
     add a,a
     ld l,a
@@ -96,7 +99,7 @@ dispatch:
     jp (hl)
 dispatch_table:
     defw core_init,root_gen,core_try,mcts_search,dispatch_nn,core_claim
-    defw book_budget,render_board,core_game_undo,input_move,input_best_commit,frontend_turn
+    defw book_budget,render_board,core_game_undo,input_move,input_best_commit,frontend_turn,ponder_input
 dispatch_invalid:
     ld a,5
     ld (API+1),a
@@ -114,31 +117,50 @@ frontend_turn:
     ld a,(API+1)
     or a
     ret nz
+    ld a,1
+    call render_activity
     call mcts_search
+    xor a
+    call render_activity
     ld a,(API+1)
     or a
     ret nz
     jp input_best_commit
     include "reserve.asm"
     include "video.asm"
+    include "ponder.asm"
     include "core.asm"
     include "search.asm"
     include "levels.asm"
     include "render.asm"
     include "input.asm"
     include "book.asm"
+    include "gumbel.asm"
 MODEL:
     include "model.inc"
 image_end:
 ''')
     binary,labels=assemble(HERE/'engine.asm',HERE/'engine')
     assert labels['entry']==ORIGIN and labels['image_end']==ORIGIN+binary.stat().st_size
-    assert labels['image_end']<0x6800,'Native payload crosses protected workspace'
+    assert labels['image_end']<0x6CD8,'Native payload crosses protected workspace'
     assert binary.read_bytes()[labels['MODEL']-ORIGIN:]==model
-    report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':hashlib.sha256(model).hexdigest(),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['platform.inc','reserve.asm','video.asm','render.asm','input.asm','book.asm','core.asm','search.asm','continuation.asm','widening.asm','search_v2_params.inc','levels.asm','model.inc','engine.asm']}}
+    report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':hashlib.sha256(model).hexdigest(),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['basic_compaction.py', 'book.asm', 'build_native.py', 'build_p.py', 'continuation.asm', 'core.asm', 'display_layout.py', 'input.asm', 'level_config.json', 'levels.asm', 'model.inc', 'platform.inc', 'render.asm', 'reserve.asm', 'search.asm', 'search_v2_params.inc', 'tool_paths.py', 'ui.bas', 'video.asm', 'widening.asm', 'reuse.asm','gumbel.asm', 'ponder.asm']},'generated_sources':{'engine.asm':sha(HERE/'engine.asm')}}
+    # Discover actual recursive INCLUDE ownership without fabricating EQU labels.
+    edges=[];seen=set()
+    def includes(name):
+        if name in seen:return
+        seen.add(name)
+        for child in re.findall(r'(?im)^\s*include\s+"([^"]+)"', (HERE/name).read_text()):
+            assert child in report['sources'], ('Unsealed INCLUDE',name,child)
+            edges.append([name,child]);includes(child)
+    includes('engine.asm')
+    report['assembly_include_edges']=edges
+    assert ['search.asm','reuse.asm'] in edges and ['engine.asm','gumbel.asm'] in edges and ['engine.asm','ponder.asm'] in edges
+    assert len(report['sources'])==23
+    report.update(arena_contract='packed12-moves2-v1',api_address=0x6D00,board_address=0x6D80,legal_moves_address=0x6E00,legal_move_bytes=2,legal_move_capacity=256,undo_address=0x7000,gumbel_scratch=[0x6CD8,40],tree_address=0x7400,ramtop_reserved=0x6CD8)
     config=json.loads((HERE/'level_config.json').read_text())
-    report.update(level_count=config['level_count'],extra_level_multipliers=config['extra_level_multipliers'],targets_seconds=config['targets_seconds'],simulation_cap=config['simulation_cap'],tree_nodes=256,tree_node_bytes=16,maximum_depth=15,level_calibration='See supplied RELEASE.json',runtime_timer=config.get('runtime_timer'))
-    report.update(model_format='ZPV1-v3',inputs=784,hidden=4,outputs=149,value_head=132,w2_offset=804,bias_offset=1400,lut_offset=1698,lut_bytes=83,lut_implicit_suffix_ones=173,direction_deltas=[16,-16,1,-1,17,15,-15,-17,33,31,18,14,-14,-18,-31,-33],physical_output_regions={'heads_0_132':[0x6D00,133],'heads_133_148':[0x6FF0,16]},hidden_region=[0x6D85,4])
+    report.update(level_count=config['level_count'],extra_level_multipliers=config['extra_level_multipliers'],targets_seconds=config['targets_seconds'],simulation_cap=config['simulation_cap'],tree_nodes=256,tree_node_bytes=12,maximum_depth=15,level_calibration='See supplied RELEASE.json',runtime_timer=config.get('runtime_timer'))
+    report.update(model_format='ZPV1-v3',inputs=784,hidden=4,outputs=149,value_head=132,w2_offset=804,bias_offset=1400,lut_offset=1698,lut_bytes=83,lut_implicit_suffix_ones=173,direction_deltas=[16,-16,1,-1,17,15,-15,-17,33,31,18,14,-14,-18,-31,-33],physical_output_regions={'heads_0_132':[0x7100,133],'heads_133_148':[0x73f0,16]},hidden_region=[0x7185,4])
     (HERE/'native-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ('labels','sources')},indent=2))
     return report

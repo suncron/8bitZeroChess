@@ -1,15 +1,15 @@
 ; Exact ZPV1 sparse integer inference. No ROM calls; MODEL supplied by parent.
 ; All private mutable state is in NN_SCRATCH/SEARCH_SCRATCH, never code.
-s_api: EQU 0x6800
-s_board: EQU 0x6880
-s_moves: EQU 0x6900
-s_out: EQU 0x6D00
-s_hidden: EQU 0x6D85
-n_acc: EQU 0x6FE0
-n_sq: EQU 0x6FE8
-n_op: EQU 0x6FE9
-n_count: EQU 0x6FEB
-n_hp: EQU 0x6FEC
+s_api: EQU 0x6d00
+s_board: EQU 0x6d80
+s_moves: EQU 0x6e00
+s_out: EQU 0x7100
+s_hidden: EQU 0x7185
+n_acc: EQU 0x73e0
+n_sq: EQU 0x73e8
+n_op: EQU 0x73e9
+n_count: EQU 0x73eb
+n_hp: EQU 0x73ec
 ; Board-only cache is kept current by make/unmake write barriers.
 ; n_cache's former packed-snapshot allocation holds the feature target pointer.
 ; n_raw remains four UNCLIPPED signed16 accumulators. Metadata is never cached.
@@ -17,9 +17,9 @@ n_cache: EQU s_api+72
 n_raw: EQU s_api+104
 n_valid: EQU s_api+112
 n_mode: EQU s_api+113
-n_bias: EQU 0x6FEE ; output-phase alias after input-delta scratch is dead
-n_remove: EQU 0x6FEE
-n_new: EQU 0x6FEF
+n_bias: EQU 0x73ee ; output-phase alias after input-delta scratch is dead
+n_remove: EQU 0x73ee
+n_new: EQU 0x73ef
 video_tree_iy:
 nn_evaluate:
     XOR A
@@ -27,7 +27,7 @@ nn_evaluate:
 nn_evaluate_search:
 ; Former unused mask: sixteen persistent direction outputs. Inference scratch
 ; ends at6FEF; CORE persistent data ends6FDF. No live q/path/undo alias.
-n_mask: EQU 0x6FF0
+n_mask: EQU 0x73f0
 n_begin:
     LD HL,n_acc
     LD (n_cache),HL
@@ -45,7 +45,7 @@ n_begin:
 n_vhead:
     LD A,(DE)
     CP (HL)
-    JP NZ,n_error
+    JR NZ,n_error
     INC HL
     INC DE
     DJNZ n_vhead
@@ -57,7 +57,7 @@ n_vw1:
     RRCA
     AND B
     AND 85 ; detects any aligned ternary pair 11, including inactive features
-    JP NZ,n_error
+    JR NZ,n_error
     INC HL
     DEC DE
     LD A,D
@@ -68,7 +68,7 @@ n_vb1:
     LD A,(HL)
     ADD A,64
     CP 129
-    JP NC,n_error
+    JR NC,n_error
     INC HL
     DJNZ n_vb1
     LD BC,596
@@ -76,37 +76,59 @@ n_vw2:
     LD A,(HL)
     ADD A,31
     CP 63
-    JP NC,n_error
+    JR NC,n_error
     INC HL
     DEC BC
     LD A,B
     OR C
     JR NZ,n_vw2
+    JR n_vb2_start
+n_error:
+    LD A,5
+    LD (s_api+1),A
+    LD A,1
+    LD (s_api+36),A
+    RET
+n_vb2_start:
     LD B,149
 n_vb2:
     LD E,(HL)
     INC HL
-    LD D,(HL)
+    LD A,(HL)
     INC HL
-    PUSH HL
-    EX DE,HL
-    BIT 7,H
-    CALL NZ,n_neg
-    LD DE,4097
+    ADD A,16
+    CP 32 ; signed high byte -16..15 admits every low byte
+    JR C,n_vb2_ok
+    jr NZ,n_error
+    LD A,E ; high +16 admits only +4096 exactly
     OR A
-    SBC HL,DE
-    POP HL
-    JP NC,n_error
+    jr NZ,n_error
+n_vb2_ok:
     DJNZ n_vb2
     LD DE,n_lut
-    LD B,83
+    LD BC,0x53FF ;83 exact expected bytes, first255
 n_vlut:
-    LD A,(DE)
+    LD A,C
     CP (HL)
-    JP NZ,n_error
-    INC DE
+    JR NZ,n_error
     INC HL
-    DJNZ n_vlut
+    DEC B
+    JR Z,n_vlut_done
+    LD A,(DE)
+    BIT 0,B
+    JR Z,n_vlut_low
+    RRCA
+    RRCA
+    RRCA
+    RRCA
+    INC DE
+n_vlut_low:
+    AND 15
+    NEG
+    ADD A,C
+    LD C,A
+    JR n_vlut
+n_vlut_done:
     ; Signed16 hidden accumulators, seeded by signed8 biases.
     LD HL,MODEL+800
     LD DE,n_acc
@@ -134,7 +156,7 @@ n_boardloop:
     OR E
     OR 128
     LD E,A
-    LD D,0x68
+    LD D,0x6d
     LD A,(DE)
     CALL n_piecefeature
     LD A,(n_sq)
@@ -239,7 +261,7 @@ n_dot:
     SBC A,A
     LD D,A
     PUSH HL
-    LD H,0x6D
+    LD H,0x71
     LD L,C
     LD B,(HL)
     INC C
@@ -270,26 +292,25 @@ n_shift:
     SRA H
     RR L
     DJNZ n_shift
-    BIT 7,H
-    JR NZ,n_outnegative
-    LD A,H
-    OR A
-    LD A,127
-    JR NZ,n_outstore
     LD A,L
-    CP 128
-    JR C,n_outstore
+    LD E,H
+    INC E
+    JR Z,n_outnegative
+    DEC E
+    JR NZ,n_outoverflow
+    OR A
+    JP P,n_outstore
     LD A,127
     JR n_outstore
 n_outnegative:
-    LD A,H
-    CP 255
-    LD A,129
-    JR NZ,n_outstore
-    LD A,L
     CP 129
     JR NC,n_outstore
-    LD A,129
+n_outoverflow:
+    LD A,H
+    ADD A,A
+    SBC A,A
+    XOR 127
+    OR 1 ; exact signed saturation, never emit -128
 n_outstore:
     LD DE,(n_op)
     LD (DE),A
@@ -305,15 +326,9 @@ n_nextout:
     LD (n_op),HL
 n_output_contiguous:
     OR A
-    JP NZ,n_output
+    JR NZ,n_output
     LD A,(s_out+132)
     LD (s_api+21),A
-    RET
-n_error:
-    LD A,5
-    LD (s_api+1),A
-    LD A,1
-    LD (s_api+36),A
     RET
 ; All policy, promotion and value heads are exact in both entry modes.
 n_square: EQU history_sq64
@@ -441,35 +456,33 @@ n_header:
     ; ZPV1 version3: output132 stays WHITE-relative; directions133..148.
     DEFB 90,80,86,49,3,4,16,3,149,0,0,4,31,0,0,0
 n_lut:
-    DEFB 255,240,225,211,199,187,175,165,155,145,136,128,120,113,106,100,94,88,83,78,73,69,64,61,57,53,50,47,44,42,39,37
-    DEFB 35,32,30,29,27,25,24,22,21,20,18,17,16,15,14,14,13,12,11,11,10,9,9,8,8,7,7,6,6,6,5,5
-    DEFB 5,4,4,4,4,3,3,3,3,3,2,2,2,2,2,2,2,2,2
+    DEFB 255,206,204,170,154,136,119,102,86,85,84,67,52,51,50,34,35,33,18,18,33,17,17,16,17,16,1,1,1,1,16,0,1,0,1,0,16,0,0,0,0
 search_nn_end:
 
     INCLUDE "search_v2_params.inc"
 ; Bounded PUCT. Nodes are allocated contiguously, links contain indices.
 s_fpu: EQU s_api+39
 s_rank: EQU s_api+41
-s_path: EQU 0x6DC0
-s_depth: EQU 0x6DE0
-s_budget: EQU 0x6DE1
-s_cur: EQU 0x6DE2
-s_best: EQU 0x6DE4
-s_score: EQU 0x6DE6
-s_iter: EQU 0x6DE8
-s_value: EQU 0x6DEA
-s_bprior: EQU 0x6DEB
-s_roottrip: EQU 0x6DEC
-s_sqrt: EQU 0x6DEF
-s_left: EQU 0x6DF0
-s_max: EQU 0x6DF2
-s_sum: EQU 0x6DF4
-s_start: EQU 0x6DF6
-s_mp: EQU 0x6DF8
-s_count: EQU 0x6DFA
-s_top: EQU 0x6DFC
-s_tmp: EQU 0x6DFD
-s_error: EQU 0x6DFF
+s_path: EQU 0x71c0
+s_depth: EQU 0x71e0
+s_budget: EQU 0x71e1
+s_cur: EQU 0x71e2
+s_best: EQU 0x71e4
+s_score: EQU 0x71e6
+s_iter: EQU 0x71e8
+s_value: EQU 0x71ea
+s_bprior: EQU 0x71eb
+s_roottrip: EQU 0x71ec
+s_sqrt: EQU 0x71ef
+s_left: EQU 0x71f0
+s_max: EQU 0x71f2
+s_sum: EQU 0x71f4
+s_start: EQU 0x71f6
+s_mp: EQU 0x71f8
+s_count: EQU 0x71fa
+s_top: EQU 0x71fc
+s_tmp: EQU 0x71fd
+s_error: EQU 0x71ff
 mcts_search:
     LD A,S_V2_REPETITION
     LD (s_api+42),A
@@ -498,12 +511,11 @@ s_budgetok:
     LD HL,65535
 s_fixed_limit:
     LD (s_api+126),HL
-    LD A,L
-    LD (s_budget),A
+    ; Old dead low-byte request copy removed; API+126 is authoritative.
     IF S_V2_REPETITION
     ; Exact restoration of replay scratch, including arbitrary incoming bytes.
     ; 64 temporary stack bytes; no NN cache, offboard, or history-tail alias.
-    LD HL,0x6E40
+    LD HL,0x7240
     LD B,32
 s_historysave:
     LD E,(HL)
@@ -532,20 +544,10 @@ s_historysave:
     LD (s_api+19),A
     XOR A
     LD (s_api+20),A
-    LD HL,0x7000
-    LD DE,0x7001
-    LD BC,4095
-    LD (HL),A
-    LDIR
-    LD HL,1
-    LD (s_api+30),HL
-    LD IY,0x7000
-    DEC A ; A=0 from the complete tree clear
-    LD (IY+3),A
-    LD (IY+4),A
-    LD (IY+5),A
-    LD (IY+6),A
+    CALL tree_prepare
+    CALL g_begin
 s_sim:
+    CALL r_capacity
     XOR A
     LD (s_depth),A
     LD HL,0
@@ -554,13 +556,13 @@ s_sim:
 s_walk:
     CALL s_current
     IF S_V2_SOLVER
-    LD A,(IY+15)
+    CALL p_proof
     OR A
     JR NZ,s_cached
     ENDIF
-    BIT 1,(IY+13)
+    BIT 7,(IY+0)
     JR NZ,s_cached
-    BIT 0,(IY+13)
+    BIT 3,(IY+0)
     JR Z,s_leaf
     CALL w_revisit
     CALL s_current
@@ -568,19 +570,16 @@ s_walk:
     CP 15
     JR NC,s_leaf
     LD L,(IY+3)
-    LD H,(IY+4)
-    LD A,H
-    CP 255
+    LD H,0
+    LD A,L
+    OR A
     JR Z,s_leaf
     CALL s_select
     LD HL,(s_best)
     LD (s_cur),HL
     CALL s_node
-    PUSH IY
-    POP HL
     LD DE,s_api+2
-    LD BC,3
-    LDIR
+    CALL p_move
     CALL make_move
     LD HL,s_depth
     INC (HL)
@@ -603,7 +602,7 @@ s_depthok:
     LD (HL),D
     jr s_walk
 s_cached:
-    LD A,(IY+12)
+    LD A,(IY+11)
     JR s_backstart
 s_leaf:
     CALL root_gen
@@ -631,12 +630,13 @@ s_resultready:
 s_terminal:
     LD (s_value),A
     CALL s_current
-    LD (IY+13),3
-    LD (IY+12),A
+    SET 3,(IY+0)
+    SET 7,(IY+0)
+    LD (IY+11),A
     IF S_V2_SOLVER
     CP 129
     JR NZ,s_terminalunproven
-    LD (IY+15),2
+    SET 7,(IY+2)
 s_terminalunproven:
     ENDIF
     JR s_backup
@@ -654,11 +654,11 @@ s_neural:
 s_white_consumed:
     LD (s_value),A
     CALL s_current ; node-address arithmetic preserves A
-    LD (IY+12),A
+    LD (IY+11),A
     LD A,(s_api+48)
     CP 15
     JR C,s_expandnow
-    SET 3,(IY+13)
+    SET 7,(IY+1)
     LD A,(s_api+17)
     OR 8
     LD (s_api+17),A
@@ -666,7 +666,7 @@ s_white_consumed:
 s_expandnow:
     CALL s_expand
     CALL s_current
-    BIT 0,(IY+13)
+    BIT 3,(IY+0)
     JP Z,q_start
     JR s_backup
 s_backstart:
@@ -686,30 +686,30 @@ s_backup:
     CALL s_node
     IF S_V2_SOLVER
     CALL s_solve
-    LD A,(IY+15)
+    CALL p_proof
     OR A
     JR Z,s_backunproven
-    LD A,(IY+12)
+    LD A,(IY+11)
     LD (s_value),A
 s_backunproven:
     ENDIF
-    INC (IY+7)
+    INC (IY+5)
     JR NZ,s_visitincremented
-    INC (IY+8)
+    INC (IY+6)
 s_visitincremented:
     LD A,(s_value)
     LD E,A
     ADD A,A
     SBC A,A
     LD D,A
-    LD L,(IY+9)
-    LD H,(IY+10)
+    LD L,(IY+7)
+    LD H,(IY+8)
     ADD HL,DE
-    LD (IY+9),L
-    LD (IY+10),H
-    LD A,(IY+14)
+    LD (IY+7),L
+    LD (IY+8),H
+    LD A,(IY+9)
     ADC A,D
-    LD (IY+14),A
+    LD (IY+9),A
     LD A,(s_depth)
     OR A
     JR Z,s_simdone
@@ -724,10 +724,13 @@ s_simdone:
     LD HL,(s_api+26)
     INC HL
     LD (s_api+26),HL
+    CALL ponder_poll
+    JR Z,s_finish
     CALL timer_poll
     JP NZ,s_sim
     JR s_finish
 s_abort:
+    CALL tree_invalidate
     LD A,1
     LD (s_error),A
 s_unwind:
@@ -739,9 +742,9 @@ s_unwind:
     DEC (HL)
     JR s_unwind
 s_finish:
-    LD HL,(0x7007)
+    LD HL,(TREE+5)
     LD (s_api+22),HL
-    CALL s_bestroot
+    CALL g_final
     CALL root_gen
     XOR A
     LD (s_api+42),A
@@ -751,7 +754,7 @@ s_finish:
     LD BC,3
     LDIR
     IF S_V2_REPETITION
-    LD HL,0x6E7F
+    LD HL,0x727f
     LD B,32
 s_historyrestore:
     POP DE
@@ -767,17 +770,30 @@ s_historyrestore:
     LD A,5
     LD (s_api+1),A
     RET
+    INCLUDE "reuse.asm"
 s_current:
     LD HL,(s_cur)
 s_node:
-    LD DE,0x7000
-    JP core_node_scaled
+    LD D,H
+    LD E,L
+    ADD HL,HL
+    ADD HL,DE
+    ADD HL,HL
+    ADD HL,HL
+    LD DE,TREE
+    ADD HL,DE
+    PUSH HL
+    POP IY
+    RET
 ; Unsigned HL / DE => HL, truncating. All callers supply nonzero divisor.
 s_div:
+    XOR A
+s_div24:
     LD BC,0
 s_divloop:
     OR A
     SBC HL,DE
+    SBC A,0
     JR C,s_divdone
     INC BC
     JR s_divloop
@@ -785,19 +801,6 @@ s_divdone:
     LD H,B
     LD L,C
     RET
-; Unsigned A:HL / DE => HL; legal value means bound the quotient to127.
-; High-zero magnitudes retain the faster original16-bit divider.
-s_div24:
-    OR A
-    jr Z,s_div
-    LD BC,0
-s_div24loop:
-    OR A
-    SBC HL,DE
-    SBC A,0
-    JR C,s_divdone
-    INC BC
-    JR s_div24loop
 ; Signed comparison HL > DE, overflow-free; Z equal, C if HL<DE.
 s_compare:
     LD A,H
@@ -817,8 +820,7 @@ s_select:
     IF S_V2_REPETITION
     ; Cached parent identity: high flag nibble is legal EP file+1 (zero=none).
     ; Restore before make_move saves parent metadata in the next undo record.
-    LD A,(IY+13)
-    RRCA
+    LD A,(IY+2)
     RRCA
     RRCA
     RRCA
@@ -836,9 +838,12 @@ s_select:
 s_select_epready:
     LD (s_api+35),A
     ENDIF
+    LD A,(s_depth)
+    OR A
+    JP Z,g_select
     IF S_V2_FPU_ENABLE
     PUSH HL
-    LD L,(IY+12)
+    LD L,(IY+11)
     LD A,L
     ADD A,A
     SBC A,A
@@ -860,8 +865,8 @@ s_fpuready:
     XOR A
     LD (s_bprior),A
     ; floor sqrt(max(1,parent_visits)), bounded to32 for <=1024 visits.
-    LD L,(IY+7)
-    LD H,(IY+8)
+    LD L,(IY+5)
+    LD H,(IY+6)
     LD A,L
     OR H
     JR NZ,s_sqrtnonzero
@@ -883,55 +888,12 @@ s_sqrtdone:
 s_selectloop:
     LD HL,(s_iter)
     CALL s_node
-    LD L,(IY+9)
-    LD H,(IY+10)
-    LD E,(IY+7)
-    LD D,(IY+8)
-    LD A,D
-    OR E
-    JR NZ,s_qvisited
-    IF S_V2_FPU_ENABLE
-    LD HL,(s_fpu)
-    ELSE
-    LD HL,0
-    ENDIF
-    JR s_qdone
-s_qvisited:
-    ; With <=255 visits every legal sum fits signed16. This also keeps
-    ; the original direct-selection ABI and its fast arithmetic intact.
-    LD A,D
-    OR A
-    JR NZ,s_qwide
-    BIT 7,H
-    PUSH AF
-    CALL NZ,n_neg
-    CALL s_div
-    JR s_qrestore
-s_qwide:
-    LD A,(IY+14)
-    BIT 7,A
-    PUSH AF
-    JR Z,s_qmagnitude
-    ; Negate the complete signed24 value, propagating both borrows.
-    XOR A
-    SUB L
-    LD L,A
-    LD A,0
-    SBC A,H
-    LD H,A
-    LD A,0
-    SBC A,(IY+14)
-s_qmagnitude:
-    CALL s_div24
-s_qrestore:
-    POP AF
-    ; Select uses opponent mean: positive child sum becomes negative Q.
-    CALL Z,n_neg
+    CALL s_qvalue
 s_qdone:
     LD (s_tmp),HL
     LD A,(s_sqrt)
     LD B,A
-    LD E,(IY+11)
+    LD E,(IY+10)
     LD D,0
     LD HL,0
 s_priorproduct:
@@ -949,8 +911,8 @@ s_coeffproduct:
     SRL H
     RR L
     ENDIF
-    LD E,(IY+7)
-    LD D,(IY+8)
+    LD E,(IY+5)
+    LD D,(IY+6)
     INC DE
     CALL s_div
     LD DE,(s_tmp)
@@ -966,59 +928,92 @@ s_coeffproduct:
     JR C,s_selectnext
     JR NZ,s_selecttake
     LD A,(s_bprior)
-    CP (IY+11)
+    CP (IY+10)
     JR NC,s_selectnext
 s_selecttake:
     LD (s_score),HL
-    LD A,(IY+11)
+    LD A,(IY+10)
     LD (s_bprior),A
     LD HL,(s_iter)
     LD (s_best),HL
 s_selectnext:
-    LD L,(IY+5)
-    LD H,(IY+6)
+    LD L,(IY+4)
+    LD H,0
     LD (s_iter),HL
-    LD A,H
-    CP 255
+    LD A,L
+    OR A
     JP NZ,s_selectloop
+    RET
+s_qvalue:
+    LD E,(IY+5)
+    LD D,(IY+6)
+    LD A,D
+    OR E
+    IF S_V2_FPU_ENABLE
+    LD HL,(s_fpu)
+    ELSE
+    LD HL,0
+    ENDIF
+    RET Z
+s_qmean:
+    LD L,(IY+7)
+    LD H,(IY+8)
+    ; Every visit width uses the same exact signed24 mean.
+s_qwide:
+    LD A,(IY+9)
+    BIT 7,A
+    PUSH AF
+    JR Z,s_qmagnitude
+    ; Negate the complete signed24 value, propagating both borrows.
+    XOR A
+    SUB L
+    LD L,A
+    LD A,0
+    SBC A,H
+    LD H,A
+    LD A,0
+    SBC A,(IY+9)
+s_qmagnitude:
+    CALL s_div24
+s_qrestore:
+    POP AF
+    ; Select uses opponent mean: positive child sum becomes negative Q.
+    CALL Z,n_neg
     RET
 ; Read move logit at s_mp. Square 0x88 => square64. Return signed HL.
 s_logit:
     CALL s_direction
     ADD A,0xF0
     LD L,A
-    LD H,0x6F
+    LD H,0x73
     CALL s_signed
+    PUSH IY
+    LD IY,(s_mp)
+    LD DE,2 ; D=head offset0/64, E=two ordinary square heads
+s_square_heads:
     PUSH HL
-    LD HL,(s_mp)
-    LD A,(HL)
+    LD A,(IY+0)
+    INC IY
     CALL s_square
+    OR D
     CALL s_head
-    PUSH HL
-    LD HL,(s_mp)
-    INC HL
-    LD A,(HL)
-    CALL s_square
-    ADD A,64
-    CALL s_head
-    POP DE
-    ADD HL,DE
-    POP DE
-    ADD HL,DE ; signed16 from + to + direction, never int8 wrap
-    PUSH HL
-    LD HL,(s_mp)
-    INC HL
-    INC HL
-    LD A,(HL)
+    POP BC
+    ADD HL,BC
+    LD A,D
+    XOR 64
+    LD D,A
+    DEC E
+    JR NZ,s_square_heads
+    LD A,(IY+0)
     OR A
-    JR Z,s_nopromologit
+    JR Z,s_logits_done
     ADD A,126
+    PUSH HL
     CALL s_head
     POP DE
     ADD HL,DE
-    RET
-s_nopromologit:
-    POP HL
+s_logits_done:
+    POP IY
     RET
 ; Absolute direction of a LEGAL 0x88 move; A=0..15.
 ; Legal rays have magnitude <=119, so signed-byte absolute value is exact.
@@ -1089,34 +1084,34 @@ s_square: EQU history_sq64
 ; Separate theorem byte15: 0 UNKNOWN,1 WIN,2 LOSS (node side).
 ; Only a complete atomic child list permits the universal LOSS rule.
 s_solve:
-    LD A,(IY+15)
+    CALL p_proof
     OR A
     RET NZ
-    BIT 0,(IY+13)
+    BIT 3,(IY+0)
     RET Z
     LD L,(IY+3)
-    LD H,(IY+4)
-    LD A,H
-    CP 255
+    LD H,0
+    LD A,L
+    OR A
     RET Z
     PUSH IY
     LD B,2
-    BIT 2,(IY+13)
+    BIT 3,(IY+1)
     JR Z,s_solveloop
     LD B,0 ; incomplete child lists cannot establish universal LOSS
 s_solveloop:
     CALL s_node
-    LD A,(IY+15)
+    CALL p_proof
     CP 2
     JR Z,s_solvewin
     DEC A
     JR Z,s_solveall
     LD B,0
 s_solveall:
-    LD L,(IY+5)
-    LD H,(IY+6)
-    LD A,H
-    CP 255
+    LD L,(IY+4)
+    LD H,0
+    LD A,L
+    OR A
     JR NZ,s_solveloop
     JR s_solvedone
 s_solvewin:
@@ -1126,87 +1121,41 @@ s_solvedone:
     LD A,B
     OR A
     RET Z
-    LD (IY+15),A
+    SET 7,(IY+2)
     DEC A
     LD A,127
     JR Z,s_solvevalue
     NEG
 s_solvevalue:
-    LD (IY+12),A
+    LD (IY+11),A
     RET
     ENDIF
 s_bestroot:
-    LD HL,(0x7003)
-    LD A,H
-    CP 255
-    RET Z
-    LD (s_iter),HL
-    LD HL,0
-    LD (s_score),HL
-    XOR A
-    LD (s_bprior),A
-    IF S_V2_SOLVER
-    LD (s_rank),A
-    ENDIF
-s_rootloop:
-    LD HL,(s_iter)
+    ; Internal entry: A exact nonzero root proof, root has a child.
+    DEC A
+    LD A,(TREE+3)
+    LD L,A
+    LD H,0
+    JR NZ,s_root_proof_take
+s_root_proof_loop:
     CALL s_node
-    IF S_V2_SOLVER
-    LD A,(IY+15)
-    CP 1
-    JR NZ,s_rootnotloss
-    XOR A
-    JR s_rootrank
-s_rootnotloss:
-    OR A
-    JR NZ,s_rootrank
-    INC A
-s_rootrank:
-    LD C,A
-    LD A,(s_rank)
-    CP C
-    JR C,s_roottake
-    JR NZ,s_rootnext
-    ENDIF
-    LD L,(IY+7)
-    LD H,(IY+8)
-    LD DE,(s_score)
-    OR A
-    SBC HL,DE
-    JR C,s_rootnext
-    JR NZ,s_roottake
-    LD A,(s_bprior)
-    CP (IY+11)
-    JR NC,s_rootnext
-s_roottake:
-    IF S_V2_SOLVER
-    LD A,C
-    LD (s_rank),A
-    ENDIF
-    LD L,(IY+7)
-    LD H,(IY+8)
-    LD (s_score),HL
-    LD A,(IY+11)
-    LD (s_bprior),A
-    PUSH IY
-    POP HL
+    CALL p_proof
+    CP 2
+    JR Z,s_root_proof_move
+    LD L,(IY+4)
+    LD H,0
+    JR s_root_proof_loop
+s_root_proof_take:
+    CALL s_node
+s_root_proof_move:
     LD DE,s_api+18
-    LD BC,3
-    LDIR
-s_rootnext:
-    LD L,(IY+5)
-    LD H,(IY+6)
-    LD (s_iter),HL
-    LD A,H
-    CP 255
-    JR NZ,s_rootloop
-    RET
+    JP p_move
 search_end:
 
 ; Exact fixed-page output-head address, returning signed HL.
 s_head:
     LD L,A
-    LD H,0x6D
+    LD H,0x71
 s_signed:
     LD A,(HL)
     LD L,A
@@ -1215,3 +1164,31 @@ s_signed:
     LD H,A
     RET
     INCLUDE "continuation.asm"
+; Packed node access contract. IY points to 12-byte node.
+; All move consumers MUST mask sideband bits before rules/commit.
+; DE destination, returns DE+2, A clobbered, BC/HL/IY preserved.
+p_move:
+    LD A,(IY+0)
+    AND 0x77
+    LD (DE),A
+    INC DE
+    LD A,(IY+1)
+    AND 0x77
+    LD (DE),A
+    INC DE
+    LD A,(IY+2)
+    AND 7
+    LD (DE),A
+    RET
+; Exact proof enum; value extremum alone NEVER establishes proof.
+; A/F clobbered, all other registers preserved.
+p_proof:
+    XOR A
+    BIT 7,(IY+2)
+    RET Z
+    LD A,(IY+11)
+    CP 127
+    LD A,1
+    RET Z
+    INC A
+    RET

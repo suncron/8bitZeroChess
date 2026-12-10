@@ -1,34 +1,31 @@
-# Playing ZX81 Mini-AZ
+# Playing MiniAZ
 
-For loading instructions, see [LOADING.md](LOADING.md).
-
-You start as White. Enter a move such as `E2E4` and press NEW LINE. The computer then replies. Use uppercase commands without spaces.
-
-The board always shows White at the bottom. Black pieces appear in inverse video. Above the move list, the program shows whose turn it is and which side you are playing. The last three numbered move rows have separate White and Black columns.
-
-## Moves and controls
+Start as White. Enter `E2E4` and press NEW LINE; the computer replies. Use uppercase commands without spaces.
 
 | Input | Action |
 |---|---|
-| `E2E4` | Play a move. To castle, enter the king's move, such as `E1G1` or `E1C1`. |
-| `E7E8N` | Promote to a knight. Use `N`, `B`, `R` or `Q` to choose the piece. Without a letter, promotion is to a queen. |
-| NEW LINE on its own, or `AUTO` | Let the computer play one move for the side whose turn it is. You then take over the other side. The program waits for your next command. |
-| `X` | Swap sides with the computer. If it is now the computer's turn, it plays before the next prompt. |
-| `U` | Take back the last move. You can undo once; you must play another move before undoing again. |
-| `1` to `9` | Change the thinking level. This does not make a move. |
-| `D` | Claim a draw by threefold repetition or the 50-move rule, when the position allows it. |
-| `DF3G1` | Announce `F3G1` and claim a draw. The move is played even if the draw claim is rejected. For a D-file move such as `D2D4`, enter `DD2D4` to announce it with a draw claim. |
-| `S` | Stop the program. Use `RUN` on the ZX81 to start a new game. |
+| `E2E4` | Play a move. Castle using the king's move, such as `E1G1`. |
+| `E7E8N` | Promote to a knight. Choose `N`, `B`, `R` or `Q`; no suffix means queen. |
+| NEW LINE alone, or `AUTO` | Ask the computer to play one move, then take over the other side. |
+| `X` | Swap sides. The computer plays if it now has the move. |
+| `P` | Toggle pondering on or off; it starts off. |
+| `U` | Take back the last move and wait for your next command. You cannot repeatedly undo without playing another move. |
+| `1`–`9` | Change the thinking level without making a move. |
+| `D` | Claim an available threefold-repetition or 50-move draw. |
+| `DF3G1` | Announce a move with a draw claim. The move is played even if the claim fails. Use `DD2D4` for a D-file move. |
+| `S` | Stop. Use `RUN` to start a new game. |
 
-After Undo, the program waits for your command instead of making an automatic reply. You can enter a different move, press NEW LINE to let the computer move, or use `X` to swap sides.
+After Undo, enter a different move, ask the computer to move with NEW LINE or change sides with `X`. The board does not rotate. After a game ends, `U`, `X` and `S` remain available.
 
-After a game ends, you can still use `U`, `X` or `S`. To start a new game, use `S` followed by `RUN`.
+## Chess rules and endings
 
-Enter commands when the input prompt appears. Commands do not interrupt the computer while it is thinking.
+Moves must leave your king safe. Castling requires the appropriate unmoved king and rook, a clear path, and a king that is not in check or crossing an attacked square. En passant is available only on the next move after the opposing pawn's two-square advance. Promotions may be to queen, rook, bishop or knight, with or without capture.
 
-## Thinking levels
+Checkmate and stalemate end the game. Fivefold repetition and 75 moves by each side without a pawn move or capture are automatic draws, with checkmate taking priority. The program also recognises bare kings, king and one minor piece against a bare king, and bishop-only material with every bishop on the same square colour as dead positions. Use `D` to claim an available threefold-repetition or 50-move draw on your turn; the computer takes an available claim on its own turn. An announced-move claim uses `D` followed by the move as shown above.
 
-| Level | Approximate thinking time per move |
+## Choose your pace
+
+| Level | Nominal thinking target |
 |---|---|
 | 1 | 20 seconds |
 | 2 | 40 seconds |
@@ -37,27 +34,47 @@ Enter commands when the input prompt appears. Commands do not interrupt the comp
 | 5 | 3 minutes |
 | 6 | 6 minutes |
 
-### Levels 7–9: long searches
+For an ordinary game, begin at a lower level. Higher settings give the search more work, but do not guarantee a better move. The opening book and the position affect the wait.
 
-These levels increase the amount of searching instead of using a fixed thinking time. The following example shows how long a single move can take:
+Levels 7–9 extend the search beyond the six-minute base. Their waits depend on the position and the cost of each search pass; they are not fixed minute settings. See the targets, estimates and work multipliers below.
 
-| Level | Thinking time in the example |
-|---|---|
-| 7 | 15 minutes 31 seconds |
-| 8 | 34 minutes 33 seconds |
-| 9 | 74 minutes 26 seconds |
+`SIM` counts completed search passes. `DEPTH` is the longest examined line in halfmoves; one move by either colour is one halfmove. Neither is a position score or a strength rating.
 
-These times were measured for the starting position with the opening book disabled for the test. They are examples, not fixed limits; other positions take different amounts of time.
+## Pondering FAQ
 
-Use levels 1–6 for regular play. Levels 7–9 are long-search options when you are willing to wait much longer for each move. They use the same search memory as the lower levels; extra time does not guarantee a better move.
+- **How do I enable it?** Enter `P` and press NEW LINE. It starts OFF; a new game resets it to OFF.
+- **When does it run?** When enabled, MiniAZ ponders after a computer reply, including a move requested with NEW LINE alone or `AUTO`, while waiting for the new human-to-move side. It does not ponder in terminal positions or on an Undo-paused computer turn.
+- **Can I type immediately?** Yes. The first key safely stops search at a simulation boundary and clears `PONDER`; that character is retained. Finish the input normally.
+- **Is the work reused?** After an ordinary human move, a compatible explored continuation and its statistics can be reused if that move is represented. Otherwise the tree is rebuilt. The 256-node tree cannot retain every branch.
+- **What about NEW LINE alone or AUTO?** That request explicitly invalidates the existing tree: ponder work done before it is discarded for that request. After the computer makes its move, pondering resumes for the other side if enabled.
+- **What else clears the tree?** Explicit side changes with `X`, Undo and a new game invalidate it.
 
-## Reading the search display
+## While you think
 
-- `SIM` is the number of search passes the computer completed for its last move.
-- `DEPTH` is the length of the longest line it examined, in halfmoves. A move by White or Black counts as one halfmove. Different lines can be examined to different depths.
+`THINKING` means the computer is searching for its move. With pondering enabled, `PONDER` means it is searching while waiting for your input. The first key stops that background search and clears `PONDER` before NEW LINE; the character still belongs to your input. Finish entering your command normally. `P` toggles the option again.
 
-These numbers appear after the search finishes; they are not a live progress display.
+After a real move, MiniAZ retains a compatible continuation subtree when the played move is represented and its state matches. Otherwise it starts a fresh search. Reuse does not promise that every reply is already in memory.
 
-A new game, a move you make yourself or an opening-book move shows `SIM 0 DEPTH 0`. An invalid command or a change of level leaves the previous numbers on screen. Undo resets them to zero.
+`SIM` and `DEPTH` describe work completed in the current search call, not the next requested budget or visits inherited from a reused tree. They remain visible after the computer moves. Moves made without a search have no new search work to report. Undo clears the move statistics.
 
-[Back to the project overview](README.md).
+The recent-move panel keeps the last three fullmove rows in fixed White and Black columns. Captures use `X`, quiet moves use `-`, and promotions retain their piece suffix.
+
+## Thinking-time targets
+
+The configured targets below guide level selection; they are not measured response times for this release. Position, search-pass cost and bounded resources affect the wait.
+
+- Level 1: nominal search target 20 seconds (not a measured response time).
+- Level 2: nominal search target 40 seconds (not a measured response time).
+- Level 3: nominal search target 60 seconds (not a measured response time).
+- Level 4: nominal search target 120 seconds (not a measured response time).
+- Level 5: nominal search target 180 seconds (not a measured response time).
+- Level 6: nominal search target 360 seconds (not a measured response time).
+- Level 7: 2× the same-position six-minute-base simulation count; elapsed time varies.
+- Level 8: 4× the same-position six-minute-base simulation count; elapsed time varies.
+- Level 9: 8× the same-position six-minute-base simulation count; elapsed time varies.
+
+For a rough linear planning estimate from the six-minute base, allow about **12, 24 and 48 minutes** for levels 7, 8 and 9 respectively. These are extrapolations, not measured response times or fixed time limits; some positions take longer.
+
+Levels 1–3 are useful starting points for shorter sessions. Levels 7–9 request more work after the six-minute base search. Their count multipliers do not guarantee equally exact wall-clock multipliers or stronger moves.
+
+[Loading](LOADING.md) · [Overview](README.md)

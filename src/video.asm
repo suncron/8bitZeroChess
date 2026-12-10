@@ -47,11 +47,23 @@ video_nmi:
     cp 0x81
     ld hl,(0x400C)
     set 7,h
-    jp z,0x0281
-    jp 0x028F
+    ; At this point 179 extra T states have elapsed since the stock
+    ; JP(IX) target.  Keep the ULA's 208T line and modulo-eight glyph row
+    ; in phase: total extra delay must be 8*208 = 1664, not merely one line.
+    jp nz,0x028F
+    ld b,113
+video_phase_delay:
+    djnz video_phase_delay
+    nop
+    jp 0x0281
 video_resume:
     push hl
     push af
+    push bc
+    push de
+    call ponder_capture
+    pop de
+    pop bc
     ld (API+115),ix
     ld ix,video_nmi
     ld iy,(API+43)

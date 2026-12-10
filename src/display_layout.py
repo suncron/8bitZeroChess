@@ -12,7 +12,7 @@ def compact_image(raw):
     # Install their exact ZX81 glyph bytes in the load image instead of retaining
     # duplicate BASIC PRINT strings on every redraw. No display width is changed.
     rows=[bytearray(w) for w in WIDTHS]
-    for r,text in ((0,'WHITE=NORMAL BLACK=INVERSE'),(9,'  A B C D E F G H'),(11,'LEVEL 1'),(12,'E2E4/ENTER/D/U/X/S/1-9')):
+    for r,text in ((0,'  A B C D E F G H'),(11,'LEVEL 1'),(12,'E2E4/ENTER/D/U/X/S/1-9')):
         # ZX81 original glyph mapping: A=38, digits=28, punctuation explicitly.
         codes={' ':0,'=':20,'/':24,'-':22}
         encoded=bytes(codes[c] if c in codes else 28+int(c) if c.isdigit() else ord(c)-ord('A')+38 for c in text)
