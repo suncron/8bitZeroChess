@@ -25,6 +25,8 @@ nn_evaluate:
     XOR A
     LD (n_valid),A
 nn_evaluate_search:
+; Former unused mask: sixteen persistent direction outputs. Inference scratch
+; ends at6FEF; CORE persistent data ends6FDF. No live q/path/undo alias.
 n_mask: EQU 0x6FF0
 n_begin:
     LD HL,n_acc
@@ -69,7 +71,7 @@ n_vb1:
     JP NC,n_error
     INC HL
     DJNZ n_vb1
-    LD BC,532
+    LD BC,596
 n_vw2:
     LD A,(HL)
     ADD A,31
@@ -80,7 +82,7 @@ n_vw2:
     LD A,B
     OR C
     JR NZ,n_vw2
-    LD B,133
+    LD B,149
 n_vb2:
     LD E,(HL)
     INC HL
@@ -105,13 +107,6 @@ n_vlut:
     INC DE
     INC HL
     DJNZ n_vlut
-    LD B,173
-n_vones:
-    LD A,(HL)
-    CP 1
-    JP NZ,n_error
-    INC HL
-    DJNZ n_vones
     ; Signed16 hidden accumulators, seeded by signed8 biases.
     LD HL,MODEL+800
     LD DE,n_acc
@@ -220,11 +215,11 @@ n_hstore:
     DJNZ n_cliphidden
     ; Full exact heads reclaim code space for selective search; weights unchanged.
     LD IY,MODEL+804
-    LD HL,MODEL+1336
+    LD HL,MODEL+1400
     LD (n_bias),HL
     LD HL,s_out
     LD (n_op),HL
-    LD A,133
+    LD A,149
     LD (n_count),A
 n_output:
 n_dotstart:
@@ -294,7 +289,14 @@ n_outstore:
 n_nextout:
     LD HL,n_count
     DEC (HL)
-    JR NZ,n_output
+    LD A,(HL)
+    CP 16
+    JR NZ,n_output_contiguous
+    LD HL,n_mask
+    LD (n_op),HL
+n_output_contiguous:
+    OR A
+    JP NZ,n_output
     LD A,(s_out+132)
     LD (s_api+21),A
     RET
@@ -427,8 +429,8 @@ n_neg:
     LD H,A
     RET
 n_header:
-    ; ZPV1 version2: output132 is explicitly WHITE-relative.
-    DEFB 90,80,86,49,2,4,16,3,133,0,0,4,31,0,0,0
+    ; ZPV1 version3: output132 stays WHITE-relative; directions133..148.
+    DEFB 90,80,86,49,3,4,16,3,149,0,0,4,31,0,0,0
 n_lut:
     DEFB 255,240,225,211,199,187,175,165,155,145,136,128,120,113,106,100,94,88,83,78,73,69,64,61,57,53,50,47,44,42,39,37
     DEFB 35,32,30,29,27,25,24,22,21,20,18,17,16,15,14,14,13,12,11,11,10,9,9,8,8,7,7,6,6,6,5,5
@@ -973,6 +975,12 @@ s_selectnext:
     RET
 ; Read move logit at s_mp. Square 0x88 => square64. Return signed HL.
 s_logit:
+    CALL s_direction
+    ADD A,0xF0
+    LD L,A
+    LD H,0x6F
+    CALL s_signed
+    PUSH HL
     LD HL,(s_mp)
     LD A,(HL)
     CALL s_square
@@ -986,6 +994,8 @@ s_logit:
     CALL s_head
     POP DE
     ADD HL,DE
+    POP DE
+    ADD HL,DE ; signed16 from + to + direction, never int8 wrap
     PUSH HL
     LD HL,(s_mp)
     INC HL
@@ -1001,6 +1011,68 @@ s_logit:
 s_nopromologit:
     POP HL
     RET
+; Absolute direction of a LEGAL 0x88 move; A=0..15.
+; Legal rays have magnitude <=119, so signed-byte absolute value is exact.
+; Rejecting/classifying invalid triples is not this internal entry's contract.
+; Vertical/horizontal rays are direct; four knight exceptions use CPIR.
+; Remaining legal diagonals are distinguished by magnitude bit3.
+; Preserve BC/DE/HL and IX/IY; four immutable bytes and no new RAM.
+s_direction:
+    PUSH BC
+    PUSH DE
+    PUSH HL
+    LD HL,(s_mp)
+    LD E,(HL)
+    INC HL
+    LD A,(HL)
+    SUB E
+    LD E,A
+    OR A
+    JP P,s_dirpositive
+    NEG
+s_dirpositive:
+    LD D,A
+    AND 15
+    JR Z,s_dirsign
+    LD A,D
+    CP 8
+    JR NC,s_dirknights
+    LD A,2
+    JR s_dirsign
+s_dirknights:
+    LD BC,4
+    LD HL,s_knights
+    CPIR
+    JR NZ,s_dirdiagonal
+    LD A,11
+    SUB C
+    JR s_dirsign
+s_dirdiagonal:
+    LD A,D
+    RRCA
+    RRCA
+    RRCA
+    AND 1
+    ADD A,4
+s_dirsign:
+    BIT 7,E
+    JR Z,s_dirdone
+    LD D,1
+    CP 4
+    JR C,s_dirinvert
+    LD D,3
+    CP 8
+    JR C,s_dirinvert
+    LD D,7
+s_dirinvert:
+    XOR D
+s_dirdone:
+    POP HL
+    POP DE
+    POP BC
+    RET
+s_knights:
+    DEFB 33,31,18,14
 s_square: EQU history_sq64
     INCLUDE "widening.asm"
 

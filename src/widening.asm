@@ -208,9 +208,12 @@ w_weight:
     JR Z,w_delta
     LD A,255
 w_delta:
+    LD DE,1 ; lossless implicit suffix: all differences >=83 have weight1
+    CP 83
+    RET NC
     LD E,A
     LD D,0
-    LD HL,MODEL+1602
+    LD HL,MODEL+1698
     ADD HL,DE
     LD E,(HL)
     RET

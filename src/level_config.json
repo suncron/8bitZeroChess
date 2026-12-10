@@ -1,15 +1,47 @@
 {
-  "application_variant": "ZX81 Mini-AZ Timer V2",
+  "application_variant": "ZX81 Mini-AZ LC0-distilled direction policy",
   "clock_hz": 3250000,
-  "expected_model_sha256": "74285621189a68d72e23831d7adc009fe0bf215371651555e7909f2eecbbf976",
+  "direction_deltas": [
+    16,
+    -16,
+    1,
+    -1,
+    17,
+    15,
+    -15,
+    -17,
+    33,
+    31,
+    18,
+    14,
+    -14,
+    -18,
+    -31,
+    -33
+  ],
+  "expected_model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
   "extra_level_multipliers": {
     "7": 2,
     "8": 4,
     "9": 8
   },
   "level_count": 9,
+  "lut_implicit_suffix_ones": 173,
+  "lut_stored_bytes": 83,
   "maximum_error_percent": 20,
-  "model_format_version": 2,
+  "model_bytes": 1781,
+  "model_format_version": 3,
+  "network_outputs": 149,
+  "physical_output_regions": {
+    "heads_0_132": [
+      27904,
+      133
+    ],
+    "heads_133_148": [
+      28656,
+      16
+    ]
+  },
   "query_seed_mode": "flat-seed-v2-not-runtime-clock",
   "query_seeds": [
     32,

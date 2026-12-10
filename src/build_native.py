@@ -31,7 +31,7 @@ def model_payload():
         if directive.lower()!='defb':raise ValueError('model.inc must contain literal DEFB bytes only')
         data.extend(int(v.strip(),0) for v in values.split(','))
     model=bytes(data)
-    assert len(model)==1858 and model[:16]==bytes([90,80,86,49,2,4,16,3,133,0,0,4,31,0,0,0]),'Expected explicit ZPV1-v2 raw WHITE-value export'
+    assert len(model)==1781 and model[:16]==bytes([90,80,86,49,3,4,16,3,149,0,0,4,31,0,0,0]),'Expected ZPV1-v3 direction-policy raw WHITE-value export'
     return model
 
 def build():
@@ -138,6 +138,7 @@ image_end:
     report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':hashlib.sha256(model).hexdigest(),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['platform.inc','reserve.asm','video.asm','render.asm','input.asm','book.asm','core.asm','search.asm','continuation.asm','widening.asm','search_v2_params.inc','levels.asm','model.inc','engine.asm']}}
     config=json.loads((HERE/'level_config.json').read_text())
     report.update(level_count=config['level_count'],extra_level_multipliers=config['extra_level_multipliers'],targets_seconds=config['targets_seconds'],simulation_cap=config['simulation_cap'],tree_nodes=256,tree_node_bytes=16,maximum_depth=15,level_calibration='See supplied RELEASE.json',runtime_timer=config.get('runtime_timer'))
+    report.update(model_format='ZPV1-v3',inputs=784,hidden=4,outputs=149,value_head=132,w2_offset=804,bias_offset=1400,lut_offset=1698,lut_bytes=83,lut_implicit_suffix_ones=173,direction_deltas=[16,-16,1,-1,17,15,-15,-17,33,31,18,14,-14,-18,-31,-33],physical_output_regions={'heads_0_132':[0x6D00,133],'heads_133_148':[0x6FF0,16]},hidden_region=[0x6D85,4])
     (HERE/'native-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ('labels','sources')},indent=2))
     return report

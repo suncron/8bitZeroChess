@@ -16,12 +16,14 @@ For example, if the external zxtools checkout is `C:/work/zx-tools/zxtools`, set
 ```bash
 cd src
 export ZX81_TEST_TOOLS='C:/work/zx-tools'
+export UV_OFFLINE=1
+export PYTHONDONTWRITEBYTECODE=1
 env -u PYTHONPATH python -S build_p.py
 ```
 
 This rebuilds the native engine, tokenizes the BASIC frontend and inserts the native bytes into line 1 REM. The resulting P-file autostarts at line 10. Building writes generated files inside `src`; it does not replace the supplied root `MINIAZ.p`.
 
-`src/model.inc` is the canonical fixed model: literal `DEFB` bytes only. The builder parses its 1,858-byte ZPV1 version-2 payload and verifies that the assembled model region matches it.
+`src/model.inc` is the canonical fixed model: literal `DEFB` bytes only. The builder parses its 1,781-byte ZPV1 version-3 payload and verifies that the assembled model region matches it.
 
 ### Required source files
 
@@ -54,6 +56,14 @@ src/level_config.json
 
 Generated outputs include `engine.asm`, `engine.bin`, `engine.map`, `engine.lst`, `engine.labels.json`, `native-build.json`, `MINIAZ.bas`, `MINIAZ.p`, `p-build.json` and the temporary insertion file `temp.q`. `MINIAZ.bas` contains a REM placeholder: tokenizing it alone is **not** a substitute for the complete build.
 
+## Deployment model and lineage
+
+The deployment weights combine the earlier Stockfish-teacher imitation and retained policy/value self-play lineage with quantization-aware distillation from Leela Chess Zero (LC0 0.32.1, BT3 network). The final 784/4/149 student learns legal-move search-visit preferences and White-relative values from the external teacher.
+
+The fixed export was selected at update 24,000 from 190,612 completed updates during 900 seconds of quantization-aware training using four active CPU threads. The teacher supplied 5,120 labeled positions: 4,096 TRAIN and 1,024 HELDOUT. Positions were reused from the earlier position corpus, with disjoint games and encoded features between splits; the heldout is a regression set, not fresh validation. Teacher policies use completed child search visits, excluding in-flight work, with 256 requested visits, four search threads, the `cuda-fp16` backend and minibatch size 16. The deployment model is the selected checkpoint, not the last optimizer state.
+
+`RELEASE.json` binds the export, teacher executable/network identities and final qualification scope. This package makes no Elo or general playing-strength improvement claim. Qualification is finite software observation, not physical-hardware or EAR-path certification. Neither the teacher nor training packages are required to rebuild the fixed program.
+
 ## Check the result
 
 From `src`, compare the rebuilt image with the supplied root image:
@@ -66,3 +76,4 @@ cmp MINIAZ.p ../MINIAZ.p
 Identical files must produce identical hashes, and `cmp` must exit successfully without output. `p-build.json` records the generated P-file hash, byte count and parsed model-payload hash; `native-build.json` records the native hash, addresses and source bindings. The expected model-payload hash is recorded in `RELEASE.json`; it is distinct from the hash of the textual include.
 
 `RELEASE.json` records the supplied program, native image, model and cassette-audio identities. Model head 132 and API byte 21 use a White-relative value; the search converts fresh Black evaluations to the side-to-move perspective.
+The 149 heads comprise the existing from/to/promotion policy factors, White-relative value at head 132 and 16 direction terms at heads 133–148. Outputs 0–132 remain at `0x6D00`; directions are stored separately at `0x6FF0`; hidden activations remain at `0x6D85`. The V3 compression stores 83 LUT bytes and reconstructs the remaining 173 entries as ones. The same complete rules, UI, tactical continuation, progressive widening and Timer-V2 controller accompany the LC0-distilled model.

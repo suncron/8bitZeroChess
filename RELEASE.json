@@ -3,13 +3,14 @@
   "cassette_audio": {
     "bits_per_sample": 16,
     "channels": 1,
-    "frames": 11860782,
-    "program_save_bytes": 9989,
-    "program_save_sha256": "0df7f44c2bc201fc092f9798d34a824322e844f0e4e5db612b882c0d2fc8a633",
+    "frames": 11931248,
+    "program_save_bytes": 10015,
+    "program_save_sha256": "249273610b142c206ecf10c9599b10b9f1347ea9d202e16d1b2288ede365d5fb",
     "sample_rate": 44100,
-    "seconds": 268.95197278911564,
-    "wav_bytes": 23721608,
-    "wav_sha256": "f2d98db2dafdc2088513146d523a1fff615869537cd462aa1c18604e025c9ce3"
+    "seconds": 270.5498412698413,
+    "verification_limits": "Software round-trip; no physical ZX81 EAR-path loading claim",
+    "wav_bytes": 23862540,
+    "wav_sha256": "224336b144007535d2412aa4f5010324292a627c444443426b71c36f3fafd176"
   },
   "clock_policy": {
     "abi_version": 2,
@@ -70,7 +71,7 @@
     "schema": "zx81-frames-backup-v2",
     "source_sha256": {
       "levels.asm": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e",
-      "search.asm": "638fa6a752086dcf447056442e0c92b9073ceefdc42e1f33faea58eae7bababa"
+      "search.asm": "a679c03db4f3354b44634d9f77d1994443181665de8e51ce40184dc278c15dd2"
     },
     "stop_reasons": {
       "1": "deadline",
@@ -183,32 +184,32 @@
       "sha256": "e3b92424fe446c02f56ba8470eb47c3a440896494b274c1a96b2c71ef97b9d6e"
     },
     "BUILDING.md": {
-      "bytes": 3851,
-      "sha256": "d9f5d9f6c244dc9611a3fae03e40e92150d0e5a6eb7634ded219a9e519c2d35a"
+      "bytes": 5766,
+      "sha256": "8ee851e529cfd105765f9734f2343d08d05bb528cf928273f2f8acb074e07b36"
     },
     "LOADING.md": {
       "bytes": 504,
       "sha256": "0676201298e7e895ac00a6533c073df92d9ab516b9ad0cd5a32e5364376e5cab"
     },
     "MINIAZ.p": {
-      "bytes": 9990,
-      "sha256": "6267616df0f6e3fb0528231e028cd0c92a5c944250ae8bbcb7b099b8a37f6827"
+      "bytes": 10016,
+      "sha256": "e168ec8b842d1f832e1baf865078b7075995441924c136c1864fa8c0184f1e67"
     },
     "MINIAZ.wav": {
-      "bytes": 23721608,
-      "sha256": "f2d98db2dafdc2088513146d523a1fff615869537cd462aa1c18604e025c9ce3"
+      "bytes": 23862540,
+      "sha256": "224336b144007535d2412aa4f5010324292a627c444443426b71c36f3fafd176"
     },
     "PLAYING.md": {
-      "bytes": 4616,
-      "sha256": "d149bfc1b8d1bcb622d815e4d6e331f7925f03aea7062e04b936de891ee30059"
+      "bytes": 3935,
+      "sha256": "4aff2f4772d0acac8e7c70e3be589b8ac03db380f653712899a59ebb4c7e0706"
     },
     "README.md": {
-      "bytes": 5565,
-      "sha256": "e7d084c509d28653163e497bd0a92672703c26de5e4dc990fdb5cb4db9eae775"
+      "bytes": 5359,
+      "sha256": "60bd2a70550e56f50e1ec9f137645a6945ffef87b1b3baa83a69f5f192abdb20"
     },
     "REFERENCES.md": {
-      "bytes": 7372,
-      "sha256": "5766a40f99319884af01c05aab8084cc8e14291aaa53f826bebfa1daf36a8e54"
+      "bytes": 7342,
+      "sha256": "e89fe23b3ea337be75a895e8d4b445629fb9eb927113715b7227c7a0e3127954"
     },
     "src/basic_compaction.py": {
       "bytes": 1958,
@@ -219,8 +220,8 @@
       "sha256": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92"
     },
     "src/build_native.py": {
-      "bytes": 5249,
-      "sha256": "3f348ee0dc3429b5b1e39c16d4f6d637f488d65633e796f312e2a1caeb1398cb"
+      "bytes": 5615,
+      "sha256": "0c26e5a1a8f23f7ce11665aa647ec84fb659cd65c3c6c782e7894705f1fbfb42"
     },
     "src/build_p.py": {
       "bytes": 2145,
@@ -243,16 +244,16 @@
       "sha256": "03dc1ca24dd74327ad616eb4e81445eecdd3ada8dc8f1682980239e4b19824e7"
     },
     "src/level_config.json": {
-      "bytes": 1543,
-      "sha256": "e18e3f0e2082f180b955c182dfdf7b8a1333556fc6df5d32c7994b6d9abf8ba4"
+      "bytes": 1975,
+      "sha256": "794eb0963c65034933e59e048bd0219a745d9c4326a8bc633f90a4cd80ff5f67"
     },
     "src/levels.asm": {
       "bytes": 3004,
       "sha256": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e"
     },
     "src/model.inc": {
-      "bytes": 6356,
-      "sha256": "74bed6ce51a012420e39f9165e653733ea200f8d49a1d62fac7702cce3cb751d"
+      "bytes": 6362,
+      "sha256": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff"
     },
     "src/platform.inc": {
       "bytes": 340,
@@ -267,8 +268,8 @@
       "sha256": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b"
     },
     "src/search.asm": {
-      "bytes": 20464,
-      "sha256": "638fa6a752086dcf447056442e0c92b9073ceefdc42e1f33faea58eae7bababa"
+      "bytes": 22031,
+      "sha256": "a679c03db4f3354b44634d9f77d1994443181665de8e51ce40184dc278c15dd2"
     },
     "src/search_v2_params.inc": {
       "bytes": 378,
@@ -287,113 +288,211 @@
       "sha256": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714"
     },
     "src/widening.asm": {
-      "bytes": 3693,
-      "sha256": "5bf1126cd6930cbe41ce25174aaec2505dc8772b09694f147f15d4336b3fed9b"
+      "bytes": 3788,
+      "sha256": "ac7daa10f50909bfb070b8db0fab57b622579056fb5c94e9befca4a84eebf0c0"
     }
   },
   "image": {
-    "bytes": 9990,
+    "bytes": 10016,
     "path": "MINIAZ.p",
-    "sha256": "6267616df0f6e3fb0528231e028cd0c92a5c944250ae8bbcb7b099b8a37f6827"
+    "sha256": "e168ec8b842d1f832e1baf865078b7075995441924c136c1864fa8c0184f1e67"
   },
   "model": {
-    "bytes": 1858,
+    "bytes": 1781,
     "canonical_source": "src/model.inc",
-    "provenance": "The deployment weights are a host policy/value self-play continuation of the original Stockfish-guided, quantization-aware teacher-distilled model and its material-focused refinement, not a pure self-play-from-scratch AlphaZero model. In a finite native comparison against the initial model, the selected MID model scored 2 wins, 5 draws and 1 loss, while LAST scored 1 win, 4 draws and 3 losses, over eight completed games each at 128 simulations with book and noise disabled and four color-swapped starts. These results do not establish Elo or general strength superiority. The known Black tactical counterexample remains.",
-    "sha256": "74285621189a68d72e23831d7adc009fe0bf215371651555e7909f2eecbbf976"
+    "direction_heads": [
+      133,
+      148
+    ],
+    "format": "ZPV1-v3",
+    "hidden": 4,
+    "hidden_region": [
+      28037,
+      4
+    ],
+    "implicit_suffix_ones": 173,
+    "inputs": 784,
+    "outputs": 149,
+    "physical_outputs": {
+      "heads_0_132": [
+        27904,
+        133
+      ],
+      "heads_133_148": [
+        28656,
+        16
+      ]
+    },
+    "provenance": "The deployment weights combine the earlier Stockfish-teacher imitation and retained policy/value self-play lineage with quantization-aware distillation from Leela Chess Zero (LC0 0.32.1, BT3 network). The final 784/4/149 student learns legal-move search-visit preferences and White-relative values from the external teacher.",
+    "sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+    "stored_lut_bytes": 83,
+    "value_head": 132
   },
   "native": {
-    "bytes": 8939,
-    "sha256": "63a979987a3bf4534e292698891b167f85fb9796f9d02123f5953b99dca7e58c"
+    "bytes": 8965,
+    "sha256": "ec37c835071383ba01e65aebe53bae9e0a6c4431aa4871c898686bd2937ff280"
   },
   "qualification": {
-    "complete": true,
-    "fresh_readback_sha256": "f86abfdb0d09b2e7a6fa7fa5ccf436af8a02324c08522d2c2b3c5ff54f386398",
-    "phases": {
-      "book": "PASS",
-      "game": "PASS",
-      "highlevels": "PASS",
-      "keyboard": "PASS",
-      "nmi": "PASS",
-      "preflight": "PASS",
-      "selection": "PASS",
-      "semantic": "PASS",
-      "timing": "PASS"
-    },
-    "readback_sha256": "f86abfdb0d09b2e7a6fa7fa5ccf436af8a02324c08522d2c2b3c5ff54f386398",
-    "runtime_timer_passed": true,
-    "static_display_restart_passed": true,
-    "statistics_ui_passed": true
+    "approval_sha256": "b540d2a5d1f27dad380bd38191c0fcf70762340c0f83029bd1b06aba26637d23",
+    "evidence": [
+      {
+        "sha256": "8af3de6d846618b537a6ed1420dd818cc7676a6160fef67eefd365721bc5804a"
+      },
+      {
+        "sha256": "9b4074c704496d96f21f0dd0f62060aafe5beb3f78325fcfa31ef7b8e8ec0f5c"
+      },
+      {
+        "sha256": "5bf24fd0b886b24969797ee0801a6351aac6379b16c3ee62a368ce4c54fd46f4"
+      },
+      {
+        "sha256": "0f155e0e3a8eea42272bf97a9a46069ecdfa52fb34023572359963bba3798600"
+      },
+      {
+        "sha256": "21e73b9394651ad72f822f533c66de1fff54a1cd920d02aa0c444d45f83c8da1"
+      },
+      {
+        "sha256": "541ba3e8e592b4d457ba6defafddde6e3e5cee48fb7bada0e34910ce1107710d"
+      },
+      {
+        "sha256": "29ccf6fbbe4e9309a0b331573a345b5ae97c4c3a662abba9ad3aeaff71de15e3"
+      },
+      {
+        "sha256": "63db50fa8ddfa8106bb8b122f2a789a845a84ecf61f67519809ee15110170ad7"
+      },
+      {
+        "sha256": "7a54b67bdf047daeddca392d3e11827f44cb356fd61f8ae558b9770a92476aa4"
+      },
+      {
+        "sha256": "9c1ef6e9b467400e460e28b719ada4085c48d7a6c156012fda37fae9286d5861"
+      },
+      {
+        "sha256": "cef35b763a1d53b6e07a6e2c0c655b935b168226b5d4836483d4639a283c57fb"
+      },
+      {
+        "sha256": "e999230ba9e8145cbf844ce73a82d3d7f2abe841d859157ee980d375b37e3ee6"
+      },
+      {
+        "sha256": "4a1610bb83801eea0c80ce0d67ea97ff5ea270bcfd9a867cee22cb624cd5774e"
+      },
+      {
+        "sha256": "0e1ffbed22db33110372fe5ad5e68b712ee74563a916d35ed91aa280235168e9"
+      },
+      {
+        "sha256": "da94468967028f6f54847c38845ede8b195b715aa7e86a42a64edbea9e924724"
+      },
+      {
+        "sha256": "bee7362c42e405f19bd2ea5938db4152fef27c9ac0d74d8f809aa1acc6fd91b9"
+      },
+      {
+        "sha256": "8e34198df67648cd516c5b3ac42ada7dae620a301fef23131ad23d9bf54b10cb"
+      },
+      {
+        "sha256": "3c5d67dbcce7edc79e97bbe7e6572b1705c41d5a7393f7d5af8ee0ebf093ed04"
+      }
+    ],
+    "full_nine_phase_claim": false,
+    "passed": true,
+    "public_approval": true,
+    "qualification_scope": [
+      "Final LC0-distilled1781-byte149-output integer model; original learned state restored, fresh Adam,900-second four-active-CPU-thread QAT;5120 genuine LC0/BT3 search-visit/WDL labels; independent full-data scalar/Torch metrics and all raw teacher logs checked. Reused regression positions, not fresh validation; no general strength or Elo claim.",
+      "Final assembled Z80 component checks:80 independent numeric/cache/make-undo cases and six fixed-work search cases. Separate selected-model CPU gates cover52 numeric/cache vectors,168 joint logits,13 complete legal-move sets,16 searches and six malformed-format controls.",
+      "Final production P original-ROM doScanLine/NMI:14 exact book/search keyboard states, immediate book commit, one-halfmove Enter, unchanged board/inverse display/fullmove columns, invalid input, levels, idle, Undo and restart. Additional unequal actual SIM/NN counters and displayed depth. Positive every-opcode stack margins; no FRAMES write or host tick injection.",
+      "All15 declared final-byte timing cases: startL1..9 and checkedL1..6; low-level nominal20/40/60/120/180/360 seconds with20percent tolerance. High levels continue the same initialized TREE from actual B6 prefix to2/4/8 times completed B6. Not the historical60-case suite.",
+      "Complete independent original-ROM keyboard game: 58 plies, result 0-1, termination CHECKMATE, 1 rollback, 64 saved board/inverse/history checkpoints; positive minimum observed opcode gap. Finite functional evidence, not playing-strength proof.",
+      "Offline Python-S source-only and independently ZIP-extracted-source-only rebuilds with forbidden-training-import guard; exact qualified P/native/model bytes. Final44.1kHz mono16bit WAV decoded by two implementations, truncated-audio controls; no physical ZX81/EAR loading or remote upload.",
+      "Full engine/UI/rules/search capacities preserved:784/4/149,256x16-byte tree,maxply15,65535 simulation ceiling; compact optimized direction classifier included. Public tree contains20 exact build inputs and fixed deployment weights, no teacher/training/checkpoints/ROMs/tool executables."
+    ]
   },
-  "qualification_level_config_sha256": "d5492cf07d28e4d812883781f7669bdffbfb4832f50721ca8119a7c3658f7beb",
+  "qualification_level_config_sha256": "5955ae49fb512d7544c3b4ae4c8e643cbebf2f74c83e7cb871ff73ad03204087",
+  "qualified_source_files": {
+    "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
+    "book.asm": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92",
+    "build_native.py": "0c26e5a1a8f23f7ce11665aa647ec84fb659cd65c3c6c782e7894705f1fbfb42",
+    "build_p.py": "90668f440260b925ff73372c298e94f7c9a3f03c7bb4a87d8065375d5f1c1f45",
+    "continuation.asm": "4e89b160ec9bc934094adfbe4055e2ad27f5a4554f14122ab3c33d970520398c",
+    "core.asm": "77d21639b6d3f106cef839c0630e06dbc64b9c20b77fc13ed29f4b6676fcf77d",
+    "display_layout.py": "fcfc61cbec4961313a6fe1b71adca66b100b5c3d93911b4d1489fd072adfbffb",
+    "engine.asm": "d2e351a8a8ec5ff60712363a60d35750228631ffd07195ab370f9225e932ff3c",
+    "input.asm": "03dc1ca24dd74327ad616eb4e81445eecdd3ada8dc8f1682980239e4b19824e7",
+    "level_config.json": "5955ae49fb512d7544c3b4ae4c8e643cbebf2f74c83e7cb871ff73ad03204087",
+    "levels.asm": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e",
+    "model.inc": "7a93d215ab269baaeac4502fd722c92e28216c8a8b3c2185868330e478179bb9",
+    "platform.inc": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a",
+    "render.asm": "db5e417310c4c1c5674361d6bff64aa664152c6eb4084c26d714725b11172ff0",
+    "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
+    "search.asm": "a679c03db4f3354b44634d9f77d1994443181665de8e51ce40184dc278c15dd2",
+    "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
+    "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
+    "ui.bas": "72697df98c48ff37335399a4f7fa24a1d0191f40bcb3bce273e12f36797d39ef",
+    "video.asm": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714",
+    "widening.asm": "ac7daa10f50909bfb070b8db0fab57b622579056fb5c94e9befca4a84eebf0c0"
+  },
   "reproducible_public_only_build": true,
   "schema": "zx81-mini-az-release-v2",
   "source_files": {
     "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
     "book.asm": "108622410fbd947f4c2a7c46e8173da76ce863c8db285548a566ff14922e1e92",
-    "build_native.py": "3f348ee0dc3429b5b1e39c16d4f6d637f488d65633e796f312e2a1caeb1398cb",
+    "build_native.py": "0c26e5a1a8f23f7ce11665aa647ec84fb659cd65c3c6c782e7894705f1fbfb42",
     "build_p.py": "90668f440260b925ff73372c298e94f7c9a3f03c7bb4a87d8065375d5f1c1f45",
     "continuation.asm": "4e89b160ec9bc934094adfbe4055e2ad27f5a4554f14122ab3c33d970520398c",
     "core.asm": "77d21639b6d3f106cef839c0630e06dbc64b9c20b77fc13ed29f4b6676fcf77d",
     "display_layout.py": "fcfc61cbec4961313a6fe1b71adca66b100b5c3d93911b4d1489fd072adfbffb",
     "input.asm": "03dc1ca24dd74327ad616eb4e81445eecdd3ada8dc8f1682980239e4b19824e7",
-    "level_config.json": "e18e3f0e2082f180b955c182dfdf7b8a1333556fc6df5d32c7994b6d9abf8ba4",
+    "level_config.json": "794eb0963c65034933e59e048bd0219a745d9c4326a8bc633f90a4cd80ff5f67",
     "levels.asm": "de388a0946cfc882bf2dcb186f4dc0a24354517fdd932a7e3f17e9aa4696209e",
-    "model.inc": "74bed6ce51a012420e39f9165e653733ea200f8d49a1d62fac7702cce3cb751d",
+    "model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
     "platform.inc": "7dd2bfd4a81a3cdf8da85fed1d22d68a7e27609fd77b9395706f0a4555d3ac6a",
     "render.asm": "db5e417310c4c1c5674361d6bff64aa664152c6eb4084c26d714725b11172ff0",
     "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
-    "search.asm": "638fa6a752086dcf447056442e0c92b9073ceefdc42e1f33faea58eae7bababa",
+    "search.asm": "a679c03db4f3354b44634d9f77d1994443181665de8e51ce40184dc278c15dd2",
     "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
     "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
     "ui.bas": "72697df98c48ff37335399a4f7fa24a1d0191f40bcb3bce273e12f36797d39ef",
     "video.asm": "182edfdead0f6a6e3edf8658e9f3ce43995df75f3a24553cd56009879ae5b714",
-    "widening.asm": "5bf1126cd6930cbe41ce25174aaec2505dc8772b09694f147f15d4336b3fed9b"
+    "widening.asm": "ac7daa10f50909bfb070b8db0fab57b622579056fb5c94e9befca4a84eebf0c0"
   },
   "third_party_roms_or_tools_included": false,
   "training_provenance": {
-    "completed_games": 5097,
-    "discarded_optimizer_updates": 2,
-    "eligibility_limitation": "Producer logs aggregate mask count, not per-sample masks; completed-game availability is independently bounded by real terminal move timestamps",
-    "eligibility_timing_ambiguities": 425,
-    "first_release_qualification": {
-      "complete": false,
-      "pass_count": 7,
-      "scope": "first release only; selected selfplay model requires all nine PASS",
-      "skipped_by_user": [
-        "timing",
-        "highlevels"
-      ]
+    "active_cpu_threads": 4,
+    "checkpoint_selection": "TRAIN loss only; selected export, not last optimizer state",
+    "completed_updates": 190612,
+    "fresh_validation_positions": false,
+    "lineage": "The deployment weights combine the earlier Stockfish-teacher imitation and retained policy/value self-play lineage with quantization-aware distillation from Leela Chess Zero (LC0 0.32.1, BT3 network). The final 784/4/149 student learns legal-move search-visit preferences and White-relative values from the external teacher.",
+    "phase_rows": {
+      "HELDOUT": {
+        "endgame": 356,
+        "middlegame": 357,
+        "opening": 311
+      },
+      "TRAIN": {
+        "endgame": 1365,
+        "middlegame": 1365,
+        "opening": 1366
+      }
     },
-    "first_release_readiness": {
-      "model_sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968",
-      "native_sha256": "31543aba0868a80e0f82fcffd5bf590f7a6b4e48c958218ff5da9e4a408264c7",
-      "readiness_sha256": "9b9ca175320753eba1c8408946adb5585a8dd7e5803482edd6c39f7955aef242",
-      "release_sha256": "6de4f32a043b9706b977a1a0e6da7d48f5c01c895708946660a133b90c73ba71",
-      "zip_sha256": "b73e0f3ea9bd6b499a74da2571dd0cd569ff03b9d3666b5ca43205af60554348"
-    },
-    "heldout_feature_disjoint_claim": false,
-    "initial_model_sha256": "b62eddd7018f1516cee1379e2e483f2a0af98e4a428530db7c84707f0a86d968",
-    "last_model_sha256": "5bb6c40807efb3c951bae4aa582129223cff3840f0ece759e103800807e4f43f",
-    "last_persisted_optimizer_updates": 15804,
-    "method": "host policy/value self-play continuation",
-    "migration_attestation_sha256": "f998102a2978534a16bfbbeee01b09be950e306fb7c124bcbb329767d562cea6",
-    "mode": "PRODUCTION_HOST_SELFPLAY",
-    "moves": 906226,
-    "native_search_parity": false,
-    "persisted_value_bearing_updates": 15799,
     "playing_strength_claim": false,
-    "producer_sha256": "ff38b9cb6f63ad5e72cb9a1fd31b4d626b92826ba784097357e79d3d0139f0d0",
-    "production_auditor_sha256": "d455020578248fd636e4bbaced6c517b392098202a323027626511c818c83d6b",
-    "results_sha256": "cd2f0e84ba5fb61ed196b93c6a6000b706b88c7e1fac38cbd5fcbbf6acb12738",
-    "selected_checkpoint_sha256": "d0c09e6fd8ab76cc3e4f536f294bfd4a6e4719e2af7a61366dce3a414cf687a5",
-    "selected_generation_id": "s1-u8584-1796798769603772600",
-    "selected_generation_optimizer_step": 8584,
-    "selected_model_sha256": "74285621189a68d72e23831d7adc009fe0bf215371651555e7909f2eecbbf976",
-    "selection_record_sha256": "2b4a0ffb55654263b9bd20c0d66dd0d860bdcf75d841d11ec448009863890927",
-    "selection_scope": "Append-only parent selection after completed production audit; no audit replay claimed",
-    "train_heldout_feature_overlap": 874,
-    "training_audit_sha256": "28e84d0eb152bf47dd2b629d4870043fa163c363b206fc8167fac1dcab9b3fe8"
+    "pure_alphazero": false,
+    "qat_seconds": 900.002249400015,
+    "rows": 5120,
+    "selected_model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
+    "selected_update": 24000,
+    "split_rows": {
+      "HELDOUT": 1024,
+      "TRAIN": 4096
+    },
+    "teacher": {
+      "backend": "cuda-fp16",
+      "engine": "Leela Chess Zero",
+      "engine_version": "0.32.1",
+      "executable_sha256": "d4307fedd9fe6de9b0d15b2e6efc27c747a563c9c1f201bfb2a04d2aa773cd56",
+      "minibatch_size": 16,
+      "network": "BT3-768x15x24h-swa-2790000",
+      "network_sha256": "e3067757d1fc2dfc66947b21d15ace0cedf4c54254fc1de83d77c378a3e8b8e1",
+      "policy_target": "completed child search visits N; excludes in-flight work",
+      "requested_visits": 256,
+      "search_threads": 4
+    },
+    "validation_scope": "Reused-position regression heldout; new teacher labels, not fresh validation positions"
   },
   "training_software_included": false
 }

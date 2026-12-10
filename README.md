@@ -2,12 +2,15 @@
 
 Neural-network chess for the Sinclair ZX81 with a 16 KiB RAM expansion.
 
-Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Carlo tree search. The policy supplies move preferences; the value output evaluates positions. The deployment weights are a host policy/value self-play continuation of the original Stockfish-guided, quantization-aware teacher-distilled model and its material-focused refinement, not a pure self-play-from-scratch AlphaZero model. In a finite native comparison against the initial model, the selected MID model scored 2 wins, 5 draws and 1 loss, while LAST scored 1 win, 4 draws and 3 losses, over eight completed games each at 128 simulations with book and noise disabled and four color-swapped starts. These results do not establish Elo or general strength superiority. The known Black tactical counterexample remains. The selected deployment generation is s1-u8584-1796798769603772600 at optimizer step 8584. The completed production run retained 15804 optimizer updates, 5097 completed games and 906226 recorded moves. Initial, selected and last model identities are recorded separately in RELEASE.json. Host self-play training does not establish native-search parity or improved playing strength. A BASIC frontend provides the board and controls, with the chess engine implemented in embedded Z80 assembly.
+Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Carlo tree search. The policy supplies move preferences; the value output evaluates positions. The deployment weights combine the earlier Stockfish-teacher imitation and retained policy/value self-play lineage with quantization-aware distillation from Leela Chess Zero (LC0 0.32.1, BT3 network). The final 784/4/149 student learns legal-move search-visit preferences and White-relative values from the external teacher. A BASIC frontend provides the board and controls, with the chess engine implemented in embedded Z80 assembly.
 
 ## Engine
 
-- Integer neural network with 784 inputs, 4 hidden units and 133 outputs.
-- Fixed deployment model occupying 1,858 bytes, with ternary input weights.
+- Integer neural network with 784 inputs, 4 hidden units and 149 outputs.
+- Fixed ZPV1 version-3 deployment model occupying 1,781 bytes, with ternary input weights and an 83-byte stored exponential LUT followed by 173 implicit ones.
+- Factorized from/to/promotion policy plus 16 learned direction terms (heads 133–148); head 132 is the White-relative value.
+- Compact geometric direction classification: direct ray recognition and a bounded four-entry knight lookup, without an additional mutable buffer.
+- Native output storage preserves heads 0–132 at `0x6D00`, adds direction heads at `0x6FF0`, and keeps four hidden activations at `0x6D85`.
 - Sparse board features and NNUE-inspired incremental accumulator updates.
 - PUCT search with a 256-node tree, 16 bytes per node, a depth cap of 15 plies and a simulation cap of 65,535 per search.
 - Progressive widening of policy-ranked legal moves at nonroot nodes not in check: `min(legal_count, 2 + floor(node_visits / 4))`. Root and checked nodes eagerly admit the complete legal list when capacity permits. Priors use the complete legal-list denominator; incomplete-child coverage stays explicit.
@@ -39,7 +42,7 @@ Tactical continuations use the neural value, with no static stand-pat while in c
 
 Nine levels control real search work. Levels 1–6 have nominal whole-turn targets of **20, 40, 60, 120, 180 and 360 seconds**. On a normal computer turn (command 11), a book miss starts a real ROM FRAMES low-15-bit clock. The deadline is checked only after a complete simulation backup, never halfway through a simulation. Book replies remain immediate.
 
-Levels 7–9 first perform the same 360-second level-6 prefix for the same position, capture its actual completed simulation count **B6**, then continue the **same initialized tree** to 2×, 4× or 8× B6, capped at 65,535 simulations. These are completed-simulation multipliers, not thinking-time multipliers. Reaching the simulation cap before a timed deadline is a timing failure, not a successful short timed search.
+Levels 7–9 first perform the same 360-second level-6 prefix for the same position, capture its actual completed simulation count **B6**, then continue the **same initialized tree** to 2×, 4× or 8× B6, capped at 65,535 simulations. These are completed-simulation multipliers, not thinking-time multipliers. The same 256-node tree, 15-ply depth bound and neural evaluator apply at every level.
 
 Manual native command 3 retains explicit fixed-count operation. Command 6 returns only manual seeds 32/64/96/192/288/576 (higher levels 1152/2304/4608); these query values are neither the timed turn's completed count nor actual B6.
 

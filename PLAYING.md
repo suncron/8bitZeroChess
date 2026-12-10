@@ -1,6 +1,6 @@
 # Playing ZX81 Mini-AZ
 
-The deployment weights are a host policy/value self-play continuation of the original Stockfish-guided, quantization-aware teacher-distilled model and its material-focused refinement, not a pure self-play-from-scratch AlphaZero model. In a finite native comparison against the initial model, the selected MID model scored 2 wins, 5 draws and 1 loss, while LAST scored 1 win, 4 draws and 3 losses, over eight completed games each at 128 simulations with book and noise disabled and four color-swapped starts. These results do not establish Elo or general strength superiority. The known Black tactical counterexample remains. The selected deployment generation is s1-u8584-1796798769603772600 at optimizer step 8584. The completed production run retained 15804 optimizer updates, 5097 completed games and 906226 recorded moves. Initial, selected and last model identities are recorded separately in RELEASE.json. Host self-play training does not establish native-search parity or improved playing strength.
+The deployment weights combine the earlier Stockfish-teacher imitation and retained policy/value self-play lineage with quantization-aware distillation from Leela Chess Zero (LC0 0.32.1, BT3 network). The final 784/4/149 student learns legal-move search-visit preferences and White-relative values from the external teacher.
 
 For loading instructions, see [LOADING.md](LOADING.md).
 
