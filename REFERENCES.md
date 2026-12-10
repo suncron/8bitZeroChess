@@ -5,18 +5,16 @@
 - **Policy/value network and MCTS:** Silver et al., *Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm* (2017), describe learned move priors and position values guiding Monte Carlo tree search.[1] Mini-AZ uses a compact integer policy/value network and bounded Z80 PUCT search.
 - **Incremental integer inference:** the Stockfish NNUE documentation describes sparse features, incrementally updated affine accumulators, quantization and clipped ReLU.[2] Mini-AZ updates raw board accumulators, adds position metadata and clips its four hidden activations to `0..31`.
 - **Terminal win/loss propagation:** Winands, Björnsson and Saito, *Monte-Carlo Tree Search Solver* (2008), describe propagating proven outcomes separately from sampled evaluations.[4] Mini-AZ propagates generated checkmates and complete-child win/loss proofs through its search tree.
-- **Deployment-model lineage:** The deployment weights combine the earlier Stockfish-teacher imitation and retained policy/value self-play lineage with quantization-aware distillation from Leela Chess Zero (LC0 0.32.1, BT3 network). The final 784/4/149 student learns legal-move search-visit preferences and White-relative values from the external teacher.
-- **External teacher distillation:** Hinton, Vinyals and Dean describe transferring knowledge from a teacher to a smaller student.[12] Leela Chess Zero 0.32.1 with the BT3 network supplies actual completed child-search visit distributions and White-relative value targets for Mini-AZ; the LC0 program and teacher network are external training tools, not part of the ZX81 program.[19][20]
-- **Progressive unpruning:** Chaslot et al., *Progressive Strategies for Monte-Carlo Tree Search* (2008), describe gradually restoring search alternatives.[16] Mini-AZ admits additional policy-ranked legal children on revisits; its integer schedule `2 + floor(visits/4)`, capped by the legal count and available space, is a local engineering choice. Existing priors stay normalized against the complete legal list.
-- **Tactical leaf continuation:** Stockfish's quiescence search illustrates extending tactical positions rather than immediately using a static estimate.[17] Mini-AZ implements its own bounded, iterative NN-evaluated continuation, with legal-list-order traversal, captures, en passant, all promotions and all legal evasions eligible in check. Its shared eight-edge allowance and 15-ply total bound can leave continuations unfinished; these returns are estimates and do not produce theorem flags.
-- **Selectivity and proof scope:** Coulom discusses selectivity and backup in Monte-Carlo search.[18] Mini-AZ distinguishes incomplete child coverage from a complete legal set: one proven losing child can establish a winning action, but universal loss propagation requires every legal reply. Neural predictions and resource-cutoff estimates are not exact game-theoretic bounds.
+- **Progressive unpruning:** Chaslot et al., *Progressive Strategies for Monte-Carlo Tree Search* (2008), describe gradually restoring search alternatives.[14] Mini-AZ admits additional policy-ranked legal children on revisits; its integer schedule `2 + floor(visits/4)`, capped by the legal count and available space, is a local engineering choice. Existing priors stay normalized against the complete legal list.
+- **Tactical leaf continuation:** Stockfish's quiescence search illustrates extending tactical positions rather than immediately using a static estimate.[15] Mini-AZ implements its own bounded, iterative NN-evaluated continuation, with legal-list-order traversal, captures, en passant, all promotions and all legal evasions eligible in check. Its shared eight-edge allowance and 15-ply total bound can leave continuations unfinished; these returns are estimates and do not produce theorem flags.
+- **Selectivity and proof scope:** Coulom discusses selectivity and backup in Monte-Carlo search.[16] Mini-AZ distinguishes incomplete child coverage from a complete legal set: one proven losing child can establish a winning action, but universal loss propagation requires every legal reply. Neural predictions and resource-cutoff estimates are not exact game-theoretic bounds.
 
 Factorized from/to/promotion policy heads and 16 learned direction terms, ternary input weights, integer PUCT/FPU arithmetic, the ZPV1 version-3 format, compact make/unmake records and the opening table are Mini-AZ implementation choices. The raw network value is White-relative; the search uses side-to-move values.
 
 ## Move generation and attack detection
 
-- **Piece-specific steps and rays:** Peter Jennings' original KIM-1 Microchess material describes single-step and sliding move traversal. Mini-AZ retains its own 0x88 occupancy board and complete special-move rules; it uses short movement-direction lists rather than testing every destination square.[14]
-- **Target-centric attack inquiry:** Dan and Kathe Spracklen's *Sargon* (1978) describes finding attackers by scanning outward from the queried square. Mini-AZ uses that direction of inquiry for a boolean king-safety test while retaining its own legality and state-restoration paths.[15]
+- **Piece-specific steps and rays:** Peter Jennings' original KIM-1 Microchess material describes single-step and sliding move traversal. Mini-AZ retains its own 0x88 occupancy board and complete special-move rules; it uses short movement-direction lists rather than testing every destination square.[12]
+- **Target-centric attack inquiry:** Dan and Kathe Spracklen's *Sargon* (1978) describes finding attackers by scanning outward from the queried square. Mini-AZ uses that direction of inquiry for a boolean king-safety test while retaining its own legality and state-restoration paths.[13]
 
 ## Rules and platform
 
@@ -44,12 +42,8 @@ Factorized from/to/promotion policy heads and 16 learned direction terms, ternar
 [9] https://users.ece.cmu.edu/~koopman/lfsr/8.txt — Philip Koopman: 8-bit maximal-length LFSR feedback terms
 [10] https://zx81stuff.org.uk/zx81/tapeutils/overview.html — Simon Holdsworth: ZX81 Tape Utilities
 [11] https://github.com/mcleod-ideafix/zx81putil — ZX81 P-file / WAV conversion utility
-[12] https://arxiv.org/abs/1503.02531 — Hinton, Vinyals and Dean (2015): Distilling the Knowledge in a Neural Network
-[13] https://stockfishchess.org/ — Stockfish chess engine
-[14] https://benlo.com/microchess/Kim-1Microchess.html — Peter Jennings: original KIM-1 Microchess manuals and listing
-[15] https://raw.githubusercontent.com/billforsternz/retro-sargon/fc5b6a51bd43b2c50411844608294a2a3dab722f/stages/sargon1.asm — Dan and Kathe Spracklen: Sargon (1978), modern reconstruction of the published book listing, fixed commit
-[16] https://cris.maastrichtuniversity.nl/en/publications/progressive-strategies-for-monte-carlo-tree-search — Chaslot et al.: Progressive Strategies for Monte-Carlo Tree Search
-[17] https://raw.githubusercontent.com/official-stockfish/Stockfish/4b89b17c5e566a946af4cb00b3ab149313214cc8/src/search.cpp — Stockfish: qsearch implementation, fixed source revision
-[18] https://remi-coulom.fr/CG2006/CG2006.pdf — Rémi Coulom: Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search
-[19] https://github.com/LeelaChessZero/lc0/releases/tag/v0.32.1 — Leela Chess Zero: official LC0 0.32.1 release
-[20] https://lczero.org/play/networks/bestnets/ — Leela Chess Zero: best networks and BT-series network information
+[12] https://benlo.com/microchess/Kim-1Microchess.html — Peter Jennings: original KIM-1 Microchess manuals and listing
+[13] https://raw.githubusercontent.com/billforsternz/retro-sargon/fc5b6a51bd43b2c50411844608294a2a3dab722f/stages/sargon1.asm — Dan and Kathe Spracklen: Sargon (1978), modern reconstruction of the published book listing, fixed commit
+[14] https://cris.maastrichtuniversity.nl/en/publications/progressive-strategies-for-monte-carlo-tree-search — Chaslot et al.: Progressive Strategies for Monte-Carlo Tree Search
+[15] https://raw.githubusercontent.com/official-stockfish/Stockfish/4b89b17c5e566a946af4cb00b3ab149313214cc8/src/search.cpp — Stockfish: qsearch implementation, fixed source revision
+[16] https://remi-coulom.fr/CG2006/CG2006.pdf — Rémi Coulom: Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search

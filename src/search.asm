@@ -248,9 +248,18 @@ n_dot:
     OR A
     JR Z,n_mulend
 n_mul:
-    ADD HL,DE
+    ; Peel the odd term, then add a doubled signed coefficient B/2 times.
+    SRL A
+    JR NC,n_mulpaired
+    ADD HL,DE ; ADD HL preserves the zero flag from SRL A.
+n_mulpaired:
+    LD B,A
+    JR Z,n_mulend
+    SLA E
+    RL D
 n_mulcheck:
-    DJNZ n_mul
+    ADD HL,DE
+    DJNZ n_mulcheck
 n_mulend:
     LD A,C
     CP 0x89

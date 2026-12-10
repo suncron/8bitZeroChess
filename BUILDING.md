@@ -56,13 +56,9 @@ src/level_config.json
 
 Generated outputs include `engine.asm`, `engine.bin`, `engine.map`, `engine.lst`, `engine.labels.json`, `native-build.json`, `MINIAZ.bas`, `MINIAZ.p`, `p-build.json` and the temporary insertion file `temp.q`. `MINIAZ.bas` contains a REM placeholder: tokenizing it alone is **not** a substitute for the complete build.
 
-## Deployment model and lineage
+## Deployment model
 
-The deployment weights combine the earlier Stockfish-teacher imitation and retained policy/value self-play lineage with quantization-aware distillation from Leela Chess Zero (LC0 0.32.1, BT3 network). The final 784/4/149 student learns legal-move search-visit preferences and White-relative values from the external teacher.
-
-The fixed export was selected at update 24,000 from 190,612 completed updates during 900 seconds of quantization-aware training using four active CPU threads. The teacher supplied 5,120 labeled positions: 4,096 TRAIN and 1,024 HELDOUT. Positions were reused from the earlier position corpus, with disjoint games and encoded features between splits; the heldout is a regression set, not fresh validation. Teacher policies use completed child search visits, excluding in-flight work, with 256 requested visits, four search threads, the `cuda-fp16` backend and minibatch size 16. The deployment model is the selected checkpoint, not the last optimizer state.
-
-`RELEASE.json` binds the export, teacher executable/network identities and final qualification scope. This package makes no Elo or general playing-strength improvement claim. Qualification is finite software observation, not physical-hardware or EAR-path certification. Neither the teacher nor training packages are required to rebuild the fixed program.
+The package supplies a fixed 1,781-byte integer policy/value model in `src/model.inc`. Rebuilding uses those exact bytes; no model-generation step or machine-learning framework is required. `RELEASE.json` records its format, payload hash and final program identities.
 
 ## Check the result
 
@@ -76,4 +72,32 @@ cmp MINIAZ.p ../MINIAZ.p
 Identical files must produce identical hashes, and `cmp` must exit successfully without output. `p-build.json` records the generated P-file hash, byte count and parsed model-payload hash; `native-build.json` records the native hash, addresses and source bindings. The expected model-payload hash is recorded in `RELEASE.json`; it is distinct from the hash of the textual include.
 
 `RELEASE.json` records the supplied program, native image, model and cassette-audio identities. Model head 132 and API byte 21 use a White-relative value; the search converts fresh Black evaluations to the side-to-move perspective.
-The 149 heads comprise the existing from/to/promotion policy factors, White-relative value at head 132 and 16 direction terms at heads 133–148. Outputs 0–132 remain at `0x6D00`; directions are stored separately at `0x6FF0`; hidden activations remain at `0x6D85`. The V3 compression stores 83 LUT bytes and reconstructs the remaining 173 entries as ones. The same complete rules, UI, tactical continuation, progressive widening and Timer-V2 controller accompany the LC0-distilled model.
+The 149 heads comprise the existing from/to/promotion policy factors, White-relative value at head 132 and 16 direction terms at heads 133–148. Outputs 0–132 remain at `0x6D00`; directions are stored separately at `0x6FF0`; hidden activations remain at `0x6D85`. The V3 compression stores 83 LUT bytes and reconstructs the remaining 173 entries as ones. The same complete rules, UI, tactical continuation, progressive widening and Timer-V2 controller accompany the fixed model.
+
+## Engine internals
+
+These details are for readers working on the Z80 sources.
+
+- Integer neural network with 784 inputs, 4 hidden units and 149 outputs.
+- Fixed ZPV1 version-3 deployment model occupying 1,781 bytes, with ternary input weights and an 83-byte stored exponential LUT followed by 173 implicit ones.
+- Factorized from/to/promotion policy plus 16 learned direction terms (heads 133–148); head 132 is the White-relative value.
+- Compact geometric direction classification: direct ray recognition and a bounded four-entry knight lookup, without an additional mutable buffer.
+- Exact signed output products use an odd-term split and doubled coefficients, without a multiplication table or extra mutable workspace.
+- Native output storage preserves heads 0–132 at `0x6D00`, adds direction heads at `0x6FF0`, and keeps four hidden activations at `0x6D85`.
+- Sparse board features and NNUE-inspired incremental accumulator updates.
+- PUCT search with a 256-node tree, 16 bytes per node, a depth cap of 15 plies and a simulation cap of 65,535 per search.
+- Progressive widening of policy-ranked legal moves at nonroot nodes not in check: `min(legal_count, 2 + floor(node_visits / 4))`. Root and checked nodes eagerly admit the complete legal list when capacity permits. Priors use the complete legal-list denominator; incomplete-child coverage stays explicit.
+- Bounded branching neural tactical continuation outside the persistent tree at capacity-blocked leaves: captures, en passant, all promotions and legal check evasions. A shared allowance of eight additional descents bounds each continuation within the 15-ply total limit.
+- Terminal mate propagation and repetition detection within the search.
+- Small randomized opening book with direct replies.
+- Piece-specific step/ray move generation and target-centric attack detection on a compact 0x88 board.
+
+Tactical continuations use the neural value, with no static stand-pat while in check. Resource cutoffs remain estimates, not mate proofs. Incremental admission and bounded continuations increase available search coverage without claiming that every important variation is finished. One simulation may evaluate several positions.
+
+### Turn timing and native commands
+
+Nine levels control real search work. Levels 1–6 have nominal whole-turn targets of **20, 40, 60, 120, 180 and 360 seconds**. On a normal computer turn (command 11), a book miss starts a real ROM FRAMES low-15-bit clock. The deadline is checked only after a complete simulation backup, never halfway through a simulation. Book replies remain immediate.
+
+Levels 7–9 first perform the same 360-second level-6 prefix for the same position, capture its actual completed simulation count **B6**, then continue the **same initialized tree** to 2×, 4× or 8× B6, capped at 65,535 simulations. These are completed-simulation multipliers, not thinking-time multipliers. The same 256-node tree, 15-ply depth bound and neural evaluator apply at every level.
+
+Manual native command 3 retains explicit fixed-count operation. Command 6 returns only manual seeds 32/64/96/192/288/576 (higher levels 1152/2304/4608); these query values are neither the timed turn's completed count nor actual B6.

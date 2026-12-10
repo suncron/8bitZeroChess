@@ -2,60 +2,67 @@
 
 Neural-network chess for the Sinclair ZX81 with a 16 KiB RAM expansion.
 
-Mini-AZ combines a trained policy/value neural network with PUCT-guided Monte Carlo tree search. The policy supplies move preferences; the value output evaluates positions. The deployment weights combine the earlier Stockfish-teacher imitation and retained policy/value self-play lineage with quantization-aware distillation from Leela Chess Zero (LC0 0.32.1, BT3 network). The final 784/4/149 student learns legal-move search-visit preferences and White-relative values from the external teacher. A BASIC frontend provides the board and controls, with the chess engine implemented in embedded Z80 assembly.
+Mini-AZ uses a small neural network to judge positions and guide its choice of moves. It explores promising continuations and checks tactical moves such as captures, promotions and ways out of check. The chess engine is written in Z80 assembly, with a BASIC program for the board and controls.
 
-## Engine
+## Playing features
 
-- Integer neural network with 784 inputs, 4 hidden units and 149 outputs.
-- Fixed ZPV1 version-3 deployment model occupying 1,781 bytes, with ternary input weights and an 83-byte stored exponential LUT followed by 173 implicit ones.
-- Factorized from/to/promotion policy plus 16 learned direction terms (heads 133–148); head 132 is the White-relative value.
-- Compact geometric direction classification: direct ray recognition and a bounded four-entry knight lookup, without an additional mutable buffer.
-- Native output storage preserves heads 0–132 at `0x6D00`, adds direction heads at `0x6FF0`, and keeps four hidden activations at `0x6D85`.
-- Sparse board features and NNUE-inspired incremental accumulator updates.
-- PUCT search with a 256-node tree, 16 bytes per node, a depth cap of 15 plies and a simulation cap of 65,535 per search.
-- Progressive widening of policy-ranked legal moves at nonroot nodes not in check: `min(legal_count, 2 + floor(node_visits / 4))`. Root and checked nodes eagerly admit the complete legal list when capacity permits. Priors use the complete legal-list denominator; incomplete-child coverage stays explicit.
-- Bounded branching neural tactical continuation outside the persistent tree at capacity-blocked leaves: captures, en passant, all promotions and legal check evasions. A shared allowance of eight additional descents bounds each continuation within the 15-ply total limit.
-- Terminal mate propagation and repetition detection within the search.
-- Small randomized opening book with direct replies.
-- Piece-specific step/ray move generation and target-centric attack detection on a compact 0x88 board.
+- Play White or Black, or switch sides during a game.
+- Ask the computer to play one move, then take over the other side.
+- Choose from nine thinking levels.
+- Take back the last move.
+- Castling, en passant and all four promotion choices.
+- Checkmate, stalemate, dead positions and the usual repetition and move-count draw rules.
+- A small opening book.
 
-## Chess features
+The board stays the same way round, with White at the bottom. Black pieces appear in inverse video. The board remains visible while the computer thinks, and the last three numbered move rows appear below it.
 
-- Castling on both sides, en passant and promotion to queen, rook, bishop or knight.
-- Checkmate, stalemate and material-based dead-position detection.
-- Threefold-repetition and 50-move draw claims; automatic fivefold-repetition and 75-move draws.
-- Play White or Black, switch sides, or ask the computer to play a single halfmove.
-- Undo the last halfmove.
-
-## Display
-
-- Fixed-orientation board with file and rank coordinates.
-- Compact 428-byte display file with 24 visual rows; omitted trailing blank cells preserve glyphs, inverse-video bits and fixed text columns.
-- Inverse-video Black pieces.
-- Board visible while the engine thinks.
-- Three numbered fullmove rows with separate White and Black columns.
-- `SIM`: completed simulations in the last real search; `DEPTH`: its maximum reached ply. Selective PUCT depth is not exhaustive minimax depth, and a simulation need not play out a complete game.
-
-Tactical continuations use the neural value, with no static stand-pat while in check. Resource cutoffs remain estimates, not mate proofs. Incremental admission and bounded continuations increase available search coverage without claiming that every important variation is finished. One simulation may evaluate several positions.
+After a computer move, `SIM` shows how many search passes it completed. `DEPTH` shows the longest line it examined, measured in halfmoves. One halfmove is a move by either White or Black.
 
 ## Thinking levels
 
-Nine levels control real search work. Levels 1–6 have nominal whole-turn targets of **20, 40, 60, 120, 180 and 360 seconds**. On a normal computer turn (command 11), a book miss starts a real ROM FRAMES low-15-bit clock. The deadline is checked only after a complete simulation backup, never halfway through a simulation. Book replies remain immediate.
+Levels 1–6 give the computer approximately the following thinking time per move:
 
-Levels 7–9 first perform the same 360-second level-6 prefix for the same position, capture its actual completed simulation count **B6**, then continue the **same initialized tree** to 2×, 4× or 8× B6, capped at 65,535 simulations. These are completed-simulation multipliers, not thinking-time multipliers. The same 256-node tree, 15-ply depth bound and neural evaluator apply at every level.
+| Level | Thinking time |
+|---|---|
+| 1 | 20 seconds |
+| 2 | 40 seconds |
+| 3 | 1 minute |
+| 4 | 2 minutes |
+| 5 | 3 minutes |
+| 6 | 6 minutes |
 
-Manual native command 3 retains explicit fixed-count operation. Command 6 returns only manual seeds 32/64/96/192/288/576 (higher levels 1152/2304/4608); these query values are neither the timed turn's completed count nor actual B6.
+### Levels 7–9: long searches
+
+These levels increase the amount of searching instead of using a fixed thinking time. The following example shows how long a single move can take:
+
+| Level | Thinking time in the example |
+|---|---|
+| 7 | 15 minutes 31 seconds |
+| 8 | 34 minutes 33 seconds |
+| 9 | 74 minutes 26 seconds |
+
+These times were measured for the starting position with the opening book disabled for the test. They are examples, not fixed limits; other positions take different amounts of time.
+
+Use levels 1–6 for regular play. Levels 7–9 are long-search options when you are willing to wait much longer for each move. They use the same search memory as the lower levels; extra time does not guarantee a better move.
+
+## Engine specifications
+
+- Neural network: 784 inputs, 4 hidden units and 149 outputs.
+- Network size: 1,781 bytes.
+- Search memory: up to 256 stored positions.
+- Longest search line: up to 15 halfmoves. Other lines may be examined less deeply.
+- Search limit: 65,535 passes per move.
 
 ## Loading and playing
 
-`MINIAZ.wav` contains the cassette recording for loading through the ZX81's EAR input. Enter `LOAD ""`, press NEW LINE and play the recording at normal speed. The program starts after loading. `MINIAZ.p` is supplied for storage interfaces supporting ZX81 P-files.
+`MINIAZ.wav` is the cassette recording for the ZX81's EAR input. Enter `LOAD ""`, press NEW LINE and play the recording at normal speed. The program starts after loading. `MINIAZ.p` is supplied for storage interfaces that support ZX81 P-files.
 
-- [Playing guide](PLAYING.md): move entry, controls, promotions, undo and draw claims.
+- [Playing guide](PLAYING.md): moves, controls, thinking levels and the search display.
 - [Loading guide](LOADING.md): audio connection and loading instructions.
 
 ## Source and references
 
 The package includes the matching BASIC and Z80 sources, fixed neural-network weights and build helpers.
 
-- [BUILDING.md](BUILDING.md): building the program from source.
-- [REFERENCES.md](REFERENCES.md): AlphaZero, PUCT, NNUE and ZX81 platform references.
+- [BUILDING.md](BUILDING.md): rebuilding the program and technical details of the engine.
+- [REFERENCES.md](REFERENCES.md): sources for the search methods, neural evaluation and ZX81 tools.

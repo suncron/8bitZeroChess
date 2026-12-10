@@ -1,5 +1,5 @@
 {
-  "application_variant": "ZX81 Mini-AZ LC0-distilled direction policy",
+  "application_variant": "ZX81 Mini-AZ direction policy",
   "clock_hz": 3250000,
   "direction_deltas": [
     16,
