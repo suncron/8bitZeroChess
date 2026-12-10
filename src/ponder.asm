@@ -38,7 +38,7 @@ ponder_work:
     ld hl,p_done
     or (hl)
     jr z,ponder_work ; cap is a bounded CALL, not synthetic elapsed work
-    xor a
+    ld a,3
     call render_activity ; safe restored search return; acquisition continues
 ponder_edit:
     ; Genuine input wait after first key; NMIs continue collecting releases,

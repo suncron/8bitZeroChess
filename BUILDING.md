@@ -8,7 +8,7 @@ Set `ZX81_TEST_TOOLS` to the external directory containing `zxtools/bin-win/`. F
 env -u PYTHONPATH PYTHONDONTWRITEBYTECODE=1 UV_OFFLINE=1 python -B -S build_p.py
 ```
 
-This produces `engine.asm`, `engine.bin`, assembler listings and maps, `MINIAZ.p` and build reports. `MINIAZ.bas` is the converter listing; the runnable P-image contains the native payload in its REM line. `RELEASE.json` records the public source hashes separately from the original acquisition hashes. Check the rebuilt P/native hashes against its `build_spec.artifacts`.
+This produces `engine.asm`, `engine.bin`, assembler listings and maps, `MINIAZ.p` and build reports. `MINIAZ.bas` is the converter listing; the runnable P-image contains the native payload in its REM line. `RELEASE.json` records hashes for the complete public source set. Check the rebuilt P/native hashes against its `build_spec.artifacts`.
 
 ## Memory and search
 
@@ -22,8 +22,8 @@ Levels 1–6 use elapsed ROM-frame targets corresponding to nominal 20, 40, 60, 
 
 SIM and DEPTH reset for each search call. Reused node visit counts are retained tree state, not extra completed simulations in that call. Ponder performs genuine search without committing a move; the first key ends it at a restored simulation boundary and clears the activity label while input acquisition continues. The typed character is retained.
 
-## Verification scope
+## Display and verification
 
-This revision changes only the fixed D_FILE header and former bottom coordinate row. File letters A-H are above the board and the colour legend is omitted. The 11,271-byte P-image, row widths, all row offsets and RAM allocations retain their sizes. Native code and the deployed model are byte-identical to the qualified source baseline.
+Foreground search renders the unchanged nine board rows plus `THINKING`, then uses a longer lower border. Input and pondering use the full 24-row display. The original ROM still drives frame timing; the level timer and search stop code are unchanged. The P-image is 11,255 bytes.
 
-Fresh checks cover raw D_FILE bytes, original-ROM cold boot, book/NEW LINE redraw, ponder toggle and first-key preservation, Undo, and STOP/RUN; unaffected board orientation, inverse pieces, ranks, history and statistics rows are compared byte-for-byte with the baseline. Non-UI engine qualification is inherited by exact code/model identity, not claimed as a new all-level or full-game run. Source-only archive rebuilding and dual-decoder cassette round trips are fresh. No GUI or physical-machine/EAR-path validation is claimed.
+Original-ROM headless checks cover the actual raster and frame cadence, timed replies at levels 1 and 4, restoration of the full display, PONDER input, and two STOP/RUN cycles. The archive builds back to the exact P-file. No physical television check or full timing sweep was performed.

@@ -1,516 +1,78 @@
 {
-  "bindings": {
-    "artifacts": {
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "native_sha256": "6685b6efa4d2f22982a1543643f0714c4fc8fa0a7de199a5eeac0c5724d555b1",
-      "p_sha256": "4239ea952a6301881be3d27297ea16028a73041d162bcf4ec3235b2112e9ec5e"
-    },
-    "features": {
-      "optional_ponder": {
-        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-        "status": "verified"
-      },
-      "packed_nodes": {
-        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-        "status": "verified"
-      },
-      "root_gumbel_sequential_halving": {
-        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-        "status": "verified"
-      },
-      "single_undo": {
-        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-        "status": "verified"
-      },
-      "thinking_ponder_status": {
-        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-        "status": "verified"
-      },
-      "timing_levels": {
-        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-        "status": "verified"
-      },
-      "tree_reuse": {
-        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-        "status": "verified"
-      },
-      "video_search_display": {
-        "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-        "status": "verified"
-      }
-    },
-    "generated_assembly_sha256": "1902a10de339a60255d04f2fcb557ed5e50ef25400f6a39d3acd0314ad727e46",
-    "layout": {
-      "api": 27904,
-      "arena_bytes": 40,
-      "hidden_region": [
-        29061,
-        4
-      ],
-      "maximum_depth": 15,
-      "model_address": 24910,
-      "native_origin": 16514,
-      "native_p_offset": 121,
-      "node_bytes": 12,
-      "physical_outputs": {
-        "heads_0_132": [
-          28928,
-          133
-        ],
-        "heads_133_148": [
-          29680,
-          16
-        ]
-      },
-      "ramtop": 27864,
-      "reserved_regions": [
-        {
-          "address": 27864,
-          "bytes": 40,
-          "purpose": "root-search scratch"
-        }
-      ],
-      "simulation_cap": 65535,
-      "tree": 29696,
-      "tree_nodes": 256
-    },
-    "model": {
-      "bytes": 1781,
-      "format": "ZPV1-v3",
-      "hidden": 4,
-      "inputs": 784,
-      "outputs": 149,
-      "value_perspective": "White"
-    },
-    "sources": {
-      "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
-      "book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
-      "build_native.py": "d8fe4ffa675b887152ebd5daf900fae8ffc20acdcf74386e38f7c1327c83517b",
-      "build_p.py": "bf1521944ab644d1b13c12ce8a98543aa380fd025dca0fecf4ad6c80f71099ff",
-      "continuation.asm": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52",
-      "core.asm": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67",
-      "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
-      "gumbel.asm": "d8ada206544f8cbeda8db0b8f11daf7653d71afb2131a6b9741f2ebc54623791",
-      "input.asm": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4",
-      "level_config.json": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63",
-      "levels.asm": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
-      "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
-      "ponder.asm": "8f7c48bd3de11a874aee1ee26b46ad8b88d440416812cd704e09a78027f10a92",
-      "render.asm": "27b5f2413e4cc7c421fe37f23f151ac45916d06edf1364891b5ffdc19cc52869",
-      "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
-      "reuse.asm": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2",
-      "search.asm": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621",
-      "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
-      "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
-      "ui.bas": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b",
-      "video.asm": "fd275b172663f99a5a8ec61124becf8d8d10ec18539851df89d7b12260368c55",
-      "widening.asm": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
-    }
-  },
   "build_spec": {
     "artifacts": {
       "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "native_sha256": "6685b6efa4d2f22982a1543643f0714c4fc8fa0a7de199a5eeac0c5724d555b1",
-      "p_sha256": "4239ea952a6301881be3d27297ea16028a73041d162bcf4ec3235b2112e9ec5e"
+      "native_bytes": 10189,
+      "native_sha256": "a42d39c82aa25b14998968f58aae59d39cf64e2cae982b85c67d82238bf308e5",
+      "p_bytes": 11255,
+      "p_sha256": "de67717cb45e237da7c32553df76ffecab5c46b1528f98f9e02b44b35032c358"
     },
-    "basic_source": "ui.bas",
-    "build_entry": "build_p.py",
-    "config_inputs": [
-      "level_config.json"
-    ],
-    "generated_assembly": "engine.asm",
+    "basic_source": "src/ui.bas",
+    "entry": "src/build_p.py",
     "generated_assembly_sha256": "1902a10de339a60255d04f2fcb557ed5e50ef25400f6a39d3acd0314ad727e46",
-    "generated_outputs": [
-      "engine.asm",
-      "engine.bin",
-      "engine.map",
-      "engine.lst",
-      "engine.labels.json",
-      "native-build.json",
-      "p-build.json",
-      "MINIAZ.p",
-      "MINIAZ.bas",
-      "temp.q"
-    ],
-    "layout": {
-      "api": 27904,
-      "arena_bytes": 40,
-      "hidden_region": [
-        29061,
-        4
-      ],
-      "maximum_depth": 15,
-      "model_address": 24910,
-      "native_origin": 16514,
-      "native_p_offset": 121,
-      "node_bytes": 12,
-      "physical_outputs": {
-        "heads_0_132": [
-          28928,
-          133
-        ],
-        "heads_133_148": [
-          29680,
-          16
-        ]
-      },
-      "ramtop": 27864,
-      "reserved_regions": [
-        {
-          "address": 27864,
-          "bytes": 40,
-          "purpose": "root-search scratch"
-        }
-      ],
-      "simulation_cap": 65535,
-      "tree": 29696,
-      "tree_nodes": 256
-    },
-    "level_config": "level_config.json",
-    "model": {
-      "bytes": 1781,
-      "format": "ZPV1-v3",
-      "hidden": 4,
-      "inputs": 784,
-      "outputs": 149,
-      "value_perspective": "White"
-    },
-    "model_source": "model.inc",
-    "native_file": "engine.bin",
-    "native_report": "native-build.json",
-    "p_file": "MINIAZ.p",
-    "sources": {
-      "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
-      "book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
-      "build_native.py": "d8fe4ffa675b887152ebd5daf900fae8ffc20acdcf74386e38f7c1327c83517b",
-      "build_p.py": "bf1521944ab644d1b13c12ce8a98543aa380fd025dca0fecf4ad6c80f71099ff",
-      "continuation.asm": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52",
-      "core.asm": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67",
-      "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
-      "gumbel.asm": "d8ada206544f8cbeda8db0b8f11daf7653d71afb2131a6b9741f2ebc54623791",
-      "input.asm": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4",
-      "level_config.json": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63",
-      "levels.asm": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
-      "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
-      "ponder.asm": "8f7c48bd3de11a874aee1ee26b46ad8b88d440416812cd704e09a78027f10a92",
-      "render.asm": "27b5f2413e4cc7c421fe37f23f151ac45916d06edf1364891b5ffdc19cc52869",
-      "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
-      "reuse.asm": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2",
-      "search.asm": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621",
-      "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
-      "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
-      "ui.bas": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b",
-      "video.asm": "fd275b172663f99a5a8ec61124becf8d8d10ec18539851df89d7b12260368c55",
-      "widening.asm": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
-    }
+    "model_address": 24922,
+    "model_source": "src/model.inc",
+    "native_origin": 16514
+  },
+  "display": {
+    "normal_text_rows": 24,
+    "ponder_text_rows": 24,
+    "thinking_text_rows": 10
   },
   "distribution": {
-    "program": "MINIAZ.p",
-    "cassette_audio_included": false
-  },
-  "features": {
-    "optional_ponder": {
-      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-      "status": "verified"
-    },
-    "packed_nodes": {
-      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-      "status": "verified"
-    },
-    "root_gumbel_sequential_halving": {
-      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-      "status": "verified"
-    },
-    "single_undo": {
-      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-      "status": "verified"
-    },
-    "thinking_ponder_status": {
-      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-      "status": "verified"
-    },
-    "timing_levels": {
-      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-      "status": "verified"
-    },
-    "tree_reuse": {
-      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-      "status": "verified"
-    },
-    "video_search_display": {
-      "description": "Implemented in sealed integrated sources; final selected-model qualification is independently mandatory.",
-      "status": "verified"
-    }
+    "cassette_audio_included": false,
+    "program": "MINIAZ.p"
   },
   "files": {
-    ".gitattributes": {
-      "bytes": 93,
-      "sha256": "0edcec3b1f70675fe60492b78ca5a1cbd239774326b458ac21d2e7cff7cbb1e0"
-    },
-    ".gitignore": {
-      "bytes": 138,
-      "sha256": "0745ca530863deaa97c6225f58a9e7e3f6dd42ba0d46217e4f84af1cdfcffb6a"
-    },
-    "BUILDING.md": {
-      "bytes": 3807,
-      "sha256": "de5e3e21ec03406f799c2ce19325dffdb9029679c7dceb3eb1370d8b14e3ebe0"
-    },
-    "LOADING.md": {
-      "bytes": 734,
-      "sha256": "929bee91de931375eb9c22c46e60fecfb7bf1f0557cc924584226c5a969903a6"
-    },
-    "MINIAZ.p": {
-      "bytes": 11271,
-      "sha256": "4239ea952a6301881be3d27297ea16028a73041d162bcf4ec3235b2112e9ec5e"
-    },
-    "PLAYING.md": {
-      "bytes": 6483,
-      "sha256": "a8ff3fb8a8177b9b3fbca7865a09f62273a9a4590c4892502e964688db29679d"
-    },
-    "README.md": {
-      "bytes": 1316,
-      "sha256": "1aa16b6507a3d8fe45d54a5254d1f8a309bea330ce41f94d6e36ea13e8731b7c"
-    },
-    "REFERENCES.md": {
-      "bytes": 1245,
-      "sha256": "a27ede3befc56e7263dc5d99a4ec3e99f21ae43066e99fb9ca4ed877b641e97d"
-    },
-    "src/basic_compaction.py": {
-      "bytes": 1958,
-      "sha256": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134"
-    },
-    "src/book.asm": {
-      "bytes": 3114,
-      "sha256": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd"
-    },
-    "src/build_native.py": {
-      "bytes": 6778,
-      "sha256": "d8fe4ffa675b887152ebd5daf900fae8ffc20acdcf74386e38f7c1327c83517b"
-    },
-    "src/build_p.py": {
-      "bytes": 2144,
-      "sha256": "bf1521944ab644d1b13c12ce8a98543aa380fd025dca0fecf4ad6c80f71099ff"
-    },
-    "src/continuation.asm": {
-      "bytes": 3614,
-      "sha256": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52"
-    },
-    "src/core.asm": {
-      "bytes": 22536,
-      "sha256": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67"
-    },
-    "src/display_layout.py": {
-      "bytes": 1536,
-      "sha256": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3"
-    },
-    "src/gumbel.asm": {
-      "bytes": 4797,
-      "sha256": "d8ada206544f8cbeda8db0b8f11daf7653d71afb2131a6b9741f2ebc54623791"
-    },
-    "src/input.asm": {
-      "bytes": 5085,
-      "sha256": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4"
-    },
-    "src/level_config.json": {
-      "bytes": 1961,
-      "sha256": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63"
-    },
-    "src/levels.asm": {
-      "bytes": 2857,
-      "sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3"
-    },
-    "src/model.inc": {
-      "bytes": 6362,
-      "sha256": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff"
-    },
-    "src/platform.inc": {
-      "bytes": 686,
-      "sha256": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6"
-    },
-    "src/ponder.asm": {
-      "bytes": 2917,
-      "sha256": "8f7c48bd3de11a874aee1ee26b46ad8b88d440416812cd704e09a78027f10a92"
-    },
-    "src/render.asm": {
-      "bytes": 6169,
-      "sha256": "27b5f2413e4cc7c421fe37f23f151ac45916d06edf1364891b5ffdc19cc52869"
-    },
-    "src/reserve.asm": {
-      "bytes": 2161,
-      "sha256": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b"
-    },
-    "src/reuse.asm": {
-      "bytes": 3879,
-      "sha256": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2"
-    },
-    "src/search.asm": {
-      "bytes": 20776,
-      "sha256": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621"
-    },
-    "src/search_v2_params.inc": {
-      "bytes": 378,
-      "sha256": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0"
-    },
-    "src/tool_paths.py": {
-      "bytes": 133,
-      "sha256": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d"
-    },
-    "src/ui.bas": {
-      "bytes": 681,
-      "sha256": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b"
-    },
-    "src/video.asm": {
-      "bytes": 1572,
-      "sha256": "fd275b172663f99a5a8ec61124becf8d8d10ec18539851df89d7b12260368c55"
-    },
-    "src/widening.asm": {
-      "bytes": 3636,
-      "sha256": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
-    }
+    ".gitattributes": "0edcec3b1f70675fe60492b78ca5a1cbd239774326b458ac21d2e7cff7cbb1e0",
+    ".gitignore": "0745ca530863deaa97c6225f58a9e7e3f6dd42ba0d46217e4f84af1cdfcffb6a",
+    "BUILDING.md": "2c433662cadd5b671b6abad9130025b50df3046a05178db10b8be0c9f23f1fd6",
+    "LOADING.md": "929bee91de931375eb9c22c46e60fecfb7bf1f0557cc924584226c5a969903a6",
+    "MINIAZ.p": "de67717cb45e237da7c32553df76ffecab5c46b1528f98f9e02b44b35032c358",
+    "PLAYING.md": "6148967a59cc3216ca996d334fcfe01a34f4497ec84b4fc647db78ba15ba7458",
+    "README.md": "53cee3722fdffa1f24dab024e5010be3f0c56bcfb17e13b44a6b3c54b214c029",
+    "REFERENCES.md": "a27ede3befc56e7263dc5d99a4ec3e99f21ae43066e99fb9ca4ed877b641e97d",
+    "src/basic_compaction.py": "1a8836386c9345e431c2424c2efa0e0004733bc0b353412736d45fd2d6e7ff29",
+    "src/book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
+    "src/build_native.py": "f726c5a7831b317d0d8ba07035342741da1690a18e675212324f85bdcab0af3d",
+    "src/build_p.py": "ab51eaa7250ded39706f03bd62698f48381525b1176c55c8da5f4f5aab7850ff",
+    "src/continuation.asm": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52",
+    "src/core.asm": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67",
+    "src/display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
+    "src/gumbel.asm": "d8ada206544f8cbeda8db0b8f11daf7653d71afb2131a6b9741f2ebc54623791",
+    "src/input.asm": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4",
+    "src/level_config.json": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63",
+    "src/levels.asm": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
+    "src/model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
+    "src/platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
+    "src/ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
+    "src/render.asm": "bba79e20254720181e6829dd081aaeb0e29028fa942dbfad4e89b981eef242eb",
+    "src/reserve.asm": "21132f88abbec9bb15efe80fef0609d516ab58914d6168bb58bb4df1738e7aca",
+    "src/reuse.asm": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2",
+    "src/search.asm": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621",
+    "src/search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
+    "src/tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
+    "src/ui.bas": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b",
+    "src/video.asm": "721401482cb674d10070c14c0285caf7bb22ad490396b41854d19621d73d466f",
+    "src/widening.asm": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
   },
-  "measured_level_times": {
-    "1": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "nominal-target",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "nominal_seconds": 20,
-      "position": "Position-dependent",
-      "public_text": "Level 1: nominal search target 20 seconds (not a measured response time).",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    },
-    "2": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "nominal-target",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "nominal_seconds": 40,
-      "position": "Position-dependent",
-      "public_text": "Level 2: nominal search target 40 seconds (not a measured response time).",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    },
-    "3": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "nominal-target",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "nominal_seconds": 60,
-      "position": "Position-dependent",
-      "public_text": "Level 3: nominal search target 60 seconds (not a measured response time).",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    },
-    "4": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "nominal-target",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "nominal_seconds": 120,
-      "position": "Position-dependent",
-      "public_text": "Level 4: nominal search target 120 seconds (not a measured response time).",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    },
-    "5": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "nominal-target",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "nominal_seconds": 180,
-      "position": "Position-dependent",
-      "public_text": "Level 5: nominal search target 180 seconds (not a measured response time).",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    },
-    "6": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "nominal-target",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "nominal_seconds": 360,
-      "position": "Position-dependent",
-      "public_text": "Level 6: nominal search target 360 seconds (not a measured response time).",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    },
-    "7": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "work-multiplier",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "multiplier": 2,
-      "position": "Position-dependent",
-      "public_text": "Level 7: 2\u00d7 the same-position six-minute-base simulation count; elapsed time varies.",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    },
-    "8": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "work-multiplier",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "multiplier": 4,
-      "position": "Position-dependent",
-      "public_text": "Level 8: 4\u00d7 the same-position six-minute-base simulation count; elapsed time varies.",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    },
-    "9": {
-      "conditions": "Configured target/work allocation, not measured elapsed time",
-      "level_source_sha256": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
-      "measured": false,
-      "mode": "work-multiplier",
-      "model_sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "multiplier": 8,
-      "position": "Position-dependent",
-      "public_text": "Level 9: 8\u00d7 the same-position six-minute-base simulation count; elapsed time varies.",
-      "receipt_sha256": "bbd6da951cfc6b4737ec6ac0d67a293bb0074ae6163f6de348f9201667ae3e31"
-    }
-  },
+  "platform": "Sinclair ZX81 with 16 KiB RAM expansion",
   "qualification": {
-    "approval_sha256": "255a3d79878e93989b601d206f28a8f71811c9ae95496f1d2c3e45a75401a14b",
-    "baseline": {
-      "approval_sha256": "82e39b19f9e0f1aac7d34844355753e13d1e8b970cb81dbb8f49e2fbb0de58dd",
-      "non_ui_authority": "Inherited qualification by exact native/model identity",
-      "p_sha256": "7f6a1ddc2e97fa1efca133d987c629c0f306ed265e265ea02deae9a1381d43f8",
-      "release_sha256": "3dbcf13c77dcd33376ab7cc8584b967d597d2c84613e555799ca9975c8880460"
-    },
-    "fresh_checks": [
-      "raw-P-header-RED-GREEN",
-      "D_FILE-only-byte-diff",
-      "original-ROM-focused-keyboard",
-      "source-only-final-ZIP-rebuild",
-      "cassette-two-decoders-and-truncation-controls"
+    "level_control_unchanged": true,
+    "original_rom_headless": true,
+    "physical_tv_checked": false,
+    "timed_levels_tested": [
+      1,
+      4
     ],
-    "method": "header-only-composite-qualification",
-    "passed": true,
-    "private_baseline_rehearsal": false,
-    "public_approval": true,
-    "verification_scope": {
-      "framebuffer_status": "Raw D_FILE checked; no new pixel-raster acceptance",
-      "full_suite_complete": false,
-      "gui_launched": false,
-      "method": "original-ROM-JtyOne-doScanLine-headless",
-      "physical_hardware": false,
-      "technical_basis": "Fresh header-only ROM/UI/source/audio/archive checks plus prior unchanged engine qualification; not a new whole-suite run"
-    }
+    "zip_only_rebuild": true
   },
-  "schema": "zx81-successor-release-v1",
-  "search_contract": {
-    "full_gumbel_muzero": false,
-    "mctx_reference": "428bfb7e1c931715cd3d74f9c65e9991afd86df8",
-    "nonroot": "PUCT",
-    "root": "candidate-pool-gumbel-noise-sequential-halving"
-  },
+  "schema": "miniaz-release-v4",
   "source_files": {
-    "basic_compaction.py": "7221cc7f066697c20a0f7021a3690618d8d7e76694895b8a7f9e77f92108d134",
+    "basic_compaction.py": "1a8836386c9345e431c2424c2efa0e0004733bc0b353412736d45fd2d6e7ff29",
     "book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
-    "build_native.py": "d8fe4ffa675b887152ebd5daf900fae8ffc20acdcf74386e38f7c1327c83517b",
-    "build_p.py": "bf1521944ab644d1b13c12ce8a98543aa380fd025dca0fecf4ad6c80f71099ff",
+    "build_native.py": "f726c5a7831b317d0d8ba07035342741da1690a18e675212324f85bdcab0af3d",
+    "build_p.py": "ab51eaa7250ded39706f03bd62698f48381525b1176c55c8da5f4f5aab7850ff",
     "continuation.asm": "aa40702080d1c9e833cd7dacc373fa8acd039d1cd6bb60d7444dff747bbbda52",
     "core.asm": "367dcbc00d88061a40568081d19793a7d4b745ad2bcb0a3f158988968779df67",
     "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
@@ -520,24 +82,15 @@
     "levels.asm": "20f81087972641186acbd914716e2f4e405872fb13e3e271b9e7734f64e4a5e3",
     "model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
     "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
-    "ponder.asm": "8f7c48bd3de11a874aee1ee26b46ad8b88d440416812cd704e09a78027f10a92",
-    "render.asm": "27b5f2413e4cc7c421fe37f23f151ac45916d06edf1364891b5ffdc19cc52869",
-    "reserve.asm": "5af4e50672b506c040d53b4207e97b4679825d074fdc527d01d4c0bd6a6fa15b",
+    "ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
+    "render.asm": "bba79e20254720181e6829dd081aaeb0e29028fa942dbfad4e89b981eef242eb",
+    "reserve.asm": "21132f88abbec9bb15efe80fef0609d516ab58914d6168bb58bb4df1738e7aca",
     "reuse.asm": "e335e753e26b862be3695a88025f07954c72f9a7976a96c02ef074ea4d36f4d2",
     "search.asm": "1ac895828ba8637044c700ec401e7849be63ecde5e06bb98910324f74c072621",
     "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
     "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
     "ui.bas": "4d027471f01af0c42c544a1bac6b8637edc16643142cc5d83df9fd56fb81615b",
-    "video.asm": "fd275b172663f99a5a8ec61124becf8d8d10ec18539851df89d7b12260368c55",
+    "video.asm": "721401482cb674d10070c14c0285caf7bb22ad490396b41854d19621d73d466f",
     "widening.asm": "012fa647e3c7552236960674e5e229db20e110b4452a5b3de02974631569ec1b"
-  },
-  "ui_contract": {
-    "board_rotates": false,
-    "colour_legend": false,
-    "enter_single_halfmove": true,
-    "file_coordinates": "above-board",
-    "multi_undo": false,
-    "ponder_command": "P",
-    "ponder_default": "off"
   }
 }

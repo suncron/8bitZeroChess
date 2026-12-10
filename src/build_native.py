@@ -142,6 +142,7 @@ image_end:
 ''')
     binary,labels=assemble(HERE/'engine.asm',HERE/'engine')
     assert labels['entry']==ORIGIN and labels['image_end']==ORIGIN+binary.stat().st_size
+    assert labels['video_bridge'] & 255 not in (0x81, 0x8F), 'Video continuation low-byte collision'
     assert labels['image_end']<0x6CD8,'Native payload crosses protected workspace'
     assert binary.read_bytes()[labels['MODEL']-ORIGIN:]==model
     report={'origin':ORIGIN,'end':labels['image_end'],'native_bytes':binary.stat().st_size,'model_bytes':len(model),'model_sha256':hashlib.sha256(model).hexdigest(),'binary_sha256':sha(binary),'labels':labels,'sources':{p:sha(HERE/p) for p in ['basic_compaction.py', 'book.asm', 'build_native.py', 'build_p.py', 'continuation.asm', 'core.asm', 'display_layout.py', 'input.asm', 'level_config.json', 'levels.asm', 'model.inc', 'platform.inc', 'render.asm', 'reserve.asm', 'search.asm', 'search_v2_params.inc', 'tool_paths.py', 'ui.bas', 'video.asm', 'widening.asm', 'reuse.asm','gumbel.asm', 'ponder.asm']},'generated_sources':{'engine.asm':sha(HERE/'engine.asm')}}

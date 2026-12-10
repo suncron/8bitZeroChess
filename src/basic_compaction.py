@@ -42,3 +42,32 @@ def compact_source(source):
                 out.append(char);i+=1
         result.append(match[1]+''.join(out)+ending)
     return ''.join(result)
+
+# Dense BASIC labels allow each literal branch to use a one-character CODE
+# operand (ZX81 normal-font digits/letters). Only actual line labels and
+# literal GOTO/GOSUB operands are rewritten, never other literals or strings.
+START_LINE=24
+BRANCH=re.compile(r'\b(GOTO|GOSUB)\s+(\d+)\b',re.I)
+
+def dense_source(source):
+    pairs=[LINE.match(l) for l in source.splitlines() if l.strip()]
+    numbers=[int(m[1]) for m in pairs]
+    assert numbers[0]==1 and len(numbers)==len(set(numbers))
+    labels={1:1, **{n:START_LINE+i for i,n in enumerate(numbers[1:])}}
+    assert list(labels)==sorted(labels) and max(labels.values())<=63
+    def operand(m):
+        n=labels[int(m[2])]
+        assert 28<=n<=63, f'No alphanumeric ZX81 glyph for line {n}'
+        return m[1]+' CODE "'+'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'[n-28]+'"'
+    out=[]
+    for line in source.splitlines():
+        if not line.strip():
+            out.append(line);continue
+        m=LINE.match(line)
+        n=int(m[1]);body=m[2]
+        if n!=1:
+            parts=body.split('"')
+            for i in range(0,len(parts),2):parts[i]=BRANCH.sub(operand,parts[i])
+            body='"'.join(parts)
+        out.append(f'{labels[n]} {body}')
+    return '\n'.join(out)+'\n',labels

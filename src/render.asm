@@ -1,10 +1,15 @@
 ; Same visual board/history/statistics on a compact standard-ROM D_FILE.
-; A=0 idle, 1 foreground THINKING, 2 background PONDER.
-; Reuse the existing nine-cell terminal-status row; never allocate a row.
+; A=0 clear THINKING, 1 show THINKING, 2 show PONDER, 3 clear PONDER.
+; Reuse existing row allocations; do not change any D_FILE width or pointer.
 render_activity:
     push af
     ld hl,(0x400C)
     ld de,244
+    cp 2
+    jr nc,render_activity_address
+    ld e,180 ; row 9, already allocated for the original blank row
+    ld (video_compact),a
+render_activity_address:
     add hl,de
     push hl
     ld b,9
@@ -12,6 +17,8 @@ render_activity:
     pop de
     pop af
     or a
+    ret z
+    cp 3
     ret z
     ld hl,render_thinking_text
     ld bc,8

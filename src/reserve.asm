@@ -74,25 +74,12 @@ restart_display:
     sbc hl,de
     dec h
     ret z
-    ; Reclaim expanded display BEFORE lowering SP or initializing workspace.
-    ld hl,(0x400C)
-    ld (hl),118
-    inc hl
-    ld de,restart_widths
-    ld c,24
-restart_row:
-    ld a,(de)
-    inc de
-    ld b,a
-    or a
-    jr z,restart_newline
-restart_blank:
-    call render_blank
-restart_newline:
-    ld (hl),118
-    inc hl
-    dec c
-    jr nz,restart_row
+    ; FAST at RUN: ROM RECLAIM-1 needs the destination (DE) and
+    ; current VARS (HL), not pre-cleared display contents. Directly
+    ; compute the compact end from the D_FILE still in DE; the staged
+    ; 428-byte display below restores ALL retained bytes before resume.
+    ld hl,428
+    add hl,de
     ex de,hl
     ld hl,(0x4010)
     call 0x0A5D
@@ -105,5 +92,3 @@ restart_restore_display:
     ldir
 restart_restored:
     ret
-restart_widths:
-    defb 26,18,18,18,18,18,18,18,18,17,5,8,22,7,9,11,24,24,24,18,0,0,32,32

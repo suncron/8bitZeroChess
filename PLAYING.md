@@ -51,7 +51,7 @@ Levels 7–9 extend the search beyond the six-minute base. Their waits depend on
 
 ## While you think
 
-`THINKING` means the computer is searching for its move. With pondering enabled, `PONDER` means it is searching while waiting for your input. The first key stops that background search and clears `PONDER` before NEW LINE; the character still belongs to your input. Finish entering your command normally. `P` toggles the option again.
+While `THINKING` is shown, you can still see the whole board and its coordinates. Below them, the screen is blank so the computer can spend more time searching. The move list and controls return when the search ends. Thinking targets are unchanged. With pondering enabled, `PONDER` means it is searching while waiting for your input. The first key stops that background search and clears `PONDER` before NEW LINE; the character still belongs to your input. Finish entering your command normally. `P` toggles the option again.
 
 After a real move, MiniAZ retains a compatible continuation subtree when the played move is represented and its state matches. Otherwise it starts a fresh search. Reuse does not promise that every reply is already in memory.
 
