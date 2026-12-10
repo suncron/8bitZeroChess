@@ -1,7 +1,7 @@
 ; Iterative bounded tactical DFS, NEVER recursive on the ROM stack.
-; 16 absolute-ply frames x3 bytes in previously unused CORE_SCRATCH 6D89..6DB8.
-; Frame: next full-legal-list index u16, best signed8 STM estimate.
-; Root/child legal lists regenerated after unmake; no child NN policy reuse.
+; 16 absolute-ply frames x3 bytes at $7189..$71b8.
+; Cursor: next eligible legal index (u16), high=$ff when exhausted; best signed8.
+; Look one eligible sibling ahead while the parent list is still available.
 q_frames: EQU 0x7189
 q_base: EQU 0x71b9
 q_left: EQU 0x71ba
@@ -21,15 +21,12 @@ q_enter:
     LD A,(s_api+48)
     LD B,A
     LD A,(s_top)
-    LD C,A
-    LD A,B
-    SUB C
-    LD B,A
-    LD A,(s_api+32)
-    CP B
-    JR NC,q_depth_ready
-    LD A,B
-    LD (s_api+32),A
+    NEG
+    ADD A,B
+    LD HL,s_api+32
+    CP (HL)
+    JR C,q_depth_ready
+    LD (HL),A
 q_depth_ready:
     CALL root_gen
     LD A,(s_api+1)
@@ -47,7 +44,7 @@ q_claim:
     OR A
     LD A,0
     JP NZ,q_return
-    CALL nn_evaluate_search
+    CALL nn_evaluate_value
     LD A,(s_api+5)
     OR A
     LD A,(s_api+21)
@@ -72,69 +69,72 @@ q_white:
 q_seed:
     LD (IY+2),A
 q_scan:
-    CALL q_frame
-    LD L,(IY+0)
-    LD H,(IY+1)
-    LD DE,(s_api+12)
-    OR A
-    SBC HL,DE
+    CALL q_next
     JR NC,q_complete
-    LD L,(IY+0)
-    LD H,(IY+1)
-    PUSH HL
-    INC HL
-    LD (IY+0),L
-    LD (IY+1),H
-    POP DE
-    LD H,D
-    LD L,E
-    ADD HL,HL
-    LD DE,s_moves
-    ADD HL,DE
-    CALL m_load
-    LD A,(s_api+11)
-    OR A
-    JR NZ,q_tactical
-    LD A,(s_api+4)
-    OR A
-    JR NZ,q_tactical ; every promotion, quiet and capture
-    LD A,(s_api+3)
-    OR 128
-    LD L,A
-    LD H,0x6d
-    LD A,(HL)
-    OR A
-    JR NZ,q_tactical
-    ; Empty-target diagonal pawn move is legal EP (list already legal).
-    LD A,(s_api+2)
-    OR 128
-    LD L,A
-    LD A,(HL)
-    AND 7
-    DEC A
-    JR NZ,q_scan
-    LD A,(s_api+2)
-    LD B,A
-    LD A,(s_api+3)
-    XOR B
-    AND 7
-    JR Z,q_scan
 q_tactical:
     LD A,(q_left)
     OR A
     JR Z,q_partial
     DEC A
     LD (q_left),A
+    PUSH HL ; packed pointer; reload CF/CT/CP for the real make
+    CALL q_advance
+    JR C,q_prepared
+    LD (IY+1),255
+q_prepared:
+    POP HL
+    CALL m_load
     CALL make_move
     JP q_enter
+q_advance:
+    INC (IY+0)
+    JR NZ,q_next
+    INC (IY+1)
+q_next:
+    LD L,(IY+0)
+    LD H,(IY+1)
+    LD DE,(s_api+12)
+    OR A
+    SBC HL,DE
+    RET NC
+    ADD HL,DE
+    ADD HL,HL
+    LD DE,s_moves
+    ADD HL,DE
+    CALL m_load
+    OR A
+    JR NZ,q_found ; every promotion
+    LD A,(s_api+11)
+    OR A
+    JR NZ,q_found ; every evasion
+    LD A,D
+    OR 128
+    LD C,A
+    LD B,0x6d
+    LD A,(BC)
+    OR A
+    JR NZ,q_found
+    ; Empty-target diagonal pawn move is legal EP (list already legal).
+    LD A,D
+    XOR E
+    AND 7
+    JR Z,q_advance
+    LD A,E
+    OR 128
+    LD C,A
+    LD A,(BC)
+    AND 7
+    DEC A
+    JR NZ,q_advance
+q_found:
+    SCF
+    RET
 q_complete:
     LD A,(IY+2)
     jr q_return
 q_partial:
     CALL q_markcut
-    CALL q_frame
-    LD A,(IY+2)
-    jr q_return
+    JR q_complete
 q_limit:
     ; Depth/work exhausted in check returns raw NN, explicitly incomplete.
     CALL q_markcut
@@ -147,7 +147,6 @@ q_return:
     CP B
     JR Z,q_done
     CALL unmake_move
-    CALL root_gen ; restore canonical EP/history and full parent move list
     CALL q_frame
     LD A,(q_result)
     NEG
@@ -157,8 +156,16 @@ q_return:
     LD A,(IY+2)
     ADD A,128
     CP B
-    JP NC,q_scan
+    JR NC,q_updated
     LD (IY+2),E
+q_updated:
+    BIT 7,(IY+1)
+    JR NZ,q_complete ; exhausted suffix, regardless of work budget
+    LD A,(q_left)
+    OR A
+    JR Z,q_partial ; a known eligible sibling was not searched
+    CALL root_gen ; fallback: live sibling, list overwritten by child
+    CALL q_frame
     JP q_scan
 q_done:
     LD A,(q_result)
@@ -173,14 +180,12 @@ q_markcut:
     RET
 q_frame:
     LD A,(s_api+48)
-    LD E,A
-    LD D,0
     LD L,A
-    LD H,D
-    ADD HL,HL
-    ADD HL,DE
-    LD DE,q_frames
-    ADD HL,DE
+    ADD A,A
+    ADD A,L
+    ADD A,0x89
+    LD L,A
+    LD H,0x71
     PUSH HL
     POP IY
     RET

@@ -1,12 +1,9 @@
 # MiniAZ
 
-MiniAZ is a chess program for the Sinclair ZX81 with a 16 KiB RAM expansion. A compact neural network evaluates positions and guides a bounded tree search, with Gumbel selection at the root and PUCT below it.
+MiniAZ plays chess on a Sinclair ZX81 with a 16 KiB RAM expansion. It uses a compact neural network to judge positions and guide its search. Its fixed model has 784 inputs, four hidden units and 149 move-policy and position-value outputs. The engine can keep useful work from the previous turn, and can look further into captures, promotions and replies to check.
 
-Play either colour, swap sides or ask the computer to play one halfmove. The board keeps its orientation and shows the last three numbered fullmove rows. Castling, en passant, all four promotions and draw claims are supported, together with a one-halfmove Undo.
+Play either colour, swap sides midgame, ask MiniAZ to play one move, or take back the previous halfmove. The board keeps its orientation, with the three latest fullmove rows below it. Castling, en passant, four promotion choices and draw claims are supported.
 
-The fixed neural model has **784 inputs, 4 hidden units and 149 policy/value outputs**, stored in **1,781 bytes**. The search uses **256 twelve-byte nodes**, a maximum line depth of **15 halfmoves**, and a bounded tactical continuation. Compatible search subtrees can be reused after a move. Optional pondering searches while you consider your reply and starts switched off.
+Levels 1–6 aim for about 20 seconds to six minutes; levels 7–9 request additional work and their waits vary by position. The board remains visible while MiniAZ thinks. When it replies, the full display returns with the number of completed search passes and the deepest line examined. Optional pondering starts off.
 
-There are nine thinking levels. Levels 1–6 aim for roughly 20 seconds to six minutes; levels 7–9 request additional, position-dependent search work. While the computer thinks, the screen shows the board, its coordinates and `THINKING`. The full display returns with the reply, including the completed search passes and maximum reached depth. See the thinking-time targets and estimates before choosing a longer search.
-
-[Loading on the ZX81](LOADING.md) · [Playing and thinking levels](PLAYING.md) · [Building from source](BUILDING.md) · [References](REFERENCES.md)
-
+[Load MiniAZ](LOADING.md) · [Play and choose a level](PLAYING.md) · [Build from source](BUILDING.md) · [References](REFERENCES.md)

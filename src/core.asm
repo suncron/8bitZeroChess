@@ -128,7 +128,6 @@ core_start_next:
  ret
 
 ; Target-centric boolean attacks. Only AT/AC scratch, no bitmap writes.
-; All direct board accesses follow a byte-wrapped 0x88 rejection.
 core_no:
  xor a
  ret
@@ -144,55 +143,50 @@ core_pawns:
  defb 16,32,15,17
 core_move_descriptors:
  defb 18,4,10,8,4,4,0,4,0,8,0,10
-; A target C attacking side. A=0/1, ordinary registers clobbered.
-; A target C attacking side. A=0/1, ordinary registers clobbered.
-; Only AT/AC memory scratch; a saved table cursor is balanced on every exit.
+; A = target (valid 0x88), C = attacking color (0/8). Returns A=0/1, Z on 0.
+; AF/BC/DE/HL clobbered. DE walks the tables, HL stays on the board page.
+; No local stack, index registers, alternate registers, or board writes.
 is_attacked:
  ld (AT),a
+ or 0x80
+ ld l,a
  ld a,c
  ld (AC),a
- ld hl,core_knights
+ ld c,l ; page-biased target while probing knights
+ ld h,0x6d
+ ld de,core_knights
  ld b,8
 core_attack_knight:
- ld e,(hl)
- inc hl
- push hl
- ld a,(AT)
- add a,e
- ld e,a
+ ld a,(de)
+ inc de
+ add a,c
+ ld l,a
  and 0x88
+ cp 0x80
  jr nz,core_attack_knext
- ld l,e
- set 7,l
- ld h,0x6d
  ld a,(AC)
- or 2
- cp (hl)
+ xor (hl)
+ cp 2
  jr z,core_attack_found
 core_attack_knext:
- pop hl
  djnz core_attack_knight
- ld hl,core_vectors
+ ld de,core_vectors
  ld b,8
 core_attack_dir:
- ld c,(hl)
- inc hl
- push hl
+ ld a,(de)
+ inc de
+ ld c,a
  ld a,(AT)
- ld d,a
- ld e,0
+ or 0x80
 core_attack_ray:
- ld a,d
  add a,c
- ld d,a
+ ld l,a
  and 0x88
+ cp 0x80 ; valid board byte has bit 7 set and bit 3 clear
  jr nz,core_attack_next
- inc e
- ld l,d
- set 7,l
- ld h,0x6d
  ld a,(hl)
  or a
+ ld a,l
  jr z,core_attack_ray
  ld a,(AC)
  xor (hl)
@@ -200,10 +194,10 @@ core_attack_ray:
  jr nc,core_attack_next
  cp 5
  jr z,core_attack_found
- ld l,a
+ ld h,a ; temporary normalized type, no board reads until H is restored
  ld a,b
  cp 5
- ld a,l
+ ld a,h
  jr c,core_attack_diag
  cp 4
  jr z,core_attack_found
@@ -212,10 +206,12 @@ core_attack_diag:
  cp 3
  jr z,core_attack_found
 core_attack_adjacent:
- ld a,e
- cp 1
+ ld a,(AT)
+ or 0x80
+ add a,c
+ cp l
  jr nz,core_attack_next
- ld a,l
+ ld a,h
  cp 6
  jr z,core_attack_found
  cp 1
@@ -231,12 +227,11 @@ core_attack_adjacent:
  xor c
  jp m,core_attack_found
 core_attack_next:
- pop hl
+ ld h,0x6d
  djnz core_attack_dir
  xor a
  ret
 core_attack_found:
- pop hl
  jp core_yes
 core_next_square:
  inc a
@@ -764,16 +759,9 @@ core_probe_lean:
  ld b,(hl)
  push bc
  push hl
- ld a,(CP)
- or a
- jr nz,core_probe_promote
+ ; This scratch position is read only for enemy attacks. A promotion
+ ; blocks exactly like its same-color pawn; full make still promotes.
  ld a,(GP)
- jr core_probe_place
-core_probe_promote:
- ld b,a
- ld a,(CS)
- or b
-core_probe_place:
  ld (hl),a
  ; Compute attacker C first; C=0 means the mover's cached king is Black.
  ld a,(CS)

@@ -7,8 +7,7 @@ s_out: EQU 0x7100
 s_hidden: EQU 0x7185
 n_acc: EQU 0x73e0
 n_sq: EQU 0x73e8
-n_op: EQU 0x73e9
-n_count: EQU 0x73eb
+n_value_only: EQU 0x73eb ; former output count; live only during NN
 n_hp: EQU 0x73ec
 ; Board-only cache is kept current by make/unmake write barriers.
 ; n_cache's former packed-snapshot allocation holds the feature target pointer.
@@ -20,15 +19,20 @@ n_mode: EQU s_api+113
 n_bias: EQU 0x73ee ; output-phase alias after input-delta scratch is dead
 n_remove: EQU 0x73ee
 n_new: EQU 0x73ef
+nn_evaluate_value:
+    LD A,1
+    JR n_begin
 video_tree_iy:
 nn_evaluate:
     XOR A
     LD (n_valid),A
 nn_evaluate_search:
+    XOR A
 ; Former unused mask: sixteen persistent direction outputs. Inference scratch
 ; ends at6FEF; CORE persistent data ends6FDF. No live q/path/undo alias.
 n_mask: EQU 0x73f0
 n_begin:
+    LD (n_value_only),A
     LD HL,n_acc
     LD (n_cache),HL
     LD HL,(s_api+24)
@@ -235,14 +239,24 @@ n_hstore:
     LD (DE),A
     INC DE
     DJNZ n_cliphidden
-    ; Full exact heads reclaim code space for selective search; weights unchanged.
+    ; BC streams both output spans, IY streams the immutable W2 rows.
+    ; Bias is the only persistent pointer spill; HL holds the signed dot.
+n_output_select:
+    LD A,(n_value_only)
+    OR A
+    JR Z,n_output_setup
+n_value_setup:
+    ; Same dot, scaling and mirror; bypass both policy spans.
+    LD BC,s_out+132
+    LD IY,MODEL+804+4*132
+    LD HL,MODEL+1400+2*132
+    JR n_output_bias
+n_output_setup:
+    LD BC,s_out
     LD IY,MODEL+804
     LD HL,MODEL+1400
+n_output_bias:
     LD (n_bias),HL
-    LD HL,s_out
-    LD (n_op),HL
-    LD A,149
-    LD (n_count),A
 n_output:
 n_dotstart:
     LD HL,(n_bias)
@@ -252,59 +266,36 @@ n_dotstart:
     INC HL
     LD (n_bias),HL
     EX DE,HL
-    LD C,0x85 ; low byte of s_hidden; all four bytes remain in page 0x6D
-n_dot:
-    LD A,(IY+0)
-    INC IY
-    LD E,A
-    ADD A,A
-    SBC A,A
-    LD D,A
-    PUSH HL
-    LD H,0x71
-    LD L,C
-    LD B,(HL)
-    INC C
-    POP HL
-    LD A,B
-    OR A
-    JR Z,n_mulend
-n_mul:
-    ; Peel the odd term, then add a doubled signed coefficient B/2 times.
-    SRL A
-    JR NC,n_mulpaired
-    ADD HL,DE ; ADD HL preserves the zero flag from SRL A.
-n_mulpaired:
-    LD B,A
-    JR Z,n_mulend
-    SLA E
-    RL D
-n_mulcheck:
-    ADD HL,DE
-    DJNZ n_mulcheck
-n_mulend:
-    LD A,C
-    CP 0x89
-    JR NZ,n_dot
-    LD C,0 ; preserve original completed-dot BC register result
-    LD B,4
-n_shift:
-    SRA H
-    RR L
-    DJNZ n_shift
-    LD A,L
-    LD E,H
-    INC E
-    JR Z,n_outnegative
-    DEC E
-    JR NZ,n_outoverflow
-    OR A
-    JP P,n_outstore
-    LD A,127
-    JR n_outstore
-n_outnegative:
-    CP 129
-    JR NC,n_outstore
+    LD A,(s_hidden)
+    LD E,(IY+0)
+    CALL n_mul
+    LD A,(s_hidden+1)
+    LD E,(IY+1)
+    CALL n_mul
+    LD A,(s_hidden+2)
+    LD E,(IY+2)
+    CALL n_mul
+    LD A,(s_hidden+3)
+    LD E,(IY+3)
+    CALL n_mul
+    LD DE,4
+    ADD IY,DE
+    ; Quotient fits in a signed byte exactly when H is F8..07. Compose
+    ; its nibbles directly, including floor for negative nonmultiples of 16.
+    LD A,H
+    ADD A,8
+    CP 16
+    JR NC,n_outoverflow
+    LD A,H
+    XOR L
+    AND 15
+    XOR L ; high nibble from L, low nibble from H; then swap
+    RLCA
+    RLCA
+    RLCA
+    RLCA
+    CP 128
+    JR NZ,n_outstore ; -128 uses the negative saturation below
 n_outoverflow:
     LD A,H
     ADD A,A
@@ -312,24 +303,53 @@ n_outoverflow:
     XOR 127
     OR 1 ; exact signed saturation, never emit -128
 n_outstore:
-    LD DE,(n_op)
-    LD (DE),A
-    INC DE
-    LD (n_op),DE
-n_nextout:
-    LD HL,n_count
-    DEC (HL)
-    LD A,(HL)
-    CP 16
-    JR NZ,n_output_contiguous
-    LD HL,n_mask
-    LD (n_op),HL
-n_output_contiguous:
-    OR A
+    LD (BC),A
+    INC C
+    JR Z,n_output_done ; F0..FF ends on byte wrap
+    LD A,C
+    CP 0x85 ; 00..84 inclusive, last byte is the value
     JR NZ,n_output
+    LD A,(n_value_only)
+    OR A
+    JR NZ,n_output_done
+    LD BC,n_mask
+    JR n_output
+n_output_done:
     LD A,(s_out+132)
     LD (s_api+21),A
     RET
+n_mul:
+    ; HL += signed E times unsigned A. ADD HL,DE preserves Z from SRL.
+    OR A
+    RET Z
+    LD D,0
+    BIT 7,E
+    JR Z,n_mulbit0
+    DEC D
+n_mulbit0:
+    SRL A
+    JR NC,n_mulnoadd0
+    ADD HL,DE
+n_mulnoadd0:
+    RET Z
+    SLA E
+    ; w and 2*w,4*w all fit signed8 (|w| <=31); D stays sign-extension.
+    SRL A
+    JR NC,n_mulnoadd1
+    ADD HL,DE
+n_mulnoadd1:
+    RET Z
+    SLA E
+n_mulbit:
+    SRL A
+    JR NC,n_mulnoadd
+    ADD HL,DE
+n_mulnoadd:
+    RET Z
+    SLA E
+    RL D
+    JR n_mulbit
+n_mulend:
 ; All policy, promotion and value heads are exact in both entry modes.
 n_square: EQU history_sq64
  ; Board write barrier. Legality probes temporarily invalidate tracking.
