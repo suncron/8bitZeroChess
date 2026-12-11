@@ -160,7 +160,8 @@ image_end:
     assert len(report['sources'])==23
     report.update(arena_contract='packed12-moves2-v1',api_address=0x6D00,board_address=0x6D80,legal_moves_address=0x6E00,legal_move_bytes=2,legal_move_capacity=256,undo_address=0x7000,gumbel_scratch=[0x6CD8,40],tree_address=0x7400,ramtop_reserved=0x6CD8)
     config=json.loads((HERE/'level_config.json').read_text())
-    report.update(level_count=config['level_count'],extra_level_multipliers=config['extra_level_multipliers'],targets_seconds=config['targets_seconds'],simulation_cap=config['simulation_cap'],tree_nodes=256,tree_node_bytes=12,maximum_depth=15,level_calibration='See supplied RELEASE.json',runtime_timer=config.get('runtime_timer'))
+    report.update(level_count=config['level_count'],extra_level_multipliers=config['extra_level_multipliers'],targets_seconds=config['targets_seconds'],simulation_cap=config['simulation_cap'],tree_nodes=256,tree_node_bytes=12,maximum_depth=16,maximum_mcts_path_depth=15,tactical_probe_frame=[0x71A8,16],tactical_frame_region=[0x7189,27],level_calibration='See supplied RELEASE.json',runtime_timer=config.get('runtime_timer'))
+    report.update(search_path_encoding='unsigned-byte-index-v2',search_path_region=[0x71c0,16],saturated_admission='deep-interior-one-recycled-unvisited-head-v1')
     report.update(model_format='ZPV1-v3',inputs=784,hidden=4,outputs=149,value_head=132,w2_offset=804,bias_offset=1400,lut_offset=1698,lut_bytes=83,lut_implicit_suffix_ones=173,direction_deltas=[16,-16,1,-1,17,15,-15,-17,33,31,18,14,-14,-18,-31,-33],physical_output_regions={'heads_0_132':[0x7100,133],'heads_133_148':[0x73f0,16]},hidden_region=[0x7185,4])
     (HERE/'native-build.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ('labels','sources')},indent=2))

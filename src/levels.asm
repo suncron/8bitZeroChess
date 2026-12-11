@@ -18,18 +18,8 @@ level_budget:
     DEC A
 level_valid:
     LD C,A
-    CP 6
-    JR C,level_table_index
-    LD A,5
-level_table_index:
-    ADD A,A
-    LD E,A
-    LD D,0
     LD HL,level_targets
-    ADD HL,DE
-    LD E,(HL)
-    INC HL
-    LD D,(HL)
+    CALL timer_lookup
     EX DE,HL
     LD A,C
     SUB 5
@@ -70,6 +60,13 @@ timer_begin:
     JR C,timer_valid
     XOR A
 timer_valid:
+    LD HL,timer_targets
+    CALL timer_lookup
+    LD (t_target),DE
+    LD A,1
+    LD (t_mode),A
+    RET
+timer_lookup:
     CP 6
     JR C,timer_index
     LD A,5
@@ -77,14 +74,10 @@ timer_index:
     ADD A,A
     LD E,A
     LD D,0
-    LD HL,timer_targets
     ADD HL,DE
     LD E,(HL)
     INC HL
     LD D,(HL)
-    LD (t_target),DE
-    LD A,1
-    LD (t_mode),A
     RET
 ; Z finish, NZ continue. Called ONLY after root simulation full backup.
 timer_poll:

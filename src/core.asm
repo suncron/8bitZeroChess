@@ -240,9 +240,15 @@ core_next_square:
  add a,8
  ret
 
+; Frame index (not resulting active ply): 0..15 remain at $7000.
+; Index 16 is only a temporary legal/EP probe at active ply 16.
+; Never use it to record the 16th permanent/tactical make (uses slot 15).
+CORE_PROBE16_ADDR: EQU 0x71a8
 core_undo_ptr:
  ld a,(CU)
 core_undo_index:
+ cp 16
+ jr z,core_undo_probe16
  ld l,a
  ld h,0
  ld de,0x7000
@@ -254,6 +260,9 @@ core_node_scaled:
  add hl,de
  push hl
  pop IY
+ ret
+core_undo_probe16:
+ ld iy,CORE_PROBE16_ADDR
  ret
 make_move:
  call core_undo_ptr
@@ -277,7 +286,7 @@ make_move:
  push IY
  pop de
  ld bc,7
- ; Undo records are 16-byte aligned; adding seven cannot carry.
+ ; Undo record addresses are 8-byte aligned (regular stride 16); OR 7 = +7.
  ld a,e
  or 7
  ld e,a

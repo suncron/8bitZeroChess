@@ -19,16 +19,14 @@ s_expand:
     LD (IY+3),0
 w_haslist:
     LD L,(IY+3)
-    LD H,0
     LD BC,0
 w_countloop:
     LD A,L
     OR A
     JR Z,w_counted
-    CALL s_node
+    CALL s_node_l
     INC BC
     LD L,(IY+4)
-    LD H,0
     JR w_countloop
 w_counted:
     LD (w_count),BC
@@ -92,11 +90,26 @@ w_partial:
     LD HL,(s_api+30)
     LD A,H
     OR A
-    JR Z,w_room
+    JR Z,w_allocate
     LD A,(s_api+17)
     OR 4
     LD (s_api+17),A
-    RET
+    ; Only extend a childless interior frontier; never evict for widening.
+    LD A,(s_depth)
+    CP 3
+    RET C
+    LD A,(IY+3)
+    OR A
+    RET NZ
+    CALL w_evict
+    RET NC
+    JR w_take_slot
+w_allocate:
+    LD A,L
+    INC HL
+    LD (s_api+30),HL
+w_take_slot:
+    LD (w_slot),A
 w_room:
     LD HL,0x8000
     LD (s_score),HL
@@ -104,29 +117,17 @@ w_room:
 w_find:
     CALL s_current
     LD L,(IY+3)
-    LD H,0
  w_existing:
     LD A,L
     OR A
     JR Z,w_missing
-    CALL s_node
+    CALL s_node_l
     LD HL,(s_mp)
     CALL m_decode
-    LD A,(IY+0)
-    AND 0x77
-    CP E
-    JR NZ,w_link
-    LD A,(IY+1)
-    AND 0x77
-    CP D
-    JR NZ,w_link
-    LD A,(IY+2)
-    AND 7
-    CP B
+    CALL p_match
     JR Z,w_findnext
 w_link:
     LD L,(IY+4)
-    LD H,0
     JR w_existing
 w_missing:
     CALL m_logit
@@ -157,19 +158,17 @@ w_findnext:
 w_epready:
     OR (IY+2)
     LD (IY+2),A
-    LD HL,(s_api+30)
-    LD (IY+3),L
-    PUSH HL
-    INC HL
-    LD (s_api+30),HL
-    POP HL
-    CALL s_node
+    LD A,(w_slot)
+    LD (IY+3),A
+    CALL s_node_a
     LD HL,(s_best)
     CALL m_decode
     LD (IY+0),E
     LD (IY+1),D
     LD (IY+2),B
-    LD (IY+3),0
+    XOR A
+    LD (IY+3),A
+    LD (IY+11),A
     LD HL,(s_start)
     LD (IY+4),L
     LD HL,(s_score)
@@ -190,6 +189,55 @@ w_prior:
     INC HL
     LD (w_count),HL
     JP w_admit
+; Walk newer owners only. Any head child is strictly newer than its
+; owner, hence cannot be an active node or violate topological reroot.
+; The old owner is not proved and becomes partial. An unexpanded,
+; zero-visit child has neither a proof nor outstanding backup statistics.
+; C=donor, B=owner survive s_node. Return carry/A=slot if detached.
+w_evict:
+    ; Root's head is its highest-index child (append then ascending reroot).
+    ; Exclude ALL immediate root child owners as well as the entire active path.
+    ; This also preserves their completeness for the next tree_prepare.
+    LD HL,TREE+3
+    LD A,(s_cur)
+    CP (HL)
+    JR NC,w_minready
+    LD A,(HL)
+w_minready:
+    LD (w_slot),A
+    LD B,255
+w_evnext:
+    DEC B
+    LD A,(w_slot)
+    CP B
+    RET NC
+    LD L,B
+    CALL s_node_l
+    BIT 7,(IY+2)
+    JR NZ,w_evnext
+    LD C,(IY+3)
+    LD A,C
+    OR A
+    JR Z,w_evnext
+    PUSH IY
+    LD L,C
+    CALL s_node_l
+    BIT 3,(IY+0)
+    JR NZ,w_evskip
+    LD A,(IY+5)
+    OR (IY+6)
+    JR NZ,w_evskip
+    LD A,(IY+4)
+    POP IY
+    LD (IY+3),A
+    SET 3,(IY+1)
+    LD A,C
+w_recycled:
+    SCF
+    RET
+w_evskip:
+    POP IY
+    JR w_evnext
 w_weight:
     EX DE,HL
     LD HL,(s_max)

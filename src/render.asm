@@ -69,13 +69,7 @@ render_rank:
 render_square:
     ld a,(iy+0)
     and 7
-    ld e,a
-    ld d,0
-    push hl
-    ld hl,render_piece_codes
-    add hl,de
-    ld a,(hl)
-    pop hl
+    call render_piece_code
     bit 3,(iy+0)
     jr z,render_white
     or 128
@@ -169,13 +163,7 @@ render_move_column:
     ld a,(iy+2)
     and 7
     jr z,render_move_space
-    ld e,a
-    ld d,0
-    push hl
-    ld hl,render_piece_codes
-    add hl,de
-    ld a,(hl)
-    pop hl
+    call render_piece_code
     ld (hl),a
 render_move_space:
     ld de,-3
@@ -320,6 +308,15 @@ render_human_text:
     defb 60,45,46,57,42
 render_black_text:
     defb 39,49,38,40,48
+render_piece_code:
+    ld e,a
+    ld d,0
+    push hl
+    ld hl,render_piece_codes
+    add hl,de
+    ld a,(hl)
+    pop hl
+    ret
 render_piece_codes:
     defb 0,53,51,39,55,54,48,0
 ; Clear only allocated character cells, never NEWLINEs.

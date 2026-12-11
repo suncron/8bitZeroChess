@@ -134,8 +134,7 @@ g_evaluate:
     PUSH BC
     PUSH IY
     LD L,(IY+0)
-    LD H,0
-    CALL s_node
+    CALL s_node_l
     LD HL,TREE+11
     CALL s_signed
     LD (s_fpu),HL
@@ -151,7 +150,6 @@ g_evaluate:
 g_choose:
     LD (g_eligible),A
     LD A,1
-    JP g_best
 g_best:
     LD (g_mode),A
     LD HL,-1024

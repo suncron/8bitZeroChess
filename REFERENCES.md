@@ -7,4 +7,3 @@
 - Charlie Robson, [zxtools](https://github.com/charlierobson/zxtools): BASIC conversion, native REM insertion and autostart.
 - Andrew Collier and contributors, [pyz80 1.3.0](https://pypi.org/project/pyz80/1.3.0/): Z80 assembler.
 - Simon Holdsworth, [ZX81 Tape Utilities](https://zx81stuff.org.uk/zx81/tapeutils/overview.html): cassette waveform generation.
-- [zx81putil](https://github.com/mcleod-ideafix/zx81putil): independent cassette decoding.

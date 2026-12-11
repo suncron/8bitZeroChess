@@ -32,8 +32,8 @@ For an ordinary game, start at levels 1–3. Levels 7–9 request two, four or e
 
 On one example, replying to `A2A3` from the starting position, original-ROM PAL measurements gave:
 
-- Level 1: about **19.4 seconds** of searching, with **55** completed passes.
-- Level 4: about **121.6 seconds** of searching, with **215** completed passes.
+- Level 1: about **19 seconds** of searching, with **53** completed passes.
+- Level 3: about **59 seconds** of searching, with **144** completed passes.
 
 These are measured search times for one position, not promises about the whole turn or other positions.
 

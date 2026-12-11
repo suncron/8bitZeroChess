@@ -8,6 +8,7 @@ tree_invalidate:
 r_invalidate:
     XOR A
     LD (r_valid),A
+r_reset_stats:
     LD (r_reused),A
     LD HL,0
     LD (r_inherited),HL
@@ -15,9 +16,7 @@ r_invalidate:
 tree_prepare:
 r_prepare:
     XOR A
-    LD (r_reused),A
-    LD HL,0
-    LD (r_inherited),HL
+    CALL r_reset_stats
     LD A,(r_valid)
     OR A
     JR Z,r_fresh
@@ -85,24 +84,11 @@ r_advance:
     jr Z,r_invalidate
     LD (s_iter),HL
     CALL s_node
-    LD A,(IY+0)
-    AND 0x77
-    LD B,A
-    LD A,(GAME_MOVES)
-    CP B
-    JR NZ,r_next
-    LD A,(IY+1)
-    AND 0x77
-    LD B,A
-    LD A,(GAME_MOVES+1)
-    CP B
-    JR NZ,r_next
-    LD A,(IY+2)
-    AND 7
-    LD B,A
+    LD DE,(GAME_MOVES)
     LD A,(GAME_MOVES+2)
     AND 7
-    CP B
+    LD B,A
+    CALL p_match
     JR Z,r_found
 r_next:
     LD L,(IY+4)
@@ -127,10 +113,8 @@ r_scan:
     LD A,(HL)
     OR A
     JR Z,r_scan_next
-    LD HL,(s_iter)
-    CALL s_node
+    CALL s_node_l
     LD L,(IY+3)
-    LD H,0
     CALL r_markchildren
     ; IY is dead until the next s_node; no restore is needed.
     LD HL,(s_iter)
@@ -204,13 +188,10 @@ r_markchildren:
     LD A,L
     OR A
     RET Z
-    PUSH HL
     LD H,0x6f
     LD (HL),1
-    POP HL
-    CALL s_node
+    CALL s_node_l
     LD L,(IY+4)
-    LD H,0
     JR r_markchildren
 r_remap:
     LD A,E

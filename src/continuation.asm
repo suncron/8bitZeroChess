@@ -1,5 +1,7 @@
 ; Iterative bounded tactical DFS, NEVER recursive on the ROM stack.
-; 16 absolute-ply frames x3 bytes at $7189..$71b8.
+; Nine relative-ply slots x3 bytes at $7189..$71a3 (inclusive).
+; q_left budgets eight total makes; base+8 cannot allocate another frame.
+; $71a8..$71b7 is reserved for the core legality/EP probe at active 16.
 ; Cursor: next eligible legal index (u16), high=$ff when exhausted; best signed8.
 ; Look one eligible sibling ahead while the parent list is still available.
 q_frames: EQU 0x7189
@@ -45,22 +47,19 @@ q_claim:
     LD A,0
     JP NZ,q_return
     CALL nn_evaluate_value
-    LD A,(s_api+5)
-    OR A
-    LD A,(s_api+21)
-    JR Z,q_white
-    NEG
+    CALL s_side_value
 q_white:
     LD (q_result),A
     LD A,(s_api+48)
-    CP 15 ; slot15 must remain available for legality probe make/unmake
+    CP 16 ; no real make may consume the extra probe frame
     JP NC,q_limit
     LD A,(q_left)
     OR A
     JP Z,q_limit
     CALL q_frame
-    LD (IY+0),0
-    LD (IY+1),0
+    XOR A
+    LD (IY+0),A
+    LD (IY+1),A
     LD A,(s_api+11)
     OR A
     LD A,(q_result)
@@ -179,11 +178,13 @@ q_markcut:
     LD (q_incomplete),A
     RET
 q_frame:
+    LD HL,q_base
     LD A,(s_api+48)
+    SUB (HL)
     LD L,A
     ADD A,A
     ADD A,L
-    ADD A,0x89
+    ADD A,q_frames & 255
     LD L,A
     LD H,0x71
     PUSH HL

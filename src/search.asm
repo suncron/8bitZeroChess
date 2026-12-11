@@ -266,20 +266,18 @@ n_dotstart:
     INC HL
     LD (n_bias),HL
     EX DE,HL
-    LD A,(s_hidden)
+    PUSH BC
+    LD BC,s_hidden
+n_dot_feature:
+    LD A,(BC)
     LD E,(IY+0)
     CALL n_mul
-    LD A,(s_hidden+1)
-    LD E,(IY+1)
-    CALL n_mul
-    LD A,(s_hidden+2)
-    LD E,(IY+2)
-    CALL n_mul
-    LD A,(s_hidden+3)
-    LD E,(IY+3)
-    CALL n_mul
-    LD DE,4
-    ADD IY,DE
+    INC IY
+    INC C
+    LD A,C
+    CP (s_hidden+4) & 255
+    JR NZ,n_dot_feature
+    POP BC
     ; Quotient fits in a signed byte exactly when H is F8..07. Compose
     ; its nibbles directly, including floor for negative nonmultiples of 16.
     LD A,H
@@ -485,7 +483,7 @@ s_fpu: EQU s_api+39
 s_rank: EQU s_api+41
 s_path: EQU 0x71c0
 s_depth: EQU 0x71e0
-s_budget: EQU 0x71e1
+w_slot: EQU 0x71e1 ; admission index, no longer a request copy
 s_cur: EQU 0x71e2
 s_best: EQU 0x71e4
 s_score: EQU 0x71e6
@@ -559,10 +557,8 @@ s_historysave:
     LD (q_nodes),HL
     LD (q_cuts),HL
     LD (q_incomplete),A
-    LD A,255
-    LD (s_api+18),A
-    LD (s_api+19),A
-    XOR A
+    DEC HL ; initial clears above left HL=0
+    LD (s_api+18),HL
     LD (s_api+20),A
     CALL tree_prepare
     CALL g_begin
@@ -572,7 +568,7 @@ s_sim:
     LD (s_depth),A
     LD HL,0
     LD (s_cur),HL
-    LD (s_path),HL
+    LD (s_path),A
 s_walk:
     CALL s_current
     IF S_V2_SOLVER
@@ -611,15 +607,9 @@ s_walk:
     LD (s_api+32),A
 s_depthok:
     LD A,C
-    ADD A,A
-    LD E,A
-    LD D,0
-    LD HL,s_path
-    ADD HL,DE
-    LD DE,(s_cur)
-    LD (HL),E
-    INC HL
-    LD (HL),D
+    CALL s_path_at
+    LD A,(s_cur)
+    LD (HL),A
     jr s_walk
 s_cached:
     LD A,(IY+11)
@@ -666,11 +656,7 @@ s_neural:
     CP 5
     JP Z,s_abort
     ; Public NN output/API21 stays raw WHITE. Convert once at consumption.
-    LD A,(s_api+5)
-    OR A
-    LD A,(s_api+21)
-    JR Z,s_white_consumed
-    NEG
+    CALL s_side_value
 s_white_consumed:
     LD (s_value),A
     CALL s_current ; node-address arithmetic preserves A
@@ -694,16 +680,9 @@ s_backstart:
 s_backup:
     ; Recover each index from SEARCH_PATH, not from clobbered core registers.
     LD A,(s_depth)
-    ADD A,A
-    LD E,A
-    LD D,0
-    LD HL,s_path
-    ADD HL,DE
-    LD E,(HL)
-    INC HL
-    LD D,(HL)
-    EX DE,HL
-    CALL s_node
+    CALL s_path_at
+    LD L,(HL)
+    CALL s_node_l
     IF S_V2_SOLVER
     CALL s_solve
     CALL p_proof
@@ -790,9 +769,19 @@ s_historyrestore:
     LD A,5
     LD (s_api+1),A
     RET
+s_path_at:
+    OR 0xc0 ; depths 0..15, one unsigned node index per ply
+    LD L,A
+    LD H,0x71
+    RET
     INCLUDE "reuse.asm"
 s_current:
     LD HL,(s_cur)
+    JR s_node
+s_node_a:
+    LD L,A
+s_node_l:
+    LD H,0
 s_node:
     LD D,H
     LD E,L
@@ -962,7 +951,7 @@ s_selectnext:
     LD (s_iter),HL
     LD A,L
     OR A
-    JP NZ,s_selectloop
+    JR NZ,s_selectloop
     RET
 s_qvalue:
     LD E,(IY+5)
@@ -1065,7 +1054,7 @@ s_dirpositive:
     JR s_dirsign
 s_dirknights:
     LD BC,4
-    LD HL,s_knights
+    LD HL,core_knights ; first four entries are the positive knight deltas
     CPIR
     JR NZ,s_dirdiagonal
     LD A,11
@@ -1095,8 +1084,6 @@ s_dirdone:
     POP DE
     POP BC
     RET
-s_knights:
-    DEFB 33,31,18,14
 s_square: EQU history_sq64
     INCLUDE "widening.asm"
 
@@ -1110,7 +1097,6 @@ s_solve:
     BIT 3,(IY+0)
     RET Z
     LD L,(IY+3)
-    LD H,0
     LD A,L
     OR A
     RET Z
@@ -1120,7 +1106,7 @@ s_solve:
     JR Z,s_solveloop
     LD B,0 ; incomplete child lists cannot establish universal LOSS
 s_solveloop:
-    CALL s_node
+    CALL s_node_l
     CALL p_proof
     CP 2
     JR Z,s_solvewin
@@ -1129,7 +1115,6 @@ s_solveloop:
     LD B,0
 s_solveall:
     LD L,(IY+4)
-    LD H,0
     LD A,L
     OR A
     JR NZ,s_solveloop
@@ -1155,18 +1140,16 @@ s_bestroot:
     DEC A
     LD A,(TREE+3)
     LD L,A
-    LD H,0
     JR NZ,s_root_proof_take
 s_root_proof_loop:
-    CALL s_node
+    CALL s_node_l
     CALL p_proof
     CP 2
     JR Z,s_root_proof_move
     LD L,(IY+4)
-    LD H,0
     JR s_root_proof_loop
 s_root_proof_take:
-    CALL s_node
+    CALL s_node_l
 s_root_proof_move:
     LD DE,s_api+18
     JP p_move
@@ -1182,6 +1165,13 @@ s_signed:
     ADD A,A
     SBC A,A
     LD H,A
+    RET
+s_side_value:
+    LD A,(s_api+5)
+    OR A
+    LD A,(s_api+21)
+    RET Z
+    NEG
     RET
     INCLUDE "continuation.asm"
 ; Packed node access contract. IY points to 12-byte node.
@@ -1199,6 +1189,21 @@ p_move:
     LD A,(IY+2)
     AND 7
     LD (DE),A
+    RET
+; Match exact decoded coordinates and promotion. E=from, D=to, B=promotion.
+; All flags/proofs embedded in the node are ignored. Z iff equal.
+p_match:
+    LD A,(IY+0)
+    AND 0x77
+    CP E
+    RET NZ
+    LD A,(IY+1)
+    AND 0x77
+    CP D
+    RET NZ
+    LD A,(IY+2)
+    AND 7
+    CP B
     RET
 ; Exact proof enum; value extremum alone NEVER establishes proof.
 ; A/F clobbered, all other registers preserved.
