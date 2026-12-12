@@ -41,6 +41,124 @@ def build():
     (HERE/'engine.asm').write_text('''    org 16514
     include "platform.inc"
 entry:
+    JP api_entry
+basic_entry:
+    PUSH AF
+    PUSH HL
+    LD A,(0x4007)
+    CP 55
+    JP Z,basic_illegal_entry
+    AND 7
+    ADD A,basic_command_table-0x4000
+    LD L,A
+    LD H,0x40
+    LD A,(HL)
+    LD (API),A
+    POP HL
+    POP AF
+    CALL api_entry
+    PUSH AF
+    LD A,(API)
+    JP basic_route
+basic_input_table:
+    ; CMD9/12 actions 0..6: redraw, search, STOP, side-switch, pause, illegal, INPUT
+    DEFB 29,46,38,42,42,55,35
+basic_command_table:
+    DEFB 7,12,7,0,9,7,11,7
+basic_route:
+    CP 9
+    JR Z,basic_input_action
+    CP 12
+    JR Z,basic_input_action
+    PUSH HL
+    PUSH DE
+    LD A,(0x4007)
+    LD D,A
+    LD A,C
+    LD C,29
+    LD E,A
+    LD A,D
+    CP 27
+    JR Z,basic_route_done
+    LD A,E
+    OR A
+    JR NZ,basic_status
+    LD A,D
+    CP 46
+    JR Z,basic_route_done
+    LD C,32
+    CP 42
+    JR NZ,basic_side
+    LD A,(API+117)
+    CP 3
+    JR NZ,basic_route_done
+basic_side:
+    LD A,(API+114)
+    OR A
+    JR Z,basic_route_done
+    LD C,46
+    JR basic_route_done
+basic_status:
+    LD C,32
+    CP 4
+    JR NZ,basic_terminal
+    LD A,D
+    CP 46
+    JR NZ,basic_route_done ; row already blank after render_board
+basic_illegal:
+    LD C,32
+    LD HL,basic_illegal_text
+    LD DE,236
+    LD B,7
+    JR basic_message
+basic_terminal:
+    DEC A
+    LD L,A
+    ADD A,A
+    ADD A,A
+    ADD A,A
+    ADD A,L
+    LD L,A
+    LD H,0
+    LD DE,basic_terminal_text
+    ADD HL,DE
+    LD DE,244
+    LD B,9
+basic_message:
+    PUSH BC
+    EX DE,HL
+    LD BC,(0x400C)
+    ADD HL,BC
+    EX DE,HL
+    POP BC
+basic_message_loop:
+    LD A,(HL)
+    LD (DE),A
+    INC HL
+    INC DE
+    DJNZ basic_message_loop
+basic_route_done:
+    POP DE
+    POP HL
+    JR basic_result
+basic_illegal_entry:
+    POP HL
+    PUSH HL
+    PUSH DE
+    JR basic_illegal
+basic_input_action:
+    PUSH HL
+    LD A,basic_input_table-0x4000
+    ADD A,C
+    LD L,A
+    LD H,0x40
+    LD C,(HL)
+    POP HL
+basic_result:
+    POP AF
+    LD A,C
+    RET
+api_entry:
     push iy
     push ix
     push af
@@ -136,6 +254,14 @@ frontend_turn:
     include "input.asm"
     include "book.asm"
     include "gumbel.asm"
+basic_illegal_text:
+    DEFB 46,49,49,42,44,38,49
+basic_terminal_text:
+    DEFB 40,45,42,40,48,50,38,57,42 ; CHECKMATE
+    DEFB 56,57,38,49,42,50,38,57,42 ; STALEMATE
+    DEFB 41,55,38,60,0,0,0,0,0    ; DRAW
+    DEFS 9                         ; blank (status 4)
+    DEFB 42,55,55,52,55,0,0,0,0    ; ERROR
 MODEL:
     include "model.inc"
 image_end:

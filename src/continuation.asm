@@ -190,3 +190,88 @@ q_frame:
     PUSH HL
     POP IY
     RET
+; Exact existential WIN on a childless ply-one record: certificate is
+; the executed legal mate reply, not retained as a second resident node.
+; Expanded+partial protects this leaf from eviction even after stats reset
+; and forces fresh initialization on a real move/reroot. Do not mark the
+; board terminal, don't touch links, and don't infer anything from misses.
+rp_check:
+    LD A,(s_depth)
+    DEC A
+    JR NZ,rp_no
+    LD A,(s_top)
+    OR A
+    JR NZ,rp_no
+    CALL s_current
+    LD A,(IY+5)
+    OR (IY+6)
+    JR NZ,rp_no
+    BIT 3,(IY+0)
+    JR NZ,rp_no
+    LD A,4
+    LD (q_left),A
+    CALL w_scaninit
+rp_scan:
+    LD HL,(s_mp)
+    CALL m_load
+    CALL make_move
+    LD A,(s_api+5)
+    CALL core_king_check
+    OR A
+    JR Z,rp_noncheck
+    CALL root_gen
+rp_checked:
+    LD A,(s_api+1)
+    CP 1
+    JR Z,rp_seed
+    CALL unmake_move
+    CALL root_gen
+    LD HL,q_left
+    DEC (HL)
+    JR Z,rp_no
+    JR rp_next
+rp_noncheck:
+    CALL unmake_move
+rp_next:
+    CALL w_scannext
+    JR NZ,rp_scan
+rp_no:
+    OR A
+    RET
+rp_seed:
+    CALL unmake_move
+    CALL s_current
+    SET 3,(IY+0)
+    SET 3,(IY+1)
+    SET 7,(IY+2)
+    LD (IY+11),127
+    LD HL,s_api+32
+    LD A,(HL)
+    CP 2
+    JR NC,rp_hit
+    LD (HL),2
+rp_hit:
+    LD A,127
+    SCF
+    RET
+
+; Final selection only. Keep the tournament winner unless the opponent
+; has exact WIN. Otherwise take the first resident without that theorem.
+; All known losses: the last resident remains in IY, a legal move.
+rp_final:
+    CALL g_selected_node
+    CALL p_proof
+    DEC A
+    RET NZ
+    LD A,(TREE+3)
+    LD L,A
+rp_unsampled:
+    CALL s_node_l
+    CALL p_proof
+    DEC A
+    RET NZ
+    LD L,(IY+4)
+    LD A,L
+    OR A
+    JR NZ,rp_unsampled
+    RET

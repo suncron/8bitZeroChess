@@ -73,7 +73,8 @@ core_init:
  ld a,1
  ld (GAME_NUMBER),a
  ld (API+66),a ; initial UI level, without a live BASIC POKE expression
- jp history_reset
+ call history_reset
+ jp history_work_from_board
 core_back:
  defb 4,2,3,5,6,3,2,4
 
@@ -1354,10 +1355,7 @@ history_search_count:
  ld (0x6d25),a
  ld a,(CI)
  ld (0x6d26),a
- ld hl,BOARD
- ld de,HWORK
- ld b,8
- call history_copy_row
+ call history_work_from_board
 history_path_loop:
  ld a,(0x6d26)
  or a
@@ -1396,6 +1394,11 @@ history_path_next:
  ld a,(IY+13)
  ld (0x6d26),a
  jr history_path_loop
+history_work_from_board:
+ ld hl,BOARD
+ ld de,HWORK
+ ld b,8
+ jp history_copy_row
 history_compare:
  ld hl,BOARD
  ld de,HWORK

@@ -46,14 +46,14 @@ def compact_source(source):
 # Dense BASIC labels allow each literal branch to use a one-character CODE
 # operand (ZX81 normal-font digits/letters). Only actual line labels and
 # literal GOTO/GOSUB operands are rewritten, never other literals or strings.
-START_LINE=24
+START_LINE=25
 BRANCH=re.compile(r'\b(GOTO|GOSUB)\s+(\d+)\b',re.I)
 
 def dense_source(source):
     pairs=[LINE.match(l) for l in source.splitlines() if l.strip()]
     numbers=[int(m[1]) for m in pairs]
     assert numbers[0]==1 and len(numbers)==len(set(numbers))
-    labels={1:1, **{n:START_LINE+i for i,n in enumerate(numbers[1:])}}
+    labels={1:1, **{10: 25, 25: 26, 30: 27, 60: 29, 70: 30, 80: 31, 90: 32, 96: 33, 100: 35, 120: 36, 130: 38, 170: 42, 180: 43, 190: 44, 200: 45, 610: 46, 620: 47, 630: 48, 650: 49, 750: 50, 760: 51, 800: 52, 810: 53, 850: 54, 860: 55}}
     assert list(labels)==sorted(labels) and max(labels.values())<=63
     def operand(m):
         n=labels[int(m[2])]

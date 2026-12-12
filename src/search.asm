@@ -531,9 +531,12 @@ s_fixed_limit:
     LD (s_api+126),HL
     ; Old dead low-byte request copy removed; API+126 is authoritative.
     IF S_V2_REPETITION
-    ; Exact restoration of replay scratch, including arbitrary incoming bytes.
-    ; 64 temporary stack bytes; no NN cache, offboard, or history-tail alias.
-    LD HL,0x7240
+    ; HWORK is often exactly the playable board packed into 64 bytes.
+    ; Borrow the proven-restored board as its rewind source only on equality;
+    ; the generic native-entry ABI still saves/restores arbitrary HWORK bytes.
+    CALL history_compare
+    JR Z,s_historymark
+    LD HL,HWORK
     LD B,32
 s_historysave:
     LD E,(HL)
@@ -541,7 +544,9 @@ s_historysave:
     LD D,(HL)
     INC HL
     PUSH DE
-    DJNZ s_historysave
+    DJNZ s_historysave ; load/inc/push/DJNZ have preserved the comparison flags
+s_historymark:
+    PUSH AF
     ENDIF
     XOR A
     LD (s_error),A
@@ -651,6 +656,8 @@ s_terminalunproven:
     ENDIF
     JR s_backup
 s_neural:
+    CALL rp_check
+    JR C,s_backstart
     CALL nn_evaluate_search
     LD A,(s_api+1)
     CP 5
@@ -753,7 +760,12 @@ s_finish:
     LD BC,3
     LDIR
     IF S_V2_REPETITION
-    LD HL,0x727f
+    POP AF
+    JR NZ,s_historyrestore_start
+    CALL history_work_from_board
+    JR s_historydone
+s_historyrestore_start:
+    LD HL,HWORK+63
     LD B,32
 s_historyrestore:
     POP DE
@@ -762,6 +774,7 @@ s_historyrestore:
     LD (HL),E
     DEC HL
     DJNZ s_historyrestore
+s_historydone:
     ENDIF
     LD A,(s_error)
     OR A

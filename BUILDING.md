@@ -1,17 +1,17 @@
 # Building MiniAZ
 
-`src/` contains all 23 build inputs, including the fixed deployment weights in `model.inc`. The build uses Python 3, uv with pyz80 1.3.0 already available locally, and zxtools. Set `ZX81_TEST_TOOLS` to the external directory containing `zxtools/bin-win/` (`zxtext2p.exe` and `zxtool.exe`). From `src/`, run:
+Use Windows with Git Bash, Python 3 and uv on `PATH`. Install or cache the external assembler in advance with `uv tool run --from pyz80==1.3.0 pyz80 --version`. Obtain the Windows binaries of [zxtools](https://github.com/charlierobson/zxtools/tree/1880692667e80681a7773d65fe34009bed21ef5b) separately. Set `ZX81_TEST_TOOLS` to the absolute directory containing `zxtools/bin-win/` (`zxtext2p.exe` and `zxtool.exe`). From `src/`, run:
 
 ```bash
 env -u PYTHONPATH PYTHONDONTWRITEBYTECODE=1 UV_OFFLINE=1 python -B -S build_p.py
 ```
 
-The builder emits the runnable `MINIAZ.p`, generated assembly, native binary and labels, BASIC converter listing and reports. The native payload starts at address 16514 and at P-file offset 121. The P-image is 11,274 bytes. `RELEASE.json` lists the exact source and distribution hashes. Compare your rebuilt P and native hashes with `build_spec.artifacts`.
+`src/` contains all 23 build inputs, including `model.inc` with the fixed deployment weights. The builder emits `src/MINIAZ.p`, generated assembly, native binary and labels, a BASIC converter listing and reports. The root `MINIAZ.p` is ready to run and is not a build input. The image is 11,271 bytes; its 10,621-byte native payload starts at address 16514 and P-file offset 121. `RELEASE.json` lists the exact source, distribution and expected artifact hashes. The embedded model is the native binary from label `MODEL` to `image_end` (subtract the native origin to obtain binary offsets).
 
 ## Search and display
 
-The engine uses 256 twelve-byte nodes. At capacity, selected childless interior positions can gain a new resident child by reclaiming an unvisited leaf elsewhere, without discarding visit statistics or proven results. The main tree traversal remains bounded to 15 halfmoves; tactical continuation can reach a 16th halfmove. Root Gumbel selection samples up to eight distinct candidates and narrows them in successive rounds; below the root, selection uses PUCT. The original ZX81 ROM supplies the clock. Levels 1–6 use elapsed frame targets; levels 7–9 extend the same search using the completed simulation count at the level-6 boundary, capped at 65,535.
+The engine uses 256 twelve-byte nodes. At capacity, selected childless interior positions can gain a new resident child by reclaiming an unvisited leaf elsewhere, without discarding visit statistics or proven results. Main tree traversal is bounded to 15 halfmoves; tactical continuation can reach the 16th. Root Gumbel selection samples up to eight distinct candidates and narrows them in successive rounds; below the root, selection uses PUCT. Tactical evaluations compute only the value head when move policy is not needed; full evaluations return all 149 outputs.
 
-Tactical evaluations compute just the value head when move policy is not needed. Dedicated full evaluations still return all 149 outputs. The engine also reduces the work spent checking and extending tactical lines.
+On eligible childless nodes one move from the root, a bounded probe tests up to four legal checking replies. An actual checkmate is backed up as a proven win for the replying side; a miss proves nothing. Final selection keeps the tournament winner unless the opponent has a proven win there, in which case it can select another resident root move. This is not an exhaustive mate-in-one scan of every root candidate.
 
-Foreground search renders the nine board rows and `THINKING`, with the rest of the display in the border. Input and pondering use the full 24-row display. Validation on the original PAL ZX81 ROM in a headless setup covered boot, timed replies at levels 1 and 3, tree expansion after saturation, and keyboard controls. The ZIP builds back to the exact P-file. No physical hardware test or full timing sweep was performed.
+The ZX81 ROM supplies the clock. Levels 1–6 use elapsed frame targets; levels 7–9 extend the same search using the completed simulation count at the level-6 boundary, capped at 65,535. Foreground search displays the nine board rows and `THINKING`, with the rest of the screen in the border. Input and pondering use the full 24-row display.

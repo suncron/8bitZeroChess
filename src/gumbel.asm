@@ -265,7 +265,7 @@ g_final:
     LD A,(g_active)
 g_final_mask:
     CALL g_choose
-    CALL g_selected_node
+    CALL rp_final
     LD DE,s_api+18
     JP p_move
 g_noise:
