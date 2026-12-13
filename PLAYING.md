@@ -32,8 +32,8 @@ For an ordinary game, start at levels 1–3. Levels 7–9 request two, four or e
 
 In a PAL original-ROM test, replies to `A2A3` from the starting position used:
 
-- Level 1: **75** completed passes in about **19 seconds** of search time at the nominal 3.25 MHz clock.
-- Level 3: **252** completed passes in about **60 seconds** of search time at the nominal 3.25 MHz clock.
+- Level 1: **76** completed passes in about **19 seconds** of search time at the nominal 3.25 MHz clock.
+- Level 3: **246** completed passes in about **60 seconds** of search time at the nominal 3.25 MHz clock.
 
 These measurements cover one position, not the whole turn or other positions.
 

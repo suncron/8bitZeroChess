@@ -1,54 +1,38 @@
 {
-  "release": "zx81-mini-az-20261213-r9-selective",
-  "program": "MiniAZ",
-  "target": "Sinclair ZX81 with 16 KiB RAM expansion",
-  "p_file_bytes": 11260,
-  "native_bytes": 10610,
-  "native_origin": 16514,
-  "native_end_exclusive": 27124,
-  "model_sha256": "8205f2174f69010b93ca63e9f0fcfa449b604f625a0933f67cc4b2974e2f929e",
-  "expected_build_sha256": {
-    "MINIAZ.p": "b3c2886bff1159a5ed0d3785c72e38a89ff490fa0174313081ac61a4815414dd",
-    "engine.bin": "45554be19b7fc26745002eaa34ced2eb82577157f84e017b982d7638f74de48a",
-    "engine.labels.json": "a6af759c481737515232195b5243c35554a34cdf160d22c5345caaa2ea269cd2",
-    "MINIAZ.bas": "508a9920c82a526cdc4c8649f1795f34be20ebccde77dc0069ad4105b27ec2c6"
+  "build_spec": {
+    "artifacts": {
+      "MINIAZ.p": "fcc2bd9da746c7a3a595f6b09572a5191803810d7fd182697da022389c286654",
+      "embedded_model": "a122a5fc2d9724b3cb511efb7a3c03a5e11a46d1da494d75e185b2c8062a81b9",
+      "engine.bin": "ed7497822f5ded152a25ad8765eaa98fafcbc67e993ca336b47d59e9af838d04",
+      "engine.labels.json": "a6af759c481737515232195b5243c35554a34cdf160d22c5345caaa2ea269cd2"
+    },
+    "embedded_model_extent": {
+      "native_offsets": [
+        8829,
+        10610
+      ],
+      "sha256": "a122a5fc2d9724b3cb511efb7a3c03a5e11a46d1da494d75e185b2c8062a81b9"
+    },
+    "native_bytes": 10610,
+    "native_origin": 16514,
+    "p_bytes": 11260,
+    "p_payload_offset": 121,
+    "zxtools_sha256": {
+      "zxtext2p.exe": "b9823b4771ef854464fbee226de0642831074fccf4e2bb033500677d7db0a3e8",
+      "zxtool.exe": "600bdc1d5570b494f7ef655b7ea5d032d93c3eecbf5815abcb9737347e815dfa"
+    }
   },
-  "source_sha256": {
-    "src/basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
-    "src/book.asm": "9dc2faac93842ace7169902c5c98f3f9efa834ed20f10bb720e3d50e470ff373",
-    "src/build_native.py": "8eea3080c003cf3cbd0212a0e5b8abfeb7d030c140c73168f072755c4d340ae4",
-    "src/build_p.py": "ab51eaa7250ded39706f03bd62698f48381525b1176c55c8da5f4f5aab7850ff",
-    "src/continuation.asm": "9242241bef98f03b495867dc7616883a5fd2eb2d9598b57a3158d8bdd2c43837",
-    "src/core.asm": "5e5a80eb7a865f21372e247cffa704796e3643f69ff292e1f69ac9a66ae7ab6c",
-    "src/display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
-    "src/gumbel.asm": "b0213ab2a75502ec8bbec430046c06ec08770cc038583935ce8d755056b409d0",
-    "src/input.asm": "f0a77a017a094e9f392b1f9b5534956cb2f8e52061d13048eb6f7fd996bd3467",
-    "src/level_config.json": "d6f4d6b66c78cab6323dd777afde5e56a9d65a254851e2d797b4536f222a57ad",
-    "src/levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
-    "src/model.inc": "f2625b9ac3a6bd87c633fc6f896b087186b016145cc37e73f44552426c20e630",
-    "src/platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
-    "src/ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
-    "src/render.asm": "fd663b6eb61b495fac2b47a08ff8139365e6a1f7375156e002451c8a1fd1bb9e",
-    "src/reserve.asm": "21132f88abbec9bb15efe80fef0609d516ab58914d6168bb58bb4df1738e7aca",
-    "src/reuse.asm": "b7d7c8b8edd0e1a3fc4b08c006d8fa23e065c4423acbf4f2e5a73445f0386e9b",
-    "src/search.asm": "a1cdab85496b1ea0b616cb8f9f4d454fb75b434f2d96cf29495600d2cbd3ad27",
-    "src/search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
-    "src/tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
-    "src/ui.bas": "21377cedc2e2c2c2097acd3612cb4c70e9ac68f341ce221e989101be35e14e6b",
-    "src/video.asm": "721401482cb674d10070c14c0285caf7bb22ad490396b41854d19621d73d466f",
-    "src/widening.asm": "19b83b68144f73d0d34c5448f590ea9a8bbcba6ced2fdc409a2b2b8fa676ab04"
-  },
-  "distribution_sha256": {
+  "distribution_sha256_excluding_this_manifest": {
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     ".gitignore": "0745ca530863deaa97c6225f58a9e7e3f6dd42ba0d46217e4f84af1cdfcffb6a",
-    "BUILDING.md": "99c6e861cfeef32ab443ae868ac660254f2be347388630182993b653fa15d448",
+    "BUILDING.md": "c8c01980a9d23b745ca1a4fe30720a9a9bda2f223225b62a047a343c2d1b0a5f",
     "LOADING.md": "929bee91de931375eb9c22c46e60fecfb7bf1f0557cc924584226c5a969903a6",
     "MINIAZ.bas": "508a9920c82a526cdc4c8649f1795f34be20ebccde77dc0069ad4105b27ec2c6",
-    "MINIAZ.p": "b3c2886bff1159a5ed0d3785c72e38a89ff490fa0174313081ac61a4815414dd",
-    "PLAYING.md": "a15adced98954d7df765bba00db30b3dd3f4bc316442d6bca63c668b483ec2e6",
+    "MINIAZ.p": "fcc2bd9da746c7a3a595f6b09572a5191803810d7fd182697da022389c286654",
+    "PLAYING.md": "fe5d115b6ddddaca399fd4db26ecca890c43e0fbe9161ec58b941ba662bc0794",
     "README.md": "c8a8ab251e64d53c6e0902a02cfa8514579dbfd250b0fd7c31dc3254168c610c",
     "REFERENCES.md": "f6ec4cd96dcc3a432a7c2a11748101f8d9be6d480fab61bec438411fa998cfac",
-    "RELEASE-NOTES.md": "bbf1d7daef54af1c0712ff4e4b87ddbac5a6b57169c15327c7602a4cb908f305",
+    "RELEASE-NOTES.md": "3baa748d43be2820408c9c2b8b322ee282a53c771b24abcbdb4b4b256a39840c",
     "src/basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
     "src/book.asm": "9dc2faac93842ace7169902c5c98f3f9efa834ed20f10bb720e3d50e470ff373",
     "src/build_native.py": "8eea3080c003cf3cbd0212a0e5b8abfeb7d030c140c73168f072755c4d340ae4",
@@ -58,9 +42,9 @@
     "src/display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
     "src/gumbel.asm": "b0213ab2a75502ec8bbec430046c06ec08770cc038583935ce8d755056b409d0",
     "src/input.asm": "f0a77a017a094e9f392b1f9b5534956cb2f8e52061d13048eb6f7fd996bd3467",
-    "src/level_config.json": "d6f4d6b66c78cab6323dd777afde5e56a9d65a254851e2d797b4536f222a57ad",
+    "src/level_config.json": "fd0b7efb1a725ff09b397748654ccf2e575df02cf540ff71f188c41e20d9429b",
     "src/levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
-    "src/model.inc": "f2625b9ac3a6bd87c633fc6f896b087186b016145cc37e73f44552426c20e630",
+    "src/model.inc": "eb4285168b354515dbecf52d3f5725ed5a8600ff48eecd07612f70888bbaea2f",
     "src/platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
     "src/ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
     "src/render.asm": "fd663b6eb61b495fac2b47a08ff8139365e6a1f7375156e002451c8a1fd1bb9e",
@@ -73,26 +57,31 @@
     "src/video.asm": "721401482cb674d10070c14c0285caf7bb22ad490396b41854d19621d73d466f",
     "src/widening.asm": "19b83b68144f73d0d34c5448f590ea9a8bbcba6ced2fdc409a2b2b8fa676ab04"
   },
-  "verification": {
-    "fixed_work_cases": 16,
-    "r9_search_t_states": 567956199,
-    "search_t_states": 443677300,
-    "pal_rom": {
-      "1": {
-        "r9_completed_passes": 57,
-        "completed_passes": 75,
-        "target_rom_ticks": 956,
-        "search_t_states": 63292810
-      },
-      "3": {
-        "r9_completed_passes": 193,
-        "completed_passes": 252,
-        "target_rom_ticks": 2970,
-        "search_t_states": 196276695
-      }
-    },
-    "independent_full_head_positions": 8,
-    "overlong_input_returned_to_prompt": true,
-    "physical_hardware_test": false
-  }
+  "release": "zx81-mini-az-20261213-r10",
+  "source_sha256": {
+    "basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
+    "book.asm": "9dc2faac93842ace7169902c5c98f3f9efa834ed20f10bb720e3d50e470ff373",
+    "build_native.py": "8eea3080c003cf3cbd0212a0e5b8abfeb7d030c140c73168f072755c4d340ae4",
+    "build_p.py": "ab51eaa7250ded39706f03bd62698f48381525b1176c55c8da5f4f5aab7850ff",
+    "continuation.asm": "9242241bef98f03b495867dc7616883a5fd2eb2d9598b57a3158d8bdd2c43837",
+    "core.asm": "5e5a80eb7a865f21372e247cffa704796e3643f69ff292e1f69ac9a66ae7ab6c",
+    "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
+    "gumbel.asm": "b0213ab2a75502ec8bbec430046c06ec08770cc038583935ce8d755056b409d0",
+    "input.asm": "f0a77a017a094e9f392b1f9b5534956cb2f8e52061d13048eb6f7fd996bd3467",
+    "level_config.json": "fd0b7efb1a725ff09b397748654ccf2e575df02cf540ff71f188c41e20d9429b",
+    "levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
+    "model.inc": "eb4285168b354515dbecf52d3f5725ed5a8600ff48eecd07612f70888bbaea2f",
+    "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
+    "ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
+    "render.asm": "fd663b6eb61b495fac2b47a08ff8139365e6a1f7375156e002451c8a1fd1bb9e",
+    "reserve.asm": "21132f88abbec9bb15efe80fef0609d516ab58914d6168bb58bb4df1738e7aca",
+    "reuse.asm": "b7d7c8b8edd0e1a3fc4b08c006d8fa23e065c4423acbf4f2e5a73445f0386e9b",
+    "search.asm": "a1cdab85496b1ea0b616cb8f9f4d454fb75b434f2d96cf29495600d2cbd3ad27",
+    "search_v2_params.inc": "7948986cb9c42c223ba0da2e18270a0f746367c9c42f061e9d210cb194d779f0",
+    "tool_paths.py": "16e2213ca6623ad8bcd159f35126db66b5fef8aea28e5b48ff629fb9af73724d",
+    "ui.bas": "21377cedc2e2c2c2097acd3612cb4c70e9ac68f341ce221e989101be35e14e6b",
+    "video.asm": "721401482cb674d10070c14c0285caf7bb22ad490396b41854d19621d73d466f",
+    "widening.asm": "19b83b68144f73d0d34c5448f590ea9a8bbcba6ced2fdc409a2b2b8fa676ab04"
+  },
+  "target": "Sinclair ZX81 with 16 KiB RAM expansion"
 }

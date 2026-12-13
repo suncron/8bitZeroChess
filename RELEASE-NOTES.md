@@ -1,6 +1,6 @@
-# MiniAZ r9 — selective policy
+# MiniAZ r10
 
-MiniAZ computes policy outputs on demand during tree search. The r9 neural weights, game controls and thinking-level targets are unchanged. The P-file uses 11,260 bytes for the Sinclair ZX81 with a 16 KiB RAM expansion.
+MiniAZ for the Sinclair ZX81 with a 16 KiB RAM expansion has updated neural-network weights. The selective-policy search, rules, controls and thinking-level targets are unchanged from the previous release. The P-file remains 11,260 bytes.
 
 - `MINIAZ.p`: ready-to-load program. See [Loading](LOADING.md) and [Playing](PLAYING.md).
 - `MINIAZ.bas` and `src/`: readable BASIC listing, Z80 sources, fixed deployment weights and build scripts.
@@ -8,6 +8,4 @@ MiniAZ computes policy outputs on demand during tree search. The r9 neural weigh
 
 ## Verification
 
-The new build used 21.9% fewer Z80 search cycles across 16 equal-work comparisons with r9. Legal scores, tree states and selected moves matched in those comparisons. At unchanged PAL ROM time targets, the tested position completed 75 instead of 57 search passes at level 1 and 252 instead of 193 at level 3. These figures measure search work, not playing strength.
-
-Headless original-ROM checks covered boot, a book reply, timed non-book replies, Undo, first-key cancellation of pondering, STOP/RUN, promotion, draw claims and rejection of an overlong input. The sources reproduce the P-file, native payload, labels and BASIC listing byte for byte. No physical ZX81 hardware test was performed.
+The distributed sources reproduce the P-file, native payload and labels byte for byte. Original PAL ZX81 ROM tests covered cold boot, a book reply without tree search, timed non-book replies at levels 1 and 3, Undo, first-key cancellation of pondering, STOP/RUN, promotion, draw claims and rejection of an overlong input. The evaluator matched an independent integer implementation in eight positions. An independently refereed level-1 keyboard game reached a rules ending after 33 halfmoves. That was a functional test, not a playing-strength comparison. No physical ZX81 hardware test was performed.
