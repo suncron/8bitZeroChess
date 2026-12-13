@@ -9,13 +9,14 @@ input_begin:
     call book_mix
     xor a
     ld (0x6d0f),a
-    ld (0x6d75),a
+    ld l,a ; clear action, packed with prior status below
     ld a,(0x6d01)
     cp 4
     jr c,input_terminal_save
     xor a
 input_terminal_save:
-    ld (0x6d76),a
+    ld h,a
+    ld (0x6d75),hl
     ld (0x6d01),a
     ret
 input_find:
@@ -40,11 +41,12 @@ input_find:
     add hl,de
     jr input_find
 input_number:
-    ld de,5
+    ld e,5
     jr input_skip
 input_for:
-    ld de,17
+    ld e,17
 input_skip:
+    ld d,0
     add hl,de
     jr input_find
 input_longname:
@@ -141,27 +143,25 @@ input_square:
     ; Default queen only for a pawn arriving on the last rank.
     xor a
     ld (CP),a
-    ld a,(CF)
-    or 128
-    ld e,a
-    ld d,0x6d
-    ld a,(de)
+    ld hl,CF
+    ld l,(hl)
+    set 7,l
+    ld a,(hl)
     and 7
     cp 1
-    jp nz,input_commit
+    jr nz,input_commit
     ld a,(CT)
     and 0x70
     jr z,input_queen
     cp 0x70
-    jp nz,input_commit
+    jr nz,input_commit
 input_queen:
     ld a,5
     jr input_try
 input_promotion:
     ld a,(hl)
     ld hl,input_promotions
-    ld b,4
-    ld c,2
+    ld bc,0x0402
 input_promo_loop:
     cp (hl)
     jr z,input_promo_found
@@ -173,7 +173,12 @@ input_promo_found:
     ld a,c
 input_try:
     ld (CP),a
-    jp input_commit
+input_commit:
+    call core_try
+    ld a,(0x6d01)
+    cp 4
+    jp z,input_bad_action
+    ret
 input_bad_pop:
     pop de
     jr input_illegal
@@ -266,9 +271,4 @@ input_selected_commit:
     ld de,CF
     ld bc,3
     ldir
-input_commit:
-    call core_try
-    ld a,(0x6d01)
-    cp 4
-    jr z,input_bad_action
-    ret
+    jp input_commit

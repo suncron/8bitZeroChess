@@ -1,13 +1,13 @@
-# MiniAZ r9 — 2026-12-13
+# MiniAZ r9 — selective policy
 
-MiniAZ for the Sinclair ZX81 with a 16 KiB RAM expansion now ships with updated neural-network weights trained through self-play. Only the embedded model data changed in `MINIAZ.p`; the rules, search code, level settings, opening book and controls are unchanged.
-
-## Files
+MiniAZ computes policy outputs on demand during tree search. The r9 neural weights, game controls and thinking-level targets are unchanged. The P-file uses 11,260 bytes for the Sinclair ZX81 with a 16 KiB RAM expansion.
 
 - `MINIAZ.p`: ready-to-load program. See [Loading](LOADING.md) and [Playing](PLAYING.md).
-- `src/`: BASIC and Z80 assembly, fixed model weights, and build scripts. See [Building](BUILDING.md) and [References](REFERENCES.md).
-- `RELEASE.json`: SHA-256 checksums for the distributed files and expected build outputs.
+- `MINIAZ.bas` and `src/`: readable BASIC listing, Z80 sources, fixed deployment weights and build scripts.
+- `RELEASE.json`: SHA-256 checksums for the distributed files and expected build outputs. See [Building](BUILDING.md) and [References](REFERENCES.md).
 
 ## Verification
 
-The distributed sources reproduce the P-file, native payload and symbol map byte for byte. Original PAL ZX81 ROM tests covered cold boot, a book reply without starting tree search, timed non-book replies at levels 1, 3 and 4, and Undo. The Z80 evaluator matched an independent integer implementation on all four hidden units and 149 outputs in eight positions. Physical ZX81 hardware was not tested.
+The new build used 21.9% fewer Z80 search cycles across 16 equal-work comparisons with r9. Legal scores, tree states and selected moves matched in those comparisons. At unchanged PAL ROM time targets, the tested position completed 75 instead of 57 search passes at level 1 and 252 instead of 193 at level 3. These figures measure search work, not playing strength.
+
+Headless original-ROM checks covered boot, a book reply, timed non-book replies, Undo, first-key cancellation of pondering, STOP/RUN, promotion, draw claims and rejection of an overlong input. The sources reproduce the P-file, native payload, labels and BASIC listing byte for byte. No physical ZX81 hardware test was performed.

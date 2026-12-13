@@ -91,9 +91,8 @@ w_partial:
     LD A,H
     OR A
     JR Z,w_allocate
-    LD A,(s_api+17)
-    OR 4
-    LD (s_api+17),A
+    LD HL,s_api+17
+    SET 2,(HL) ; capacity-full branch no longer needs the allocated count
     ; Only extend a childless interior frontier; never evict for widening.
     LD A,(s_depth)
     CP 3
@@ -252,8 +251,7 @@ w_delta:
     LD DE,1 ; lossless implicit suffix: all differences >=83 have weight1
     CP 83
     RET NC
-    LD E,A
-    LD D,0
+    LD E,A ; D is already zero from DE=1
     LD HL,MODEL+1698
     ADD HL,DE
     LD E,(HL)

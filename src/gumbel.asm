@@ -45,10 +45,8 @@ g_random_store:
     AND 63
     RET
 g_init:
-    LD HL,g_left
-    LD (HL),1
-    INC HL
-    LD (HL),1
+    LD HL,0x0101
+    LD (g_left),HL ; consecutive g_left/g_extra bytes
     XOR A
     LD (g_mask),A
     LD A,8
@@ -266,8 +264,7 @@ g_final:
 g_final_mask:
     CALL g_choose
     CALL rp_final
-    LD DE,s_api+18
-    JP p_move
+    JP s_root_proof_move ; shared move-output tail
 g_noise:
     DEFB -25,-21,-19,-17,-16,-14,-13,-12,-11,-10,-9,-9,-8,-7,-6,-6
     DEFB -5,-4,-3,-3,-2,-1,-1,0,1,1,2,3,3,4,5,6

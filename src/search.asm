@@ -7,7 +7,7 @@ s_out: EQU 0x7100
 s_hidden: EQU 0x7185
 n_acc: EQU 0x73e0
 n_sq: EQU 0x73e8
-n_value_only: EQU 0x73eb ; former output count; live only during NN
+n_output_mode: EQU 0x73eb ; 0=full, 1=Value only, 2=Value and lazy policy
 n_hp: EQU 0x73ec
 ; Board-only cache is kept current by make/unmake write barriers.
 ; n_cache's former packed-snapshot allocation holds the feature target pointer.
@@ -26,13 +26,13 @@ video_tree_iy:
 nn_evaluate:
     XOR A
     LD (n_valid),A
+    JR n_begin
 nn_evaluate_search:
-    XOR A
-; Former unused mask: sixteen persistent direction outputs. Inference scratch
-; ends at6FEF; CORE persistent data ends6FDF. No live q/path/undo alias.
+    LD A,2
+; Sixteen direction outputs, in a separate span from the square heads.
 n_mask: EQU 0x73f0
 n_begin:
-    LD (n_value_only),A
+    LD (n_output_mode),A
     LD HL,n_acc
     LD (n_cache),HL
     LD HL,(s_api+24)
@@ -88,11 +88,9 @@ n_vw2:
     JR NZ,n_vw2
     JR n_vb2_start
 n_error:
-    LD A,5
-    LD (s_api+1),A
     LD A,1
     LD (s_api+36),A
-    RET
+    JP dispatch_invalid ; status 5, no flag changes
 n_vb2_start:
     LD B,149
 n_vb2:
@@ -152,12 +150,11 @@ n_seed:
     LD (n_sq),A
 n_boardloop:
     LD A,(n_sq)
-    AND 56
-    ADD A,A
     LD E,A
-    LD A,(n_sq)
     AND 7
-    OR E
+    NEG
+    ADD A,E
+    ADD A,E ; 2*square-file = rank*16+file
     OR 128
     LD E,A
     LD D,0x6d
@@ -242,9 +239,21 @@ n_hstore:
     ; BC streams both output spans, IY streams the immutable W2 rows.
     ; Bias is the only persistent pointer spill; HL holds the signed dot.
 n_output_select:
-    LD A,(n_value_only)
+    LD A,(n_output_mode)
     OR A
     JR Z,n_output_setup
+    DEC A
+    JR Z,n_value_setup
+    ; -128 is outside the clip range. Invalidate once per activation, after
+    ; legal generation; only s_logit can populate these private cache entries.
+    LD HL,s_out
+    LD DE,s_out+1
+    LD BC,131
+    CALL n_invalidate
+    LD HL,n_mask
+    LD DE,n_mask+1
+    LD C,15
+    CALL n_invalidate
 n_value_setup:
     ; Same dot, scaling and mirror; bypass both policy spans.
     LD BC,s_out+132
@@ -258,6 +267,26 @@ n_output_setup:
 n_output_bias:
     LD (n_bias),HL
 n_output:
+    CALL n_dotstart
+    LD (BC),A
+    INC C
+    JR Z,n_output_done ; F0..FF ends on byte wrap
+    LD A,C
+    CP 0x85 ; 00..84 inclusive, last byte is the value
+    JR NZ,n_output
+    LD A,(n_output_mode)
+    OR A
+    JR NZ,n_output_done
+    LD BC,n_mask
+    JR n_output
+n_output_done:
+    LD A,(s_out+132)
+    LD (s_api+21),A
+    RET
+n_invalidate:
+    LD (HL),128
+    LDIR
+    RET
 n_dotstart:
     LD HL,(n_bias)
     LD E,(HL)
@@ -293,29 +322,44 @@ n_dot_feature:
     RLCA
     RLCA
     CP 128
-    JR NZ,n_outstore ; -128 uses the negative saturation below
+    RET NZ ; -128 uses the negative saturation below
 n_outoverflow:
     LD A,H
     ADD A,A
     SBC A,A
     XOR 127
     OR 1 ; exact signed saturation, never emit -128
-n_outstore:
-    LD (BC),A
-    INC C
-    JR Z,n_output_done ; F0..FF ends on byte wrap
-    LD A,C
-    CP 0x85 ; 00..84 inclusive, last byte is the value
-    JR NZ,n_output
-    LD A,(n_value_only)
-    OR A
-    JR NZ,n_output_done
-    LD BC,n_mask
-    JR n_output
-n_output_done:
-    LD A,(s_out+132)
-    LD (s_api+21),A
-    RET
+   RET
+; HL is the physical slot. Resolve its row once and share the full dot kernel.
+; Preserve all caller state needed by the move decoder; IX is ROM-owned.
+n_policy_miss:
+   PUSH DE
+   PUSH IY
+   PUSH HL
+   LD A,L
+   BIT 1,H
+   JR Z,n_policy_row
+   SUB 0xF0-133
+n_policy_row:
+   LD L,A
+   LD H,0
+   ADD HL,HL
+   PUSH HL
+   LD DE,MODEL+1400
+   ADD HL,DE
+   LD (n_bias),HL
+   POP HL
+   ADD HL,HL
+   LD DE,MODEL+804
+   ADD HL,DE
+   PUSH HL
+   POP IY
+   CALL n_dotstart
+   POP HL
+   LD (HL),A
+   POP IY
+   POP DE
+   RET
 n_mul:
     ; HL += signed E times unsigned A. ADD HL,DE preserves Z from SRL.
     OR A
@@ -392,12 +436,10 @@ n_store_plain:
 n_piecefeature:
     OR A
     RET Z
-    LD C,A
-    AND 7
     DEC A
-    BIT 3,C
+    BIT 3,A ; nonempty piece codes 1..6 (White) or 9..14 (Black)
     JR Z,n_white
-    ADD A,6
+    SUB 2
 n_white:
     LD L,A
     LD H,0
@@ -407,10 +449,9 @@ n_white:
     ADD HL,HL
     ADD HL,HL
     ADD HL,HL
-    LD A,(n_sq)
-    LD E,A
-    LD D,0
-    ADD HL,DE
+    LD A,(n_sq) ; 0..63, disjoint from the row offset
+    OR L
+    LD L,A
     LD DE,MODEL+16
     ADD HL,DE
 
@@ -437,17 +478,17 @@ n_fpositive:
     LD HL,(n_cache)
     LD B,4
 n_floop:
-    LD A,C
-    AND 3
     LD E,(HL)
     INC HL
     LD D,(HL)
-    CP 1
-    JR NZ,n_fminus
+    ; Consume the original eight bits once. Any carry shifted in at the
+    ; top cannot reach either tested bit in these four iterations.
+    RR C
+    JR NC,n_fminus
     INC DE
 n_fminus:
-    CP 2
-    JR NZ,n_fwrite
+    RR C
+    JR NC,n_fwrite
     DEC DE
 n_fwrite:
     LD (HL),D
@@ -455,8 +496,6 @@ n_fwrite:
     LD (HL),E
     INC HL
     INC HL
-    SRL C
-    SRL C
     DJNZ n_floop
     POP DE
     POP BC
@@ -618,7 +657,7 @@ s_depthok:
     jr s_walk
 s_cached:
     LD A,(IY+11)
-    JR s_backstart
+    JP s_backstart
 s_leaf:
     CALL root_gen
     LD A,(s_api+1)
@@ -638,7 +677,7 @@ s_resultready:
     ELSE
     JR Z,s_neural
     ENDIF
-    CP 1
+    DEC A ; status here is nonzero
     LD A,0
     JR NZ,s_terminal
     LD A,129
@@ -658,7 +697,15 @@ s_terminalunproven:
 s_neural:
     CALL rp_check
     JR C,s_backstart
+    ; The depth-limited leaf goes straight to q_start, with no policy reader.
+    LD A,(s_api+48)
+    CP 15
+    JR C,s_neural_policy
+    CALL nn_evaluate_value
+    JR s_neural_checked
+s_neural_policy:
     CALL nn_evaluate_search
+s_neural_checked:
     LD A,(s_api+1)
     CP 5
     JP Z,s_abort
@@ -672,9 +719,8 @@ s_white_consumed:
     CP 15
     JR C,s_expandnow
     SET 7,(IY+1)
-    LD A,(s_api+17)
-    OR 8
-    LD (s_api+17),A
+    LD HL,s_api+17
+    SET 3,(HL) ; q_start overwrites A/HL
     JP q_start
 s_expandnow:
     CALL s_expand
@@ -779,9 +825,7 @@ s_historydone:
     LD A,(s_error)
     OR A
     RET Z
-    LD A,5
-    LD (s_api+1),A
-    RET
+    JP dispatch_invalid ; internal error returns status 5
 s_path_at:
     OR 0xc0 ; depths 0..15, one unsigned node index per ply
     LD L,A
@@ -825,14 +869,12 @@ s_divdone:
     RET
 ; Signed comparison HL > DE, overflow-free; Z equal, C if HL<DE.
 s_compare:
-    LD A,H
-    XOR 128
-    LD B,A
     LD A,D
     XOR 128
-    LD C,A
-    LD A,B
-    CP C
+    LD B,A
+    LD A,H
+    XOR 128
+    CP B ; BC is scratch at all signed-comparison call sites
     RET NZ
     LD A,L
     CP E
@@ -847,11 +889,9 @@ s_select:
     RRCA
     RRCA
     AND 15
-    DEC A
+    SUB 1 ; zero nibble underflows directly to no-EP sentinel $ff
+    JR C,s_select_epready
     LD B,A
-    INC A
-    LD A,255
-    JR Z,s_select_epready
     LD A,(s_api+5)
     NEG
     AND 0x70
@@ -1000,15 +1040,15 @@ s_qmagnitude:
 s_qrestore:
     POP AF
     ; Select uses opponent mean: positive child sum becomes negative Q.
-    CALL Z,n_neg
-    RET
+    RET NZ
+    JP n_neg ; tail-call, no extra stack
 ; Read move logit at s_mp. Square 0x88 => square64. Return signed HL.
 s_logit:
     CALL s_direction
     ADD A,0xF0
     LD L,A
     LD H,0x73
-    CALL s_signed
+    CALL s_policy_at
     PUSH IY
     LD IY,(s_mp)
     LD DE,2 ; D=head offset0/64, E=two ordinary square heads
@@ -1052,8 +1092,7 @@ s_direction:
     INC HL
     LD A,(HL)
     SUB E
-    LD E,A
-    OR A
+    LD E,A ; SUB already supplies sign for every legal delta
     JP P,s_dirpositive
     NEG
 s_dirpositive:
@@ -1062,10 +1101,10 @@ s_dirpositive:
     JR Z,s_dirsign
     LD A,D
     CP 8
-    JR NC,s_dirknights
     LD A,2
-    JR s_dirsign
+    JR C,s_dirsign
 s_dirknights:
+    LD A,D
     LD BC,4
     LD HL,core_knights ; first four entries are the positive knight deltas
     CPIR
@@ -1168,10 +1207,14 @@ s_root_proof_move:
     JP p_move
 search_end:
 
-; Exact fixed-page output-head address, returning signed HL.
+; Fixed-page policy lookup. A full public forward has no sentinel entries.
 s_head:
     LD L,A
     LD H,0x71
+s_policy_at:
+    LD A,(HL)
+    CP 128
+    CALL Z,n_policy_miss
 s_signed:
     LD A,(HL)
     LD L,A

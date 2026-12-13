@@ -20,11 +20,9 @@ q_enter:
     LD HL,(q_nodes)
     INC HL
     LD (q_nodes),HL
+    LD HL,s_top
     LD A,(s_api+48)
-    LD B,A
-    LD A,(s_top)
-    NEG
-    ADD A,B
+    SUB (HL)
     LD HL,s_api+32
     CP (HL)
     JR C,q_depth_ready
@@ -36,10 +34,11 @@ q_depth_ready:
     JP Z,s_abort ; valid positions cannot overflow full legal buffer
     OR A
     JR Z,q_claim
-    CP 1
+    DEC A ; status already known nonzero
     LD A,0
-    JP NZ,q_return
+    JR NZ,q_terminal
     LD A,129
+q_terminal:
     JP q_return
 q_claim:
     LD A,(s_api+33)
@@ -106,9 +105,8 @@ q_next:
     LD A,(s_api+11)
     OR A
     JR NZ,q_found ; every evasion
-    LD A,D
-    OR 128
-    LD C,A
+    LD C,D
+    SET 7,C
     LD B,0x6d
     LD A,(BC)
     OR A
@@ -118,9 +116,8 @@ q_next:
     XOR E
     AND 7
     JR Z,q_advance
-    LD A,E
-    OR 128
-    LD C,A
+    LD C,E
+    SET 7,C
     LD A,(BC)
     AND 7
     DEC A
@@ -140,10 +137,9 @@ q_limit:
     LD A,(q_result)
 q_return:
     LD (q_result),A
+    LD HL,q_base
     LD A,(s_api+48)
-    LD B,A
-    LD A,(q_base)
-    CP B
+    CP (HL) ; only Z used
     JR Z,q_done
     CALL unmake_move
     CALL q_frame

@@ -47,7 +47,7 @@ basic_entry:
     PUSH HL
     LD A,(0x4007)
     CP 55
-    JP Z,basic_illegal_entry
+    JR Z,basic_illegal_entry
     AND 7
     ADD A,basic_command_table-0x4000
     LD L,A
@@ -59,7 +59,11 @@ basic_entry:
     CALL api_entry
     PUSH AF
     LD A,(API)
-    JP basic_route
+    JR basic_route
+basic_illegal_entry:
+    PUSH DE
+    LD C,32
+    JR basic_illegal
 basic_input_table:
     ; CMD9/12 actions 0..6: redraw, search, STOP, side-switch, pause, illegal, INPUT
     DEFB 29,46,38,42,42,55,35
@@ -74,10 +78,8 @@ basic_route:
     PUSH DE
     LD A,(0x4007)
     LD D,A
-    LD A,C
+    LD E,C
     LD C,29
-    LD E,A
-    LD A,D
     CP 27
     JR Z,basic_route_done
     LD A,E
@@ -106,7 +108,6 @@ basic_status:
     CP 46
     JR NZ,basic_route_done ; row already blank after render_board
 basic_illegal:
-    LD C,32
     LD HL,basic_illegal_text
     LD DE,236
     LD B,7
@@ -118,10 +119,9 @@ basic_terminal:
     ADD A,A
     ADD A,A
     ADD A,L
+    LD HL,basic_terminal_text
+    ADD A,L ; all four messages on one page (link audit)
     LD L,A
-    LD H,0
-    LD DE,basic_terminal_text
-    ADD HL,DE
     LD DE,244
     LD B,9
 basic_message:
@@ -141,11 +141,6 @@ basic_route_done:
     POP DE
     POP HL
     JR basic_result
-basic_illegal_entry:
-    POP HL
-    PUSH HL
-    PUSH DE
-    JR basic_illegal
 basic_input_action:
     PUSH HL
     LD A,basic_input_table-0x4000
@@ -206,10 +201,9 @@ dispatch:
     cp 13
     jr nc,dispatch_invalid
     add a,a
+    ld hl,dispatch_table
+    add a,l
     ld l,a
-    ld h,0
-    ld de,dispatch_table
-    add hl,de
     ld e,(hl)
     inc hl
     ld d,(hl)
@@ -230,10 +224,8 @@ frontend_turn:
     call timer_begin
     call book_budget
     ld a,(API+119)
-    or a
-    ret nz
-    ld a,(API+1)
-    or a
+    ld hl,API+1
+    or (hl)
     ret nz
     ld a,1
     call render_activity

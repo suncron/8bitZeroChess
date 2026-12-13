@@ -192,8 +192,7 @@ render_number:
     push iy
     ex de,hl
     ld iy,render_divisors
-    ld b,4
-    ld c,28
+    ld bc,0x041c
 render_digit:
     push de
     ld e,(iy+0)
@@ -242,7 +241,7 @@ render_stats:
     call render_number
     ex de,hl
     ld hl,render_stats_depth
-    ld bc,7
+    ld c,7 ; render_number preserves BC=0 after LDIR
     ldir
     ex de,hl
     ld a,(MOVE_STATS+2)

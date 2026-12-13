@@ -55,15 +55,12 @@ core_init:
  ldir
  ld b,1
  call core_start_board
- ld a,15
- ld (CR),a
- ld a,255
- ld (CE),a
+ ld hl,0xff0f ; CE:CR
+ ld (CR),hl
+ ld a,h
  ld (0x6d23),a
- ld a,4
- ld (CW),a
- ld a,116
- ld (CB),a
+ ld hl,0x7404 ; CB:CW
+ ld (CW),hl
  ; INIT owns all persistent tail bytes, independently of HC/root generation.
  ld hl,GAME_UNDO
  ld de,GAME_UNDO+1
@@ -104,8 +101,7 @@ book_back_white:
  ld hl,core_back
  add a,l
  ld l,a
- jr nc,core_start_no_carry
- inc h
+ ; core_back..core_back+7 on one page (link audit)
 core_start_no_carry:
  ld a,c
  or (hl)
@@ -125,16 +121,11 @@ core_start_next:
  ld a,e
  or a
  jr nz,book_cell
- xor a
- ret
+ ret ; OR A already established zero
 
 ; Target-centric boolean attacks. Only AT/AC scratch, no bitmap writes.
 core_no:
  xor a
- ret
-core_yes:
- xor a
- inc a
  ret
 core_vectors:
  defb 1,255,16,240,15,17,241,239,2,254
@@ -233,7 +224,9 @@ core_attack_next:
  xor a
  ret
 core_attack_found:
- jp core_yes
+ xor a
+ inc a
+ ret
 core_next_square:
  inc a
  bit 3,a
@@ -324,7 +317,7 @@ core_make_hm:
  and 0xBF
  jr nz,core_make_ep_capture
 core_make_ep_set:
- ld hl,(CF)
+ ; HL still holds CF:CT from the displacement test above.
  ld a,l
  add a,h
  srl a
@@ -820,14 +813,12 @@ core_castle:
  ld a,116
 core_castle_home:
  cp d
- jp nz,core_no
+ jr nz,core_castle_no
  ld a,e
  cp d
- ld b,2
- ld c,1
+ ld bc,0x0201
  jr nc,core_castle_dir
- ld b,1
- ld c,255
+ ld bc,0x01ff
 core_castle_dir:
  ld a,(CS)
  or a
@@ -837,7 +828,7 @@ core_castle_dir:
 core_castle_right:
  ld a,(CR)
  and b
- jp z,core_no
+ jr z,core_castle_no
  ld a,c
  ld (DIR),a
  ld a,d
@@ -845,12 +836,12 @@ core_castle_right:
  call core_probe_ptr
  ld a,(hl)
  or a
- jp nz,core_no
+ jr nz,core_castle_no
  ld l,e
  set 7,l
  ld a,(hl)
  or a
- jp nz,core_no
+ jr nz,core_castle_no
  ld a,c
  cp 255
  jr nz,core_castle_rook_k
@@ -860,9 +851,12 @@ core_castle_right:
  set 7,l
  ld a,(hl)
  or a
- jp nz,core_no
+ jr nz,core_castle_no
  dec l
  jr core_castle_rook_check
+core_castle_no:
+ xor a
+ ret
 core_castle_rook_k:
  ld a,d
  add a,3
@@ -872,7 +866,7 @@ core_castle_rook_check:
  ld a,(CS)
  or 4
  cp (hl)
- jp nz,core_no
+ jr nz,core_castle_no
  push de
  ld a,(CS)
  xor 8
@@ -881,7 +875,7 @@ core_castle_rook_check:
  call is_attacked
  pop de
  or a
- jp nz,core_no
+ jr nz,core_castle_no
  ; Remove king while testing transit, avoiding discovered attacks.
  ld l,d
  set 7,l
@@ -963,10 +957,8 @@ core_draw:
  ret
 ; K/K, K minor/K, bishops exclusively on one square color.
 core_dead:
- ld b,0
- ld c,255
- ld d,0
- ld e,0
+ ld bc,255
+ ld de,0
 core_dead_loop:
  ld l,e
  set 7,l
@@ -979,7 +971,7 @@ core_dead_loop:
  cp 2
  jr z,core_dead_knight
  cp 3
- jp nz,core_no
+ jr nz,core_dead_no
  inc b
  ld a,e
  rrca
@@ -991,7 +983,7 @@ core_dead_loop:
  cp c
  jr z,core_dead_next
  bit 7,c
- jp z,core_no
+ jr z,core_dead_no
  ld c,a
  jr core_dead_next
 core_dead_knight:
@@ -1005,11 +997,17 @@ core_dead_next:
  jr c,core_dead_loop
  ld a,b
  cp 2
- jp c,core_yes
+ jr c,core_dead_yes
  ld a,d
  or a
- jp z,core_yes
- jp core_no
+ jr z,core_dead_yes
+core_dead_no:
+ xor a
+ ret
+core_dead_yes:
+ xor a
+ inc a
+ ret
 
 core_try:
  ; Preserve actual adjudication before legal generation can apply claim policy.
@@ -1125,11 +1123,11 @@ core_record_number:
 core_record_shift:
  ld hl,GAME_MOVES+14
  ld de,GAME_MOVES+17
- ld bc,15
+ ld c,15 ; previous LDIR left B=0
  lddr
  ld hl,CF
  ld de,GAME_MOVES
- ld bc,3
+ ld c,3 ; LDDR left B=0
  ldir
  ; Saved actual unmake record includes the captured pawn for en passant.
  ld a,(GAME_UNDO+3)
@@ -1196,10 +1194,10 @@ core_undo_history:
 core_undo_ready:
  ld hl,GAME_MOVES+3
  ld de,GAME_MOVES
- ld bc,15
+ ld c,15 ; loop exits with B=0
  ldir
  ld hl,GAME_EVICT
- ld bc,3
+ ld c,3 ; previous LDIR left B=0
  ldir
  ld a,(GAME_OLDCOUNT)
  ld (GAME_COUNT),a

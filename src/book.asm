@@ -36,9 +36,7 @@ book_budget:
  or a
  jr nz,input_selected_commit
  jp level_budget
-book_choose:
- xor a
- ld (API+119),a
+book_choose: ; both callers clear API+119 before checking claim sentinel
  ld a,(CU)
  or a
  ret nz
@@ -93,14 +91,14 @@ book_found_white:
  add a,a
  add a,a
  add a,a
- ld c,a
- ld b,0
  ld hl,book_white
- add hl,bc
+ add a,l ; base plus largest block offset on one page (link audit)
+ ld l,a
  push hl
  call book_swap
  push de
- call book_position
+ ld b,0
+ call core_start_board
  pop de
  call book_swap
  pop hl
@@ -130,7 +128,8 @@ book_initial:
  or a
  ret nz
  push hl
- call book_position
+ ld b,0
+ call core_start_board
  pop hl
  ret nz
 book_pick:
@@ -143,9 +142,10 @@ book_pick:
  ld e,a
  ld d,0
  add hl,de
- ld de,API+18
- ld bc,2
- ldir
+ ld e,(hl)
+ inc hl
+ ld d,(hl)
+ ld (API+18),de
  xor a
  ld (API+20),a
  inc a
@@ -166,9 +166,6 @@ book_swap:
  set 7,l
  ld (hl),a
  ret
-book_position:
- ld b,0
- jp core_start_board
 book_white:
  defb 0x14,0x34, 0x13,0x33, 0x12,0x32, 0x06,0x25
  ; vs e4: e5,c5,e6,c6
