@@ -1,9 +1,9 @@
 {
   "build_spec": {
     "artifacts": {
-      "MINIAZ.p": "1d73f8be1edcf191fa5337824edd39446a1d8c13a5cbe9b76f0f25924545515e",
-      "embedded_model": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe",
-      "engine.bin": "94851c01b9fec3ea5258af2cbfa13caddddfc3cfcd9ade2f66e37095df4142b7",
+      "MINIAZ.p": "5b0e6e08d55558e054e14a8b014ecde97f2b72259cd748d73d2cc560cdd1e74c",
+      "embedded_model": "8205f2174f69010b93ca63e9f0fcfa449b604f625a0933f67cc4b2974e2f929e",
+      "engine.bin": "fb1888cc5514f61149c668dce8c6f4b09497291d4e84c356c3233ce3c5e898c5",
       "engine.labels.json": "6445cb656c8439ecfbbc11d1238785deaff499d8cfa1c8d2bcd3052299176f05"
     },
     "command": "env -u PYTHONPATH PYTHONDONTWRITEBYTECODE=1 UV_OFFLINE=1 python -B -S build_p.py",
@@ -13,7 +13,7 @@
         8840,
         10621
       ],
-      "sha256": "fc8c32bcf694a642eb7bdd0f8ff1354155fc8cf66eacad0fad331fc2bcab6cfe"
+      "sha256": "8205f2174f69010b93ca63e9f0fcfa449b604f625a0933f67cc4b2974e2f929e"
     },
     "native_bytes": 10621,
     "native_origin": 16514,
@@ -31,11 +31,11 @@
     ".gitignore": "0745ca530863deaa97c6225f58a9e7e3f6dd42ba0d46217e4f84af1cdfcffb6a",
     "BUILDING.md": "669bb1da7ab803cc831aabac8b0d08832f57f19116a6718d4d14aa2131529cb7",
     "LOADING.md": "929bee91de931375eb9c22c46e60fecfb7bf1f0557cc924584226c5a969903a6",
-    "MINIAZ.p": "1d73f8be1edcf191fa5337824edd39446a1d8c13a5cbe9b76f0f25924545515e",
-    "PLAYING.md": "4c07471ac48ffc22fae14752795c02bf042c7c6aef1fbe7ccacaf29ef24f92b2",
+    "MINIAZ.p": "5b0e6e08d55558e054e14a8b014ecde97f2b72259cd748d73d2cc560cdd1e74c",
+    "PLAYING.md": "717d7d7e0943e9f4f28605e57b64682cca762fdbc1155c892069364ee64779cc",
     "README.md": "a057cfe1c26887a22a3261a47bd85f8eebb32957d9ca1e6e89ae0e8b70272f3b",
     "REFERENCES.md": "f6ec4cd96dcc3a432a7c2a11748101f8d9be6d480fab61bec438411fa998cfac",
-    "RELEASE-NOTES.md": "20ccb1abef36bcff7d0809d9837c8ac2cf96d2b5c941a6c54314f12ba24c5261",
+    "RELEASE-NOTES.md": "349f34fcce1bf912ee21d916c0a19c26382dc1e7c5c727d8d13d1d9e1ab624d0",
     "src/basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
     "src/book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
     "src/build_native.py": "39d0f4530109558010b6cbefd6d79501454217d742fcbbe3563e6c63bebb1d1c",
@@ -47,7 +47,7 @@
     "src/input.asm": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4",
     "src/level_config.json": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63",
     "src/levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
-    "src/model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
+    "src/model.inc": "f2625b9ac3a6bd87c633fc6f896b087186b016145cc37e73f44552426c20e630",
     "src/platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
     "src/ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
     "src/render.asm": "947ad1561f8dd1471341f2f9e0121c97b4d586e65aa2a7c3b1c0706e5602500a",
@@ -60,7 +60,7 @@
     "src/video.asm": "721401482cb674d10070c14c0285caf7bb22ad490396b41854d19621d73d466f",
     "src/widening.asm": "23e654a7dbe180bc09aafea108d8a497155eb095a6e5c4d9889d9ad99f7a240a"
   },
-  "release": "zx81-mini-az-20261212-r8",
+  "release": "zx81-mini-az-20261213-r9",
   "source_sha256": {
     "basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
     "book.asm": "2fbd386ca7540698107e749fb47d6dc96099603e6bb77a3ac9408a3517e908dd",
@@ -73,7 +73,7 @@
     "input.asm": "11737c38ff3106bfb262a007c92ee0e15b09328cd5485644b3447fef86ba57a4",
     "level_config.json": "7d27b03fb6b4e2a6c7c89ee6a83f8eb816b860a84e5fd96dada76f3b59d12f63",
     "levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
-    "model.inc": "e2ca3d6aa0437894013459b2736a171eb8487793ab7dc889f70dac3b2f0c49ff",
+    "model.inc": "f2625b9ac3a6bd87c633fc6f896b087186b016145cc37e73f44552426c20e630",
     "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
     "ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
     "render.asm": "947ad1561f8dd1471341f2f9e0121c97b4d586e65aa2a7c3b1c0706e5602500a",

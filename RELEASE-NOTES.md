@@ -1,9 +1,13 @@
-# MiniAZ r8
+# MiniAZ r9 — 2026-12-13
 
-The bounded tactical probe confirms checkmate by playing a legal checking reply and testing the resulting position. Search backs up confirmed results and avoids selecting a known immediate loss when another resident root move has not been proven lost. The fixed model, level targets and higher-level multipliers are unchanged.
+MiniAZ for the Sinclair ZX81 with a 16 KiB RAM expansion now ships with updated neural-network weights trained through self-play. Only the embedded model data changed in `MINIAZ.p`; the rules, search code, level settings, opening book and controls are unchanged.
 
-## Verification scope
+## Files
 
-- On the tested panel of eight immediate-mate threat positions, the number of moves allowing avoidable mate on the next reply fell from 6/8 to 0/8 at each matched cap of 200 million and 500 million Z80 T-states. The earlier slips covered seven distinct positions across the two caps. The panel's own-mate, unavoidable-loss and quiet controls retained their choices. The verification covered 28 legal commits and 14 parity controls. This is a targeted comparison, not a general playing-strength result.
-- Original PAL ZX81 ROM tests in a headless setup covered boot, real keyboard input and timed replies to `A2A3` at levels 1 and 3. Both turns retained at least 106 bytes between the active stacks in the audited execution. Level 3 filled the search tree and explored newly linked children after saturation. Keyboard checks included invalid input, Undo, side switching, a single automatic halfmove, ponder interruption and STOP/RUN.
-- The archive's build inputs reproduce the exact P-file, native payload, labels and embedded deployment model. Physical ZX81 hardware and a full sweep of playing times were not validated.
+- `MINIAZ.p`: ready-to-load program. See [Loading](LOADING.md) and [Playing](PLAYING.md).
+- `src/`: BASIC and Z80 assembly, fixed model weights, and build scripts. See [Building](BUILDING.md) and [References](REFERENCES.md).
+- `RELEASE.json`: SHA-256 checksums for the distributed files and expected build outputs.
+
+## Verification
+
+The distributed sources reproduce the P-file, native payload and symbol map byte for byte. Original PAL ZX81 ROM tests covered cold boot, a book reply without starting tree search, timed non-book replies at levels 1, 3 and 4, and Undo. The Z80 evaluator matched an independent integer implementation on all four hidden units and 149 outputs in eight positions. Physical ZX81 hardware was not tested.
