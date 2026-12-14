@@ -1,9 +1,9 @@
 {
   "build_spec": {
     "artifacts": {
-      "MINIAZ.p": "cb29b89066f930f7bc43edac4f7a576ba89d023bfd0208cff49d637c3b7c0699",
-      "embedded_model": "09b3c4d599a48ce337fd8c7080e103b4b98aa4a263d196541ac1aed3f7e5db3e",
-      "engine.bin": "36ae01fbd3328daa0773285c2e32b21072ad193fa217dbb8066c5c8c6d69010c",
+      "MINIAZ.p": "674150ca123ba1a672ed1c89617de5347a93ad28e1a8e82b99ba744f7b017ca1",
+      "embedded_model": "2dd492859bb4f7e0d1a90945c06cc951444c59625fea2b5599bb4b8e3ec04f66",
+      "engine.bin": "61e4a5b0d38bf341ac5d7402887121b8c3fa25f6df62ca630a75ca95f327ebf9",
       "engine.labels.json": "a6af759c481737515232195b5243c35554a34cdf160d22c5345caaa2ea269cd2"
     },
     "embedded_model_extent": {
@@ -11,7 +11,7 @@
         8829,
         10610
       ],
-      "sha256": "09b3c4d599a48ce337fd8c7080e103b4b98aa4a263d196541ac1aed3f7e5db3e"
+      "sha256": "2dd492859bb4f7e0d1a90945c06cc951444c59625fea2b5599bb4b8e3ec04f66"
     },
     "native_bytes": 10610,
     "native_origin": 16514,
@@ -28,11 +28,11 @@
     "BUILDING.md": "c8c01980a9d23b745ca1a4fe30720a9a9bda2f223225b62a047a343c2d1b0a5f",
     "LOADING.md": "929bee91de931375eb9c22c46e60fecfb7bf1f0557cc924584226c5a969903a6",
     "MINIAZ.bas": "508a9920c82a526cdc4c8649f1795f34be20ebccde77dc0069ad4105b27ec2c6",
-    "MINIAZ.p": "cb29b89066f930f7bc43edac4f7a576ba89d023bfd0208cff49d637c3b7c0699",
-    "PLAYING.md": "dee39dd9b8c2139760448677b0cc6384dabaaa03594c2667608e80e5486ca6ae",
+    "MINIAZ.p": "674150ca123ba1a672ed1c89617de5347a93ad28e1a8e82b99ba744f7b017ca1",
+    "PLAYING.md": "3b28555f197245e1761334274ef66dfba79832d61f0f9abe9ec597c23832ffa4",
     "README.md": "c8a8ab251e64d53c6e0902a02cfa8514579dbfd250b0fd7c31dc3254168c610c",
     "REFERENCES.md": "f6ec4cd96dcc3a432a7c2a11748101f8d9be6d480fab61bec438411fa998cfac",
-    "RELEASE-NOTES.md": "1c90d52030ee35149a70f957c67deea0baf4f10015cd22ccc7f428f96d5fb2cb",
+    "RELEASE-NOTES.md": "651167c45bcf81a26fe7f391a4e31d3b0ef36d787c007301e25d7fbdb4675a00",
     "src/basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
     "src/book.asm": "9dc2faac93842ace7169902c5c98f3f9efa834ed20f10bb720e3d50e470ff373",
     "src/build_native.py": "8eea3080c003cf3cbd0212a0e5b8abfeb7d030c140c73168f072755c4d340ae4",
@@ -40,11 +40,11 @@
     "src/continuation.asm": "9242241bef98f03b495867dc7616883a5fd2eb2d9598b57a3158d8bdd2c43837",
     "src/core.asm": "5e5a80eb7a865f21372e247cffa704796e3643f69ff292e1f69ac9a66ae7ab6c",
     "src/display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
-    "src/gumbel.asm": "b0213ab2a75502ec8bbec430046c06ec08770cc038583935ce8d755056b409d0",
+    "src/gumbel.asm": "40ffe496516b083309d93c25d9661080b8a1993631c45f13a07fd6fc50ab47fc",
     "src/input.asm": "f0a77a017a094e9f392b1f9b5534956cb2f8e52061d13048eb6f7fd996bd3467",
-    "src/level_config.json": "970f5a3d718586183be9cc50829572dab04d55c89a2a1469181e0868454491fb",
+    "src/level_config.json": "ff787db212fa170ccbef5a7f49c15ac4ae73909ebb5b3f50926596487c946a6b",
     "src/levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
-    "src/model.inc": "ece2f18bf55d9609e6125e398d6ae8a2163cc9357506c8b6be4e93d420e535bd",
+    "src/model.inc": "7f786b131adf5fae4d5152bc7f24922fd5cbc02dd35679fafe222026609c2750",
     "src/platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
     "src/ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
     "src/render.asm": "fd663b6eb61b495fac2b47a08ff8139365e6a1f7375156e002451c8a1fd1bb9e",
@@ -57,7 +57,7 @@
     "src/video.asm": "721401482cb674d10070c14c0285caf7bb22ad490396b41854d19621d73d466f",
     "src/widening.asm": "19b83b68144f73d0d34c5448f590ea9a8bbcba6ced2fdc409a2b2b8fa676ab04"
   },
-  "release": "zx81-mini-az-20261214-r13",
+  "release": "zx81-mini-az-20261214-r14",
   "source_sha256": {
     "basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
     "book.asm": "9dc2faac93842ace7169902c5c98f3f9efa834ed20f10bb720e3d50e470ff373",
@@ -66,11 +66,11 @@
     "continuation.asm": "9242241bef98f03b495867dc7616883a5fd2eb2d9598b57a3158d8bdd2c43837",
     "core.asm": "5e5a80eb7a865f21372e247cffa704796e3643f69ff292e1f69ac9a66ae7ab6c",
     "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
-    "gumbel.asm": "b0213ab2a75502ec8bbec430046c06ec08770cc038583935ce8d755056b409d0",
+    "gumbel.asm": "40ffe496516b083309d93c25d9661080b8a1993631c45f13a07fd6fc50ab47fc",
     "input.asm": "f0a77a017a094e9f392b1f9b5534956cb2f8e52061d13048eb6f7fd996bd3467",
-    "level_config.json": "970f5a3d718586183be9cc50829572dab04d55c89a2a1469181e0868454491fb",
+    "level_config.json": "ff787db212fa170ccbef5a7f49c15ac4ae73909ebb5b3f50926596487c946a6b",
     "levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
-    "model.inc": "ece2f18bf55d9609e6125e398d6ae8a2163cc9357506c8b6be4e93d420e535bd",
+    "model.inc": "7f786b131adf5fae4d5152bc7f24922fd5cbc02dd35679fafe222026609c2750",
     "platform.inc": "fa20c6f60e60eed0c87a2bda9ca1087367be28695a9d2af8d5fb46f8565d69d6",
     "ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
     "render.asm": "fd663b6eb61b495fac2b47a08ff8139365e6a1f7375156e002451c8a1fd1bb9e",
