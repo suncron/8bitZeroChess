@@ -1,5 +1,5 @@
 {
-  "application_variant": "ZX81 MiniAZ r10 selective policy",
+  "application_variant": "ZX81 MiniAZ selective policy",
   "clock_hz": 3250000,
   "direction_deltas": [
     16,
@@ -19,7 +19,7 @@
     -31,
     -33
   ],
-  "expected_model_sha256": "a122a5fc2d9724b3cb511efb7a3c03a5e11a46d1da494d75e185b2c8062a81b9",
+  "expected_model_sha256": "09b3c4d599a48ce337fd8c7080e103b4b98aa4a263d196541ac1aed3f7e5db3e",
   "extra_level_multipliers": {
     "7": 2,
     "8": 4,
