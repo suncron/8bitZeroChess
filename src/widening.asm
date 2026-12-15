@@ -252,7 +252,7 @@ w_delta:
     CP 83
     RET NC
     LD E,A ; D is already zero from DE=1
-    LD HL,MODEL+1698
+    LD HL,MODEL+1446
     ADD HL,DE
     LD E,(HL)
     RET

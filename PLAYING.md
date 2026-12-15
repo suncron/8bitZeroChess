@@ -30,12 +30,12 @@ After Undo, enter a different move, ask MiniAZ to move, or change sides. The boa
 
 For an ordinary game, start at levels 1–3. Levels 7–9 request two, four or eight times the search passes completed in the six-minute base search of that position. Rough linear planning estimates are 12, 24 and 48 minutes; these are neither measured durations nor time limits. The cost of each pass varies, and a longer wait does not guarantee a better move.
 
-In a PAL original-ROM test, replies to `A2A3` from the starting position used:
+Two examples measured with the original ZX81 ROM:
 
-- Level 1: **61** completed passes in about **19 seconds** of search time at the nominal 3.25 MHz clock.
-- Level 3: **200** completed passes in about **60 seconds** of search time at the nominal 3.25 MHz clock.
+- Level 1: **59** completed passes in about **20 seconds** of search after `A2A3` from the starting position.
+- Level 3: **136** completed passes in about **62 seconds** of search after `B2B3` on the next White turn.
 
-These measurements cover one position, not the whole turn or other positions.
+These are single-position search measurements, not guaranteed times or whole-turn measurements.
 
 ## Reading the display
 

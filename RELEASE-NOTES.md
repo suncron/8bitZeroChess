@@ -1,12 +1,11 @@
-# MiniAZ r14
+# MiniAZ 8×5 — 2026-12-15
 
-MiniAZ for the Sinclair ZX81 with a 16 KiB RAM expansion has updated fixed neural-network weights. It scales the root Gumbel perturbation table by 1/4 with integer rounding toward zero, retaining the same pseudorandom generator and sequential-halving method. Its chess rules, controls, tree capacity and thinking-level targets are unchanged. The P-file remains 11,260 bytes.
+MiniAZ for the Sinclair ZX81 with a 16 KiB RAM expansion uses a compact fixed neural network with five hidden layers of eight units to guide chess search.
 
 - `MINIAZ.p`: ready-to-load program. See [Loading](LOADING.md) and [Playing](PLAYING.md).
-- `MINIAZ.bas` and `src/`: readable BASIC and Z80 sources, fixed deployment weights and build scripts.
+- `MINIAZ.bas` and `src/`: readable BASIC listing, Z80 and BASIC sources, fixed deployment weights and build scripts.
+- `RELEASE.json`: SHA-256 checksums for the distributed files and expected build outputs.
 
 ## Verification
 
-The Z80 engine legally committed a better move in each of six specific positions from an original Sargon III Level 1 game, at 900 completed simulations per decision. Each replay preserved the full preceding game history. The comparison used the strongest replies found by two bounded reference searches. This is a replay of decision positions, not a match win or a claim about all levels.
-
-Original PAL ROM tests covered cold boot, book and timed non-book moves at levels 1 and 3, Undo, first-key pondering cancellation, STOP/RUN, promotion, draw handling and 30-character input. An independently refereed keyboard test game reached a rules ending after 33 halfmoves. An independent integer implementation matched all four hidden units and 149 outputs in eight positions. The sources reproduce the P-file, Z80 payload and labels byte for byte. Physical ZX81 hardware was not tested.
+Headless tests on the original ZX81 ROM with 16 KiB RAM covered cold boot, opening-book play, Undo, STOP/RUN, first-key pondering cancellation, 40-character input and timed non-book turns at levels 1 and 3. An independent chess rules library replayed 11 legal commits across these checks. Levels 7–9 were selected on the ROM; their multiplier and cap arithmetic were checked separately on the Z80, without timing full searches at those levels. The archive sources rebuild the exact program, native payload and symbol map. Physical hardware and a complete keyboard game were not tested.

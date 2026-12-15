@@ -1,6 +1,6 @@
 # References
 
-- Silver et al., *AlphaZero* (2017): policy and value guidance for Monte Carlo tree search.[1] This is an idea reference, not a description of MiniAZ's deployed weights.
+- Silver et al., *AlphaZero* (2017): policy and value guidance for Monte Carlo tree search.[1]
 - DeepMind's `mctx`, pinned revision: root Gumbel candidate selection and sequential halving.[2] MiniAZ retains its own bounded schedule and non-root PUCT.
 - FIDE *Laws of Chess*: rule reference for move legality and game endings.[3]
 - *ZX81 BASIC Programming*, chapter 28: ZX81 system variables.[4]
