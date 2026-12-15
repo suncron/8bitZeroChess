@@ -1,9 +1,9 @@
 {
   "build_spec": {
     "artifacts": {
-      "MINIAZ.p": "2e82068482d3022aa9922a4389855992a4a8f833a54756e6ee0bca0b744df77f",
-      "embedded_model": "36439c80dc4bc2351fe9abde097c5d87187d8df67b72e0382ac95aaa22e19afc",
-      "engine.bin": "31c761dbc655056b594f0adc6968cd6ddcded3428a11dc42b2b98b8ba29cf220",
+      "MINIAZ.p": "873ff0704d21e0eb135507cae8311531775d4ebf2603c06433dd3e4c99825af6",
+      "embedded_model": "73d7f94ed8b655e7872837b270328cadb5812afe4312fe48ed799c45bcb13920",
+      "engine.bin": "16fc93293a57935dafa3dc1b669aafea65b8028773f392880c62d0f039c817cf",
       "engine.labels.json": "a8636925b368b7be229a1fd28d540f799ec8809896e06725e9fdf60bbdf00a68"
     },
     "embedded_model_extent": {
@@ -11,7 +11,7 @@
         9110,
         10639
       ],
-      "sha256": "36439c80dc4bc2351fe9abde097c5d87187d8df67b72e0382ac95aaa22e19afc"
+      "sha256": "73d7f94ed8b655e7872837b270328cadb5812afe4312fe48ed799c45bcb13920"
     },
     "native_bytes": 10639,
     "native_origin": 16514,
@@ -29,11 +29,11 @@
     "BUILDING.md": "a36045fce52bc5030a678dcc00a27059989120c1350aa80db3c0772964059174",
     "LOADING.md": "929bee91de931375eb9c22c46e60fecfb7bf1f0557cc924584226c5a969903a6",
     "MINIAZ.bas": "508a9920c82a526cdc4c8649f1795f34be20ebccde77dc0069ad4105b27ec2c6",
-    "MINIAZ.p": "2e82068482d3022aa9922a4389855992a4a8f833a54756e6ee0bca0b744df77f",
-    "PLAYING.md": "d2eb957317d6a2fe803ee570dfafcd5ab6156cbea5cbf663808689d771db98f0",
+    "MINIAZ.p": "873ff0704d21e0eb135507cae8311531775d4ebf2603c06433dd3e4c99825af6",
+    "PLAYING.md": "00bbd7572229c7a5f461a6cb65d71f5c09f659479ad4c23f961ece8c804e71ae",
     "README.md": "123ca8fa61c5f03a501d7bd11b4a2e590e233be2e58856724d05947ca61a4c48",
     "REFERENCES.md": "c82473b252929d0344d4a858c66f15bb972dc052c02d8c9aa9f07987d5f34183",
-    "RELEASE-NOTES.md": "201d0a95f890cbc7760470970a814fc1a3f7404823d13a56d0356db801c075b2",
+    "RELEASE-NOTES.md": "a08cd86e2dd0e4c4ed7776e88539966d075badb036023d07aed5127a543019bf",
     "src/basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
     "src/book.asm": "9dc2faac93842ace7169902c5c98f3f9efa834ed20f10bb720e3d50e470ff373",
     "src/build_native.py": "9c4eaea3ae492571b4a184012dbe95ddb213218d6b6acd4b4d07c66f59fe8b7e",
@@ -43,9 +43,9 @@
     "src/display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
     "src/gumbel.asm": "40ffe496516b083309d93c25d9661080b8a1993631c45f13a07fd6fc50ab47fc",
     "src/input.asm": "f0a77a017a094e9f392b1f9b5534956cb2f8e52061d13048eb6f7fd996bd3467",
-    "src/level_config.json": "3b9980f48f17a005fc8a75e270948ca49bc7fae5645b9610740b40880cfae110",
+    "src/level_config.json": "69a05b53bb337783e39ee5e3f52c668bbea4405bb8793dc6f739cdf3660a6379",
     "src/levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
-    "src/model.inc": "b2e8a82d598fc96e2eef77ca34467de13c79bde7bd7139e140a365bbb8e25146",
+    "src/model.inc": "b99aed605b82ab5ed4167cbae53fb62f33e6e3e38ed65565f727b13d96426ccb",
     "src/nn_v7.asm": "b1a7ed94d7cebcb70fed6e1165a3fc58e540f5ecd510f515b52601619b6433f8",
     "src/platform.inc": "dd1d6569525fa7481ef82c6755f30328985ec78796987fa9b7695d6c8ede0e19",
     "src/ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",
@@ -60,7 +60,7 @@
     "src/video.asm": "721401482cb674d10070c14c0285caf7bb22ad490396b41854d19621d73d466f",
     "src/widening.asm": "5332ba44298e1b2a2289f5d1324de151dd6af38b8f5d2f4de10bdd409dffce16"
   },
-  "release": "zx81-mini-az-20261215-h8x5",
+  "release": "zx81-mini-az-20261215-h8x5-r2",
   "source_sha256": {
     "basic_compaction.py": "9e0619131fa032826b9c6ca8ff7be08b0a0932bd55681e851d952b7adb3e1d5f",
     "book.asm": "9dc2faac93842ace7169902c5c98f3f9efa834ed20f10bb720e3d50e470ff373",
@@ -71,9 +71,9 @@
     "display_layout.py": "ba49e43d6825fa37ea2bd37308e466c5a0ca3830e016b4030ce1bf56ad105ed3",
     "gumbel.asm": "40ffe496516b083309d93c25d9661080b8a1993631c45f13a07fd6fc50ab47fc",
     "input.asm": "f0a77a017a094e9f392b1f9b5534956cb2f8e52061d13048eb6f7fd996bd3467",
-    "level_config.json": "3b9980f48f17a005fc8a75e270948ca49bc7fae5645b9610740b40880cfae110",
+    "level_config.json": "69a05b53bb337783e39ee5e3f52c668bbea4405bb8793dc6f739cdf3660a6379",
     "levels.asm": "cd0a3d804136459afc4f44b707e2dd19f49956ad9ef4fd05301c25900589a39c",
-    "model.inc": "b2e8a82d598fc96e2eef77ca34467de13c79bde7bd7139e140a365bbb8e25146",
+    "model.inc": "b99aed605b82ab5ed4167cbae53fb62f33e6e3e38ed65565f727b13d96426ccb",
     "nn_v7.asm": "b1a7ed94d7cebcb70fed6e1165a3fc58e540f5ecd510f515b52601619b6433f8",
     "platform.inc": "dd1d6569525fa7481ef82c6755f30328985ec78796987fa9b7695d6c8ede0e19",
     "ponder.asm": "1571e99de729e0a1d8132985c9cb1a98457b73025734770f218c11f7c4f6531a",

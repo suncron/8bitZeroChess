@@ -32,10 +32,10 @@ For an ordinary game, start at levels 1–3. Levels 7–9 request two, four or e
 
 Two examples measured with the original ZX81 ROM:
 
-- Level 1: **59** completed passes in about **20 seconds** of search after `A2A3` from the starting position.
-- Level 3: **136** completed passes in about **62 seconds** of search after `B2B3` on the next White turn.
+- Level 1: **64** completed passes in about **20 seconds** of search after `A2A3` from the starting position.
+- Level 3: **173** completed passes in about **60 seconds** of search after `B2B3` on the next White turn.
 
-These are single-position search measurements, not guaranteed times or whole-turn measurements.
+These examples measure search time on those positions, not the entire turn or a guaranteed duration.
 
 ## Reading the display
 

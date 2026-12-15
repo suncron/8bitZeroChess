@@ -19,7 +19,7 @@
     -31,
     -33
   ],
-  "expected_model_sha256": "36439c80dc4bc2351fe9abde097c5d87187d8df67b72e0382ac95aaa22e19afc",
+  "expected_model_sha256": "73d7f94ed8b655e7872837b270328cadb5812afe4312fe48ed799c45bcb13920",
   "extra_level_multipliers": {
     "7": 2,
     "8": 4,
